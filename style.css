@@ -19,8 +19,8 @@
   --surface-hover:#e0e7ff;               /* 表の行ホバー */
   --border:#e2e8f0;                      /* カード内の区切り線 */
   --border-strong:#cbd5e1;               /* 入力欄・ボタンの枠線 */
-  --text:#1f2937;                        /* 本文 */
-  --text-muted:#4b5563;                  /* 補足テキスト */
+  --text:#111827;                        /* 本文 */
+  --text-muted:#374151;                  /* 補足テキスト */
   --text-subtle:#6b7280;                 /* さらに控えめなテキスト */
 
   /* アクセント */
@@ -62,17 +62,18 @@ body{
   background:var(--bg);
   color:var(--chrome-text);
   font-family:var(--font);
+  font-weight:500;                       /* 丸ゴシックは400だと細く見えるため、標準を少し太めに */
   line-height:1.6;
   padding:12px 20px 48px;
   margin:0 auto;
   max-width:1350px;
-  -webkit-font-smoothing:antialiased;
 }
 
 button,
 input,
 select{
   font-family:inherit;
+  font-weight:inherit;
 }
 
 a{
@@ -720,7 +721,7 @@ td{
 .song-date{
   font-size:12px;
   line-height:1.4;
-  color:#374151;
+  color:var(--text-muted);
   font-variant-numeric:tabular-nums;
 }
 
