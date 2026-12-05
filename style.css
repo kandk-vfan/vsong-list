@@ -17,6 +17,8 @@
   --surface-alt:#f1f5f9;                 /* 表の偶数行（ゼブラ）・カード内のチップ */
   --surface-head:#e2e8f0;                /* 表の見出し行・アーティスト見出し */
   --surface-hover:#e0e7ff;               /* 表の行ホバー */
+  --zebra:#e8edf3;                       /* 表の偶数行 */
+  --row-line:#d3dae4;                    /* 表の行・列の区切り線 */
   --border:#e2e8f0;                      /* カード内の区切り線 */
   --border-strong:#cbd5e1;               /* 入力欄・ボタンの枠線 */
   --text:#111827;                        /* 本文 */
@@ -359,7 +361,7 @@ h1.page-title{
 
 .summary-row-wrap{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  grid-template-columns:minmax(0,1fr);
   gap:12px;
   margin-bottom:16px;
 }
@@ -397,8 +399,7 @@ h1.page-title{
   font-variant-numeric:tabular-nums;
 }
 
-.filter-area,
-.date-filter-area{
+.filter-area{
   display:flex;
   flex-direction:column;
   gap:12px;
@@ -414,62 +415,52 @@ h1.page-title{
   margin-bottom:16px;
 }
 
-/* 収益化後のみ＋注記 */
+/* 1段目：収益化後のみ＋注記（横並び、幅が足りなければ折り返し） */
 .filter-group{
   display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:6px;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 12px;
 }
 
 .filter-message{
   font-size:12px;
   color:var(--text-muted);
-  padding-left:14px;
 }
 
-/* 弾き語り・視聴可能のみ（区切り線の下に横並び） */
+/* 2段目：弾き語り・視聴可能のみ */
 .filter-group-sub,
 .filter-group-row{
-  flex-direction:row;
-  flex-wrap:wrap;
-  gap:8px;
+  align-items:center;
+  gap:8px 24px;
 }
 
-.filter-group-sub{
-  padding-top:12px;
-  border-top:1px solid var(--border);
-}
-
-/* チェックのチップ */
+/* チェックボックス */
 .note-filter{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  font-size:13px;
-  cursor:pointer;
-  padding:6px 14px;
-  border-radius:999px;
-  background:var(--surface-alt);
+  font-size:14px;
   color:var(--text);
-  border:1px solid var(--border);
-  transition:border-color .15s, background .15s;
-}
-
-.note-filter:hover{
-  border-color:var(--border-strong);
-}
-
-.note-filter:has(input:checked){
-  background:var(--accent-soft);
-  border-color:var(--accent);
+  cursor:pointer;
 }
 
 .note-filter input[type="checkbox"]{
-  width:16px;
-  height:16px;
+  width:17px;
+  height:17px;
   margin:0;
   flex:0 0 auto;
+  cursor:pointer;
+}
+
+/* 3段目：期間（区切り線の下） */
+.filter-period{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 16px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
 }
 
 /* 期間 */
@@ -481,9 +472,8 @@ h1.page-title{
 }
 
 .filter-label{
-  font-size:13px;
-  font-weight:500;
-  color:var(--text-muted);
+  font-size:14px;
+  color:var(--text);
   white-space:nowrap;
 }
 
@@ -635,9 +625,27 @@ td{
   vertical-align:middle;
 }
 
+/* 曲一覧：行の区切り線・列の区切り線 */
+#songsTable td{
+  border-bottom:1px solid var(--row-line);
+}
+
+#songsTable tbody tr:last-child td{
+  border-bottom:0;
+}
+
+#songsTable th + th,
+#songsTable td + td{
+  border-left:1px solid var(--row-line);
+}
+
+#songsTable thead th{
+  border-bottom:1px solid #cbd5e1;
+}
+
 /* ゼブラ（白とグレーの交互） */
 #songsTable tbody tr:nth-child(even) td{
-  background:var(--surface-alt);
+  background:var(--zebra);
 }
 
 #songsTable tbody tr:hover td{
@@ -841,7 +849,7 @@ td{
 }
 
 .card{
-  background:var(--surface);
+  background:#f8fafc;
   color:var(--text);
   border-radius:var(--radius);
   box-shadow:var(--shadow);
@@ -928,8 +936,8 @@ td{
   gap:8px;
   min-height:120px;
   padding:12px 14px;
-  background:#f8fafc;
-  border:1px solid var(--border);
+  background:#ffffff;
+  border:2px solid #6b7280;
   border-radius:12px;
 }
 
@@ -950,23 +958,23 @@ td{
 }
 
 .num{
-  font-size:13px;
+  font-size:14px;
   font-weight:700;
-  color:var(--text-subtle);
+  color:var(--text);
   font-variant-numeric:tabular-nums;
 }
 
 .song-card-title{
-  font-size:15px;
+  font-size:16px;
   font-weight:700;
   line-height:1.5;
   word-break:break-all;
 }
 
 .song-card-artist{
-  font-size:13px;
+  font-size:14px;
   line-height:1.5;
-  color:var(--text-muted);
+  color:#6b7280;
   word-break:break-all;
   padding-right:30px;
 }
@@ -1706,8 +1714,7 @@ iframe{
     font-size:20px;
   }
 
-  .filter-area,
-  .date-filter-area{
+  .filter-area{
     padding:14px;
   }
 
