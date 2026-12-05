@@ -44,16 +44,24 @@
     <div class="summary" id="songsSummary"></div>
   
     <div class="filter-area">
-      <div class="global-filter">
-        <label class="seg">
+      <div class="filter-group">
+        <label class="note-filter">
           <input type="checkbox" class="monetizedToggle">
-          <span class="seg-option seg-off">🎵全曲</span>
-          <span class="seg-option seg-on">📌収益化後のみ（2026/02/24以降）</span>
+          <span>📌収益化後のみ（2026/02/24以降）</span>
         </label>
+        <div class="filter-message">
+          ※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は絞り込み推奨
+        </div>
       </div>
-  
-      <div class="filter-message">
-        ※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は絞り込み推奨
+      <div class="filter-group filter-group-sub">
+        <label class="note-filter">
+          <input type="checkbox" id="filterHikigatari">
+          <span>弾き語りで歌ったことがある曲</span>
+        </label>
+        <label class="note-filter">
+          <input type="checkbox" id="filterUnplayable">
+          <span>視聴可能のみ</span>
+        </label>
       </div>
     </div>
   
@@ -75,20 +83,6 @@
       </div>
     </div>
   
-  </div>
-
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterHikigatari">
-      <span>弾き語りで歌ったことがある曲</span>
-    </label>
-  </div>
-
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterUnplayable">
-      <span>視聴可能のみ</span>
-    </label>
   </div>
 
   <div class="toolbar">
@@ -126,16 +120,24 @@
     <div class="summary" id="streamsSummary"></div>
   
     <div class="filter-area">
-      <div class="global-filter">
-        <label class="seg">
+      <div class="filter-group">
+        <label class="note-filter">
           <input type="checkbox" class="monetizedToggle">
-          <span class="seg-option seg-off">🎵全曲</span>
-          <span class="seg-option seg-on">📌収益化後のみ（2026/02/24以降）</span>
+          <span>📌収益化後のみ（2026/02/24以降）</span>
         </label>
+        <div class="filter-message">
+          ※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は絞り込み推奨
+        </div>
       </div>
-  
-      <div class="filter-message">
-        ※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は絞り込み推奨
+      <div class="filter-group filter-group-sub">
+        <label class="note-filter">
+          <input type="checkbox" id="filterStreamsHikigatari">
+          <span>弾き語り配信のみ</span>
+        </label>
+        <label class="note-filter">
+          <input type="checkbox" id="filterStreamsUnplayable">
+          <span>視聴可能のみ</span>
+        </label>
       </div>
     </div>
 
@@ -157,20 +159,6 @@
       </div>
     </div>
   
-  </div>
-
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterStreamsHikigatari">
-      <span>弾き語り配信のみ</span>
-    </label>
-  </div>
-
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterStreamsUnplayable">
-      <span>視聴可能のみ</span>
-    </label>
   </div>
 
   <div class="toolbar">
@@ -198,16 +186,14 @@
     <div class="summary" id="artistsSummary"></div>
   
     <div class="filter-area">
-      <div class="global-filter">
-        <label class="seg">
+      <div class="filter-group">
+        <label class="note-filter">
           <input type="checkbox" class="monetizedToggle">
-          <span class="seg-option seg-off">🎵全曲</span>
-          <span class="seg-option seg-on">📌収益化後のみ（2026/02/24以降）</span>
+          <span>📌収益化後のみ（2026/02/24以降）</span>
         </label>
-      </div>
-
-      <div class="filter-message">
-        ※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は絞り込み推奨
+        <div class="filter-message">
+          ※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は絞り込み推奨
+        </div>
       </div>
     </div>
 
@@ -263,18 +249,17 @@
 
 <div id="bookmarks" class="section hidden">
 
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterBookmarksHikigatari">
-      <span>弾き語り配信のみ</span>
-    </label>
-  </div>
-
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterBookmarksUnplayable">
-      <span>視聴可能のみ</span>
-    </label>
+  <div class="filter-area filter-area-solo">
+    <div class="filter-group filter-group-row">
+      <label class="note-filter">
+        <input type="checkbox" id="filterBookmarksHikigatari">
+        <span>弾き語り配信のみ</span>
+      </label>
+      <label class="note-filter">
+        <input type="checkbox" id="filterBookmarksUnplayable">
+        <span>視聴可能のみ</span>
+      </label>
+    </div>
   </div>
 
   <div class="toolbar">
