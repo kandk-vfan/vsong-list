@@ -5,15 +5,15 @@
   color-scheme:dark;                     /* 日付入力やスクロールバーをダーク表示に */
 
   --bg:#161b2e;                          /* ページ背景 */
-  --surface:#283055;                     /* カード・パネル・表 */
+  --surface:#2b345c;                     /* カード・パネル・表 */
   --surface-2:#323b66;                   /* カードの上のボタン・ホバー時の面 */
   --surface-sunken:#20274a;              /* 一段沈んだ面（配信カード内の曲カード） */
-  --surface-raised:#313a63;              /* 表の中の見出し行（アーティスト別） */
+  --surface-raised:#36406e;              /* 表の中の見出し行（アーティスト別） */
   --row-hover:rgba(143,180,255,.07);     /* 表の行ホバー */
 
-  --border:#3a4472;                      /* カードの輪郭 */
+  --border:#4d5990;                      /* カードの輪郭 */
   --border-strong:#56619a;               /* 入力欄・ボタン・チップの枠線 */
-  --border-subtle:#343d66;               /* カード内の区切り線 */
+  --border-subtle:#414b7c;               /* カード内の区切り線 */
 
   --text:#eef0f8;                        /* 本文 */
   --text-muted:#c3c9de;                  /* 補足テキスト */
@@ -30,7 +30,7 @@
 
   --radius:16px;
   --radius-sm:10px;
-  --shadow:0 1px 2px rgba(0,0,0,.2), 0 6px 20px rgba(0,0,0,.18);
+  --shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 2px 4px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35);
   --font:'M PLUS Rounded 1c', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
 
   --sticky-top:0px;                      /* 表の見出しを固定する位置（ヘッダー固定時に変わる） */
