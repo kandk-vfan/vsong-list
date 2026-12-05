@@ -585,6 +585,14 @@ h1.page-title{
   cursor:pointer;
 }
 
+/* 2行目：並べ替え */
+.sort-row{
+  flex-basis:100%;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
 .toolbar select{
   padding:10px 12px;
   border:0;
@@ -1680,7 +1688,7 @@ iframe{
     grid-template-columns:1fr;
   }
 
-  /* 検索・並べ替え：1行目 検索欄＋クリア／2行目 絞り込み／3行目 並べ替え */
+  /* 検索・並べ替え：検索欄＋クリア／完全一致など／並べ替え */
   .toolbar input{
     flex:1 1 200px;
   }
@@ -1690,7 +1698,7 @@ iframe{
     flex-wrap:wrap;
   }
 
-  .toolbar select{
+  .sort-row select{
     flex:1 1 0;
     min-width:0;
   }

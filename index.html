@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261205-2">
 
 <link rel="icon" type="image/svg+xml" href="drink.svg">
 
@@ -91,16 +91,18 @@
       <label><input type="checkbox" id="exactMatchSongs"><span>完全一致</span></label>
       <label><input type="checkbox" id="caseSensitiveSongs"><span>大文字・小文字を区別</span></label>
     </div>
-    <select id="sortSongsType">
-      <option value="title">曲名</option>
-      <option value="artist">アーティスト</option>
-      <option value="count">回数</option>
-      <option value="date">最新歌唱日</option>
-    </select>
-    <select id="sortSongsOrder">
-      <option value="asc">昇順</option>
-      <option value="desc">降順</option>
-    </select>
+    <div class="sort-row">
+      <select id="sortSongsType">
+        <option value="title">曲名</option>
+        <option value="artist">アーティスト</option>
+        <option value="count">回数</option>
+        <option value="date">最新歌唱日</option>
+      </select>
+      <select id="sortSongsOrder">
+        <option value="asc">昇順</option>
+        <option value="desc">降順</option>
+      </select>
+    </div>
   </div>
 
   <table id="songsTable">
@@ -165,10 +167,12 @@
       <label><input type="checkbox" id="exactMatchStreams"><span>完全一致</span></label>
       <label><input type="checkbox" id="caseSensitiveStreams"><span>大文字・小文字を区別</span></label>
     </div>
-    <select id="sortStreamsOrder">
-      <option value="desc">新しい順</option>
-      <option value="asc">古い順</option>
-    </select>
+    <div class="sort-row">
+      <select id="sortStreamsOrder">
+        <option value="desc">新しい順</option>
+        <option value="asc">古い順</option>
+      </select>
+    </div>
   </div>
 
   <div id="streamsCount"></div>
@@ -219,15 +223,16 @@
       <label><input type="checkbox" id="exactMatchArtists"><span>完全一致</span></label>
       <label><input type="checkbox" id="caseSensitiveArtists"><span>大文字・小文字を区別</span></label>
     </div>
-    <select id="sortArtistsType">
-      <option value="name">アーティスト名</option>
-      <option value="count">曲数</option>
-    </select>
-
-    <select id="sortArtistsOrder">
-      <option value="asc">昇順</option>
-      <option value="desc">降順</option>
-    </select>
+    <div class="sort-row">
+      <select id="sortArtistsType">
+        <option value="name">アーティスト名</option>
+        <option value="count">曲数</option>
+      </select>
+      <select id="sortArtistsOrder">
+        <option value="asc">昇順</option>
+        <option value="desc">降順</option>
+      </select>
+    </div>
   </div>
 
   <table id="artistsTable">
@@ -264,10 +269,12 @@
       <label><input type="checkbox" id="exactMatchBookmarks"><span>完全一致</span></label>
       <label><input type="checkbox" id="caseSensitiveBookmarks"><span>大文字・小文字を区別</span></label>
     </div>
-    <select id="sortBookmarksOrder">
-      <option value="desc">新しい順</option>
-      <option value="asc">古い順</option>
-    </select>
+    <div class="sort-row">
+      <select id="sortBookmarksOrder">
+        <option value="desc">新しい順</option>
+        <option value="asc">古い順</option>
+      </select>
+    </div>
   </div>
 
   <div id="bookmarksCount"></div>
