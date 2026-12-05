@@ -1680,8 +1680,19 @@ iframe{
     grid-template-columns:1fr;
   }
 
+  /* 検索・並べ替え：1行目 検索欄＋クリア／2行目 絞り込み／3行目 並べ替え */
   .toolbar input{
+    flex:1 1 200px;
+  }
+
+  .search-options{
     flex-basis:100%;
+    flex-wrap:wrap;
+  }
+
+  .toolbar select{
+    flex:1 1 0;
+    min-width:0;
   }
 }
 
@@ -1801,5 +1812,58 @@ iframe{
 
   .song-date{
     font-size:11px;
+  }
+
+  /* ブックマーク（曲）：曲名の幅を確保するため2段組みにする
+     1段目：▲▼／再生／曲名・アーティスト／削除
+     2段目：　　　　　　配信日・長さ */
+  .playlist-song-header{
+    display:none;
+  }
+
+  .playlist-song-row{
+    grid-template-columns:26px 28px auto minmax(0,1fr) 34px;
+    grid-template-areas:
+      "reorder play info info remove"
+      "reorder play date dur  remove";
+    column-gap:8px;
+    row-gap:2px;
+    padding:8px 12px;
+  }
+
+  .playlist-drag-handle{
+    display:none;
+  }
+
+  .playlist-song-reorder{
+    grid-area:reorder;
+  }
+
+  .playlist-song-row > .num{
+    grid-area:play;
+  }
+
+  .playlist-song-info{
+    grid-area:info;
+  }
+
+  .playlist-song-date{
+    grid-area:date;
+    text-align:left;
+  }
+
+  .playlist-song-duration{
+    grid-area:dur;
+    text-align:left;
+    padding-left:4px;
+  }
+
+  .playlist-song-date::after{
+    content:" ・";
+  }
+
+  .playlist-song-remove{
+    grid-area:remove;
+    margin-left:0;
   }
 }
