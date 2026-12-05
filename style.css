@@ -419,7 +419,7 @@ h1.page-title{
 .filter-group{
   display:flex;
   flex-wrap:wrap;
-  align-items:baseline;
+  align-items:center;
   gap:4px 12px;
 }
 
@@ -911,15 +911,20 @@ td{
   font-weight:500;
   padding:6px 12px;
   border-radius:999px;
-  background:var(--surface);
-  border:1px solid var(--border-strong);
+  background:#ffffff;
+  border:2px solid #6b7280;
   color:var(--text);
   white-space:nowrap;
 }
 
+.bookmark-btn:hover{
+  background:var(--surface-alt);
+  border-color:#374151;
+}
+
 .bookmark-btn.bookmarked{
   background:#fef3c7;
-  border-color:var(--warm-border);
+  border-color:#d97706;
   color:var(--warm);
 }
 
@@ -1126,6 +1131,7 @@ iframe{
 .playlist-menu{
   background:var(--surface);
   color:var(--text);
+  border:1px solid var(--border);
   border-radius:12px;
   box-shadow:0 8px 24px rgba(0,0,0,.35);
   padding:6px;
@@ -1175,7 +1181,25 @@ iframe{
 
 /* =========================
    ブックマーク（曲）・連続再生プレーヤー
+   （ここだけ元のサイトと同じ濃紺のパネル。中身用の変数を濃紺に差し替える）
 ========================= */
+#playlists,
+.playlist-menu{
+  --surface:#1e293b;
+  --surface-alt:#273449;
+  --surface-head:#334155;
+  --surface-hover:rgba(255,255,255,.06);
+  --border:#334155;
+  --border-strong:#475569;
+  --text:#e5e7eb;
+  --text-muted:#cbd5e1;
+  --text-subtle:#94a3b8;
+  --accent-soft:#1e3a8a;
+  --link:#93c5fd;
+  --link-hover:#bfdbfe;
+  color:var(--text);
+}
+
 #playlists{
   padding-bottom:110px;
 }
@@ -1326,7 +1350,7 @@ iframe{
 }
 
 .playlist-song-row:nth-child(even){
-  background:#f8fafc;
+  background:rgba(255,255,255,.03);
 }
 
 .playlist-song-row:hover{
@@ -1439,7 +1463,7 @@ iframe{
 }
 
 .playlist-song-remove:hover{
-  background:#fef2f2;
+  background:rgba(248,113,113,.12);
   color:var(--danger);
   border-color:var(--danger);
 }
