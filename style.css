@@ -1326,7 +1326,7 @@ iframe{
 .playlist-song-header,
 .playlist-song-row{
   display:grid;
-  grid-template-columns:20px 26px 26px 1fr 80px 40px 48px;
+  grid-template-columns:20px 26px 34px 1fr 80px 40px 48px;
   align-items:center;
   gap:8px;
 }
@@ -1425,15 +1425,24 @@ iframe{
   display:flex;
   align-items:center;
   justify-content:center;
-  background:transparent;
+  width:32px;
+  height:32px;
+  padding:0;
   border:none;
-  color:var(--play);
-  padding:4px;
+  border-radius:50%;
+  background:var(--play);
+  color:#ffffff;
+}
+
+.playlist-play-in-app-btn svg{
+  width:16px;
+  height:16px;
+  margin-left:2px;
 }
 
 .playlist-play-in-app-btn:hover{
-  background:transparent;
-  color:var(--play-hover);
+  background:var(--play-hover);
+  color:#ffffff;
 }
 
 .playlist-song-info{
@@ -1846,7 +1855,7 @@ iframe{
   }
 
   .playlist-song-row{
-    grid-template-columns:26px 28px auto minmax(0,1fr) 34px;
+    grid-template-columns:26px 34px auto minmax(0,1fr) 34px;
     grid-template-areas:
       "reorder play info info remove"
       "reorder play date dur  remove";

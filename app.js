@@ -1880,8 +1880,14 @@ function onPlaylistPlayerStateChange(event){
 }
 
 document.addEventListener("click", (e) => {
-  const btn = e.target.closest(".playlist-play-in-app-btn");
-  if(!btn) return;
+  let btn = e.target.closest(".playlist-play-in-app-btn");
+  if(!btn){
+    const row = e.target.closest(".playlist-song-row");
+    // ▲▼・削除などのボタンや、ドラッグのつまみを押したときは再生しない
+    if(!row || e.target.closest("button, a, .playlist-drag-handle")) return;
+    btn = row.querySelector(".playlist-play-in-app-btn");
+    if(!btn) return;
+  }
   playPlaylistSongFrom(btn);
 });
 
