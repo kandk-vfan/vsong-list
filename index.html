@@ -4,6 +4,9 @@
 <base href="./">
 <meta charset="UTF-8">
 <title>hajime Songs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 
 <link rel="icon" type="image/svg+xml" href="drink.svg">
@@ -17,18 +20,22 @@
 </head>
 <body class="hjm-theme">
 
-<h1 class="page-title">🦊💙🎵 hajime Song List 🎵🍺🦊</h1>
+<header class="site-header">
+  <h1 class="page-title">🦊 hajime <span class="title-accent">Song List</span> 🍺</h1>
 
-<div class="tabs">
-  <button class="tab-button active" onclick="showTab('songs', this)">曲一覧</button>
-  <button class="tab-button" onclick="showTab('streams', this)">配信一覧</button>
-  <button class="tab-button" onclick="showTab('artists', this)">アーティスト別</button>
-  <button class="tab-button" onclick="showProtectedTab('bookmarks', this)">配信ブックマーク</button>
-  <button class="tab-button" onclick="showProtectedTab('playlists', this)">プレイリスト</button>
-</div>
+  <nav class="tabs">
+    <button class="tab-button active" onclick="showTab('songs', this)">曲一覧</button>
+    <button class="tab-button" onclick="showTab('streams', this)">配信一覧</button>
+    <button class="tab-button" onclick="showTab('artists', this)">アーティスト別</button>
+    <button class="tab-button" onclick="showProtectedTab('bookmarks', this)">配信ブックマーク</button>
+    <button class="tab-button" onclick="showProtectedTab('playlists', this)">プレイリスト</button>
+  </nav>
 
-<div id="authArea" class="auth-area"></div>
-<div class="auth-hint-static">※ログインすると、ブックマークが使えます</div>
+  <div class="header-account">
+    <div class="auth-hint-static">ログインでブックマークが使えます</div>
+    <div id="authArea" class="auth-area"></div>
+  </div>
+</header>
 
 <div id="songs" class="section">
 
@@ -38,17 +45,15 @@
   
     <div class="filter-area">
       <div class="global-filter">
-        <span class="filter-label">🎵全曲</span>
-        <label class="toggle">
+        <label class="seg">
           <input type="checkbox" class="monetizedToggle">
-          <span class="slider"></span>
+          <span class="seg-option seg-off">🎵全曲</span>
+          <span class="seg-option seg-on">📌収益化後のみ（2026/02/24以降）</span>
         </label>
-        <span class="filter-label">📌収益化後のみ（2026/02/24以降）</span>
       </div>
   
       <div class="filter-message">
-        　※音源の関係で歌えない曲があるかもしれないので、<br>
-        　　リクエストを通したい場合は絞り込み推奨
+        ※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は絞り込み推奨
       </div>
     </div>
   
@@ -122,17 +127,15 @@
   
     <div class="filter-area">
       <div class="global-filter">
-        <span class="filter-label">🎵全曲</span>
-        <label class="toggle">
+        <label class="seg">
           <input type="checkbox" class="monetizedToggle">
-          <span class="slider"></span>
+          <span class="seg-option seg-off">🎵全曲</span>
+          <span class="seg-option seg-on">📌収益化後のみ（2026/02/24以降）</span>
         </label>
-        <span class="filter-label">📌収益化後のみ（2026/02/24以降）</span>
       </div>
   
       <div class="filter-message">
-        　※音源の関係で歌えない曲があるかもしれないので、<br>
-        　　リクエストを通したい場合は絞り込み推奨
+        ※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は絞り込み推奨
       </div>
     </div>
 
@@ -196,17 +199,15 @@
   
     <div class="filter-area">
       <div class="global-filter">
-        <span class="filter-label">🎵全曲</span>
-        <label class="toggle">
+        <label class="seg">
           <input type="checkbox" class="monetizedToggle">
-          <span class="slider"></span>
+          <span class="seg-option seg-off">🎵全曲</span>
+          <span class="seg-option seg-on">📌収益化後のみ（2026/02/24以降）</span>
         </label>
-        <span class="filter-label">📌収益化後のみ（2026/02/24以降）</span>
       </div>
 
       <div class="filter-message">
-        　※音源の関係で歌えない曲があるかもしれないので、<br>
-        　　リクエストを通したい場合は絞り込み推奨
+        ※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は絞り込み推奨
       </div>
     </div>
 

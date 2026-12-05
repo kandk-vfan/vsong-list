@@ -1,398 +1,69 @@
 /* =========================
-   色の変数（ここを変えると全体の配色が変わる）
+   色・形の変数（ここを変えると全体が変わる）
 ========================= */
 :root{
-  color-scheme:dark;               /* 日付入力やスクロールバーをダーク表示に */
-  --bg:#161b2e;                    /* ページ背景 */
-  --surface:#2a3258;               /* カード・パネル・表 */
-  --surface-2:#343d6a;             /* ボタン・ホバー時の面 */
-  --surface-sunken:#20274a;        /* 一段沈んだ面（配信カード内の曲カード） */
-  --surface-deep:#353e6b;          /* アーティスト見出し行（表の中で一段明るく） */
-  --surface-hover:#404a7c;         /* ボタン類のホバー背景・シークバーの溝 */
-  --row-hover:rgba(143,180,255,.06); /* 表の行ホバー */
-  --border:#404a7c;                /* 標準の枠線 */
-  --border-strong:#5a66a0;         /* 入力欄・ボタン・チップの枠線 */
-  --border-subtle:#38416d;         /* 控えめな区切り線 */
-  --text:#e6e8f2;                  /* 本文 */
-  --text-muted:#c3c9de;            /* 補足テキスト */
-  --text-subtle:#9aa1bd;           /* さらに控えめなテキスト */
-  --accent:#8fb4ff;                /* アクセント */
-  --accent-strong:#a9c4ff;         /* アクセント（ホバー） */
-  --accent-soft:rgba(143,180,255,.22); /* 選択中のタブ・ボタンの背景 */
-  --on-accent:#161b2e;             /* アクセント色の上に乗る文字・アイコン */
-  --link:#8fb4ff;                  /* リンク */
-  --link-hover:#c3d5ff;            /* リンク（ホバー） */
-  --warm:#f5b971;                  /* 暖色の目印（配信の備考） */
+  color-scheme:dark;                     /* 日付入力やスクロールバーをダーク表示に */
+
+  --bg:#161b2e;                          /* ページ背景 */
+  --surface:#283055;                     /* カード・パネル・表 */
+  --surface-2:#323b66;                   /* カードの上のボタン・ホバー時の面 */
+  --surface-sunken:#20274a;              /* 一段沈んだ面（配信カード内の曲カード） */
+  --surface-raised:#313a63;              /* 表の中の見出し行（アーティスト別） */
+  --row-hover:rgba(143,180,255,.07);     /* 表の行ホバー */
+
+  --border:#3a4472;                      /* カードの輪郭 */
+  --border-strong:#56619a;               /* 入力欄・ボタン・チップの枠線 */
+  --border-subtle:#343d66;               /* カード内の区切り線 */
+
+  --text:#eef0f8;                        /* 本文 */
+  --text-muted:#c3c9de;                  /* 補足テキスト */
+  --text-subtle:#a3aac6;                 /* さらに控えめなテキスト */
+
+  --accent:#8fb4ff;                      /* アクセント */
+  --accent-strong:#a9c4ff;               /* アクセント（ホバー） */
+  --accent-soft:rgba(143,180,255,.22);   /* 選択中のタブ・ボタンの背景 */
+  --on-accent:#161b2e;                   /* アクセント色の上に乗る文字・アイコン */
+  --link:#9dbdff;                        /* リンク */
+  --link-hover:#c3d5ff;                  /* リンク（ホバー） */
+  --warm:#f5b971;                        /* 暖色の目印（配信の備考・ブックマーク済み） */
+  --danger:#f87171;                      /* エラー・削除 */
+
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(0,0,0,.2), 0 6px 20px rgba(0,0,0,.18);
+  --font:'M PLUS Rounded 1c', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+
+  --sticky-top:0px;                      /* 表の見出しを固定する位置（ヘッダー固定時に変わる） */
+
+  --icon-play:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l13-7.5z'/%3E%3C/svg%3E");
+  --icon-lock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+  --icon-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3aac6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+}
+
+/* =========================
+   基本
+========================= */
+
+/* スクロールバーを常に表示 */
+html{
+  overflow-y:scroll;
 }
 
 body{
   background:var(--bg);
   color:var(--text);
-  font-family:sans-serif;
-  padding:24px 16px;
+  font-family:var(--font);
+  line-height:1.6;
+  padding:12px 20px 48px;
   margin:0 auto;
   max-width:1350px;
+  -webkit-font-smoothing:antialiased;
 }
 
-/* チェックボックスの色をアクセントに */
-input[type="checkbox"]{
-  accent-color:var(--accent);
-}
-
-/* スクロールバーを常に表示 */
-html{
-  overflow-y: scroll;
-}
-
-.stream-notes {
-  margin: 8px 0 12px;
-  padding: 8px 12px;
-  background: rgba(255,255,255,.05);
-  border-left: 4px solid var(--warm);
-  border-radius: 4px;
-}
-
-.stream-notes ul {
-  margin: 4px 0 0;
-  padding-left: 20px;
-}
-
-.stream-notes li {
-  margin: 2px 0;
-}
-
-.note-filter{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  font-size:13px;
-  cursor:pointer;
-  margin:0;
-  padding:4px 10px;
-  border-radius:999px;
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--border-strong);
-}
-
-.note-filter input[type="checkbox"]{
-  width:16px;
-  height:16px;
-  min-width:16px;
-  margin:0;
-  padding:0;
-  flex:0 0 auto;
-}
-
-.note-filter-row{
-  display:flex;
-  align-items:center;
-  margin-top:0;
-  margin-bottom:10px;
-}
-
-.status-note-inline{
-  margin-left:10px;
-  font-size:13px;
-  color:var(--text);
-}
-
-.play-group{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-}
-
-.play-group + .play-group{
-  margin-top:18px;
-}
-
-.song-play-area{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-}
-
-.song-date{
-  font-size:15px;
-  color:var(--text-muted);
-  line-height:1;
-}
-
-.search-options{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  white-space:nowrap;
-  flex:0 0 auto;
-  margin-left:-28px;
-}
-
-.search-options label{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  font-size:13px;
-  cursor:pointer;
-  margin:0;
-  padding:4px 10px;
-  border-radius:999px;
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--border-strong);
-  transition:0.2s;
-}
-
-.search-options input[type="checkbox"]{
-  width:16px;
-  height:16px;
-  min-width:16px;
-  margin:0;
-  padding:0;
-  flex:0 0 auto;
-  cursor:pointer;
-}
-
-.search-options + select{
-  margin-left:28px;
-}
-
-th{
-  white-space: nowrap;
-}
-
-h1{
-  margin:0 0 20px 0;
-  font-size:32px;
-}
-
-.global-filter{
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:0;
-  padding:10px 14px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  background:var(--surface);
-  flex-wrap:nowrap;
-}
-
-.filter-message{
-  margin-top:0;
-  font-size:14px;
-}
-
-.summary{
-  font-size:16px;
-  font-weight:700;
-  margin-bottom:0;
-  color:var(--text);
-  background:var(--surface);
-  padding:8px 16px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  display:grid;
-  grid-template-columns:auto 1fr;
-  width:190px;
-  min-width:190px;
-  max-width:190px;
-  row-gap:4px;
-  column-gap:0.4em;
-}
-
-.summary-row{
-  display:contents;
-}
-
-.summary-row-wrap{
-  display:grid;
-  grid-template-columns:auto max-content minmax(420px,1fr);
-  align-items:stretch;
-  gap:16px;
-  margin-bottom:28px;
-}
-
-.filter-area,
-.date-filter-area{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:8px;
-}
-
-.date-input{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:nowrap;
-}
-
-.date-input .filter-label{
-  white-space:nowrap;
-  width:3.5em;
-}
-
-.quick-buttons{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.quick-buttons button{
-  padding:6px 10px;
-  font-size:13px;
-}
-
-.quick-buttons button.active{
-  background:var(--accent-soft);
-  border-color:transparent;
-  color:#fff;
-}
-
-.label{
-  position:relative;
-  text-align:left;
-  padding-right:1em;
-  white-space:nowrap;
-}
-
-.label::after{
-  content:"：";
-  position:absolute;
-  right:0;
-  top:0;
-}
-
-.value{
-  text-align:right;
-}
-
-.tabs{
-  display:flex;
-  gap:12px;
-  margin-bottom:20px;
-  flex-wrap:wrap;
-}
-
-.tab-button{
-  background:var(--surface-2);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:14px 24px;
-  font-size:16px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-.tab-button:hover{
-  background:var(--surface-hover);
-}
-
-.tab-button.active{
-  background:var(--accent-soft);
-  border-color:transparent;
-  color:#ffffff;
-}
-
-.section{
-  margin-top:8px;
-}
-
-.toolbar{
-  display:flex;
-  gap:16px;
-  align-items:center;
-  margin-bottom:20px;
-  flex-wrap:wrap;
-}
-
-input,select{
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border-strong);
-  border-radius:10px;
-  padding:10px 12px;
-  font-size:14px;
-}
-
-input{
-  min-width:320px;
-}
-
-.theme-switch{
-  margin-left:auto;
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.toggle{
-  display:flex;
-  align-items:center;
-}
-
-.toggle input{
-  display:none;
-}
-
-.slider{
-  width:42px;
-  height:22px;
-  background:var(--surface-hover);
-  border-radius:999px;
-  position:relative;
-  cursor:pointer;
-  transition:0.2s;
-}
-
-.slider::before{
-  content:"";
-  position:absolute;
-  width:18px;
-  height:18px;
-  background:var(--text);
-  border-radius:50%;
-  top:2px;
-  left:2px;
-  transition:0.2s;
-}
-
-.toggle input:checked + .slider{
-  background:var(--accent);
-}
-
-.toggle input:checked + .slider::before{
-  transform:translateX(20px);
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  background:var(--surface);
-}
-
-thead th{
-  position:sticky;
-  top:0;
-  background:var(--surface);
-  z-index:2;
-}
-
-td,th{
-  border:1px solid var(--border);
-  padding:12px;
-}
-
-tbody tr:hover{
-  background:var(--row-hover);
-}
-
-.hidden{
-  display:none !important;
+button,
+input,
+select{
+  font-family:inherit;
 }
 
 a{
@@ -401,423 +72,187 @@ a{
 }
 
 a:hover{
+  color:var(--link-hover);
   text-decoration:underline;
+}
+
+.hidden{
+  display:none !important;
+}
+
+input[type="checkbox"]{
+  accent-color:var(--accent);
+}
+
+input,
+select{
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm);
+  padding:9px 12px;
+  font-size:14px;
+}
+
+input:focus,
+select:focus{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+}
+
+input::placeholder{
+  color:var(--text-subtle);
 }
 
 button{
   background:var(--surface-2);
   color:var(--text);
   border:1px solid var(--border-strong);
-  border-radius:8px;
-  padding:8px 12px;
+  border-radius:var(--radius-sm);
+  padding:8px 14px;
+  font-size:14px;
   cursor:pointer;
+  transition:background .15s, border-color .15s, color .15s;
 }
 
 button:hover{
-  background:var(--surface-hover);
-}
-
-.card{
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:20px;
-  margin-bottom:24px;
-  background:var(--surface);
-}
-
-.song-card.highlight{
-  border-color:var(--accent);
   background:var(--surface-2);
+  border-color:var(--accent);
 }
 
-.stream-title-row{
-  font-size:20px;
-  font-weight:700;
-  margin-bottom:10px;
-  line-height:1.4;
-}
-
-.stream-date{
-  font-size:14px;
-  color:var(--text-muted);
-  margin-bottom:14px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:12px;
-}
-
-.song-card{
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:14px;
-  background:var(--surface-sunken);
-  min-height:130px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-.song-card-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.song-card-title{
-  font-size:16px;
-  line-height:1.5;
-  word-break:break-all;
-  font-weight:600;
-}
-
-.song-card-artist{
-  font-size:14px;
-  color:var(--text-muted);
-  line-height:1.5;
-  word-break:break-all;
-}
-
-td, th{
-  font-size:17px;
-}
-
-.num{
-  font-size:14px;
-  font-weight:700;
-  color:var(--text-muted);
-}
-
-.artist-header{
-  background:var(--surface-deep);
-  font-weight:700;
-  font-size:16px;
-}
-
-.artist-song-row td{
-  padding-left:20px;
-}
-
-#modal.hidden,
-#settingsModal.hidden,
-#privacyModal.hidden{
-  display:none !important;
-}
-
-#modal,
-#settingsModal,
-#privacyModal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.82);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:24px;
-  z-index:9999;
-}
-
-.modal-content{
-  width:min(1400px,96vw);
-}
-
-iframe{
-  width:100%;
-  height:min(78vh,900px);
-  border:0;
-  border-radius:12px;
-}
-
-@media (max-width: 1200px){
-  .grid{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-}
-
-@media (max-width: 900px){
-  .grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  input{
-    min-width:220px;
-    width:100%;
-  }
-
-  .toolbar{
-    align-items:stretch;
-  }
-
-  .theme-switch{
-    margin-left:0;
-  }
-}
-
-@media (max-width: 600px){
-  .grid{
-    grid-template-columns:1fr;
-  }
-
-  .tab-button{
-    width:100%;
-  }
-}
-
-.filter-label,
-.theme-label{
-  font-size:14px;
-  font-weight:600;
-  color:var(--text);
-  opacity:0.9;
-  padding:4px 8px;
-  border-radius:8px;
-  background:rgba(255,255,255,0.05);
-}
-
-.slider{
-  width:46px;
-  height:24px;
-  background:var(--border-strong);
-  border-radius:999px;
-}
-
-.slider::before{
-  width:20px;
-  height:20px;
-  background:#ffffff;
-}
-
-.toggle input:checked + .slider{
-  background:var(--accent);
-}
-
-.toggle input:checked ~ .filter-label:first-of-type{
-  opacity:0.6;
-  color:var(--text-subtle);
-}
-
-.toggle input:not(:checked) ~ .filter-label:last-of-type{
-  opacity:0.6;
-  color:var(--text-subtle);
-}
-
-#songsTable{
-  table-layout: fixed;
-}
-
-#songsTable th:nth-child(1),
-#songsTable td:nth-child(1){
-  width:35%;
-}
-
-#songsTable th:nth-child(2),
-#songsTable td:nth-child(2){
-  width:40%;
-}
-
-#songsTable th:nth-child(3),
-#songsTable td:nth-child(3){
-  width:5%;
-  text-align:center;
-}
-
-#songsTable th:nth-child(4),
-#songsTable td:nth-child(4){
-  width:10%;
-  text-align:center;
-}
-
-#songsTable th:nth-child(5),
-#songsTable td:nth-child(5){
-  width:10%;
-}
-
-#songsTable td{
-  white-space:normal;
-  word-break:break-word;
-}
-
-#artistsTable tr.artist-header td{
-  background:var(--surface-deep);
-  font-weight:700;
-  border-top:2px solid var(--accent);
-  padding:12px;
-}
-
-#artistsTable tr.artist-song-row td{
-  background:transparent;
-  padding:8px 12px;
-}
-
-#artistsTable tr.artist-header{
-  border-top:14px solid transparent;
-}
-
-.quick-buttons{
-  margin-left:4.9em;
-}
-
-.clear-btn{
-  white-space:nowrap;
-}
-
-.toolbar input{
-  margin-right:-8px;
-}
-
-.toolbar .clear-btn{
-  margin-right:24px;
-}
-
-#sortSongsType,
-#sortArtistsType{
-  margin-right:-8px;
-}
-
-.startDate,
-.endDate{
-  width:170px;
-  min-width:170px;
-  max-width:170px;
-  box-sizing:border-box;
-  height:45px;
-  padding:0 12px;
-  line-height:45px;
-}
-
-@media (max-width: 900px){
-
-  .summary-row-wrap{
-    grid-template-columns:1fr !important;
-    display:flex;
-    flex-direction:column;
-  }
-  .quick-buttons{
-    margin-left:0;
-  }
-
-  input{
-    min-width:unset;
-    width:auto;
-  }
-
-  .toolbar{
-    justify-content:center;
-  }
-
-}
-
-#streamsCount{
-  font-size:16px;
-  font-weight:700;
-  margin-bottom:12px;
+button:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
 }
 
 /* =========================
-   hjm専用テーマ（配色は先頭の :root の変数で管理）
+   ヘッダー（タイトル・タブ・ログイン）
 ========================= */
-
-body.hjm-theme h1.page-title{
-  display:inline-block;
-  margin:0 0 24px 0;
+.site-header{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 24px;
+  padding:10px 16px;
+  margin-bottom:24px;
+  background:rgba(22,27,46,.82);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  z-index:60;
 }
 
-/* アーティスト別：見出し行の間隔と線 */
-body.hjm-theme #artistsTable tr.artist-header{
-  border-top:0;
+h1.page-title{
+  margin:0;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.02em;
+  white-space:nowrap;
 }
 
-body.hjm-theme #artistsTable tr.artist-header td{
-  border-top:1px solid var(--border);
-  padding:10px 12px;
+.title-accent{
+  color:var(--accent);
 }
 
-body.hjm-theme #artistsTable tbody tr:nth-child(even){
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  padding:4px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  border-radius:999px;
+}
+
+.tab-button{
   background:transparent;
-}
-
-/* 配信日付 */
-body.hjm-theme .stream-date{
+  color:var(--text-muted);
+  border:0;
+  border-radius:999px;
+  padding:7px 16px;
+  font-size:14px;
   font-weight:500;
 }
 
-/* 番号 */
-body.hjm-theme .num{
+.tab-button:hover{
+  background:rgba(255,255,255,.06);
+  color:var(--text);
+}
+
+.tab-button.active{
+  background:var(--accent-soft);
+  color:#ffffff;
   font-weight:700;
 }
 
-/* 期間ラベル */
-body.hjm-theme .date-input .filter-label{
-  opacity:1;
-}
-
-.play-btn{
-  display:inline-flex;
+.header-account{
+  margin-left:auto;
+  display:flex;
   align-items:center;
-  justify-content:center;
-  width:40px;
-  height:40px;
-  padding:0;
-  font-size:14px;
-  border-radius:8px;
-  text-decoration:none;
-  cursor:pointer;
-  box-sizing:border-box;
+  gap:12px;
 }
 
-/* 再生ボタン */
-.play-btn{
-  background:var(--accent);
-  color:var(--on-accent);
-  border:0;
-}
-
-/* 再生不可ボタン(unlisted / gone) */
-.play-btn:disabled{
-  cursor:not-allowed;
-  background:transparent;
+.auth-hint-static{
+  font-size:12px;
   color:var(--text-subtle);
-  border:1px dashed var(--border-strong);
 }
 
+/* 幅が十分ある時だけヘッダーを上部に固定（狭い画面では表示領域を優先） */
+@media (min-width: 1280px){
+  :root{
+    --sticky-top:84px;
+  }
+
+  .site-header{
+    position:sticky;
+    top:12px;
+  }
+}
+
+/* =========================
+   ログイン・アカウント
+========================= */
 .auth-area{
-  position:fixed;
-  top:16px;
-  right:16px;
-  z-index:50;
+  position:relative;
   display:flex;
   flex-direction:column;
   align-items:flex-end;
 }
 
 .auth-trigger{
-  background:var(--surface-2);
+  background:transparent;
   color:var(--text);
-  border:1px solid var(--border);
+  border:1px solid var(--border-strong);
   border-radius:999px;
-  padding:8px 16px;
-  cursor:pointer;
+  padding:7px 16px;
   font-size:14px;
 }
 
 .auth-trigger:hover{
-  background:var(--surface-hover);
+  background:var(--surface-2);
 }
 
 .auth-panel{
-  position:relative;
+  position:absolute;
   top:calc(100% + 8px);
   right:0;
+  width:280px;
+  box-sizing:border-box;
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:12px;
-  padding:16px;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  padding:18px 16px 16px;
   display:flex;
   flex-direction:column;
-  gap:8px;
-  width:260px;
+  gap:10px;
+  z-index:70;
+}
+
+.auth-panel.hidden{
+  display:none;
 }
 
 .auth-close{
@@ -826,42 +261,43 @@ body.hjm-theme .date-input .filter-label{
   right:8px;
   background:transparent;
   border:none;
-  color:var(--text-muted);
+  color:var(--text-subtle);
   font-size:16px;
   line-height:1;
-  padding:4px;
-  cursor:pointer;
+  padding:4px 6px;
 }
 
 .auth-close:hover{
-  background:var(--surface-hover);
-  border-radius:6px;
-}
-
-.auth-panel.hidden{
-  display:none;
+  background:var(--surface-2);
+  color:var(--text);
 }
 
 .auth-panel input{
   width:100%;
   box-sizing:border-box;
   min-width:0;
-}
-
-.auth-error{
-  color:#f87171;
-  font-size:13px;
-}
-
-.auth-hint{
-  color:#fbbf24;
-  font-size:13px;
-  padding-right:20px;
+  background:var(--bg);
 }
 
 .auth-panel-title{
   font-weight:700;
-  font-size:14px;
+  font-size:15px;
+}
+
+.auth-error{
+  color:var(--danger);
+  font-size:13px;
+}
+
+.auth-hint{
+  color:var(--warm);
+  font-size:13px;
+  padding-right:20px;
+}
+
+.auth-note{
+  font-size:12px;
+  color:var(--text-subtle);
 }
 
 .auth-switch{
@@ -870,8 +306,8 @@ body.hjm-theme .date-input .filter-label{
   color:var(--link);
   font-size:12px;
   text-decoration:underline;
-  cursor:pointer;
-  padding:4px 0;
+  padding:2px 0;
+  text-align:left;
 }
 
 .auth-switch:hover{
@@ -886,7 +322,7 @@ body.hjm-theme .date-input .filter-label{
 
 .auth-password-row input{
   flex:1;
-  padding-right:36px;
+  padding-right:40px;
 }
 
 .auth-toggle-pw{
@@ -896,195 +332,517 @@ body.hjm-theme .date-input .filter-label{
   transform:translateY(-50%);
   background:transparent;
   border:none;
-  cursor:pointer;
   font-size:14px;
   padding:4px 6px;
 }
 
 .auth-toggle-pw:hover{
-  background:var(--surface-hover);
-  border-radius:6px;
+  background:var(--surface-2);
 }
 
-.auth-note{
-  font-size:12px;
-  color:var(--text-muted);
+/* =========================
+   サマリー・絞り込み
+========================= */
+.section{
+  margin-top:0;
 }
 
-.stream-title-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
+.summary-row-wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.summary{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:12px;
 }
 
-.bookmark-btn{
-  flex-shrink:0;
-  font-size:13px;
-  padding:6px 10px;
-  border-radius:999px;
-  background:var(--surface-2);
+.summary-row{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  background:var(--surface);
   border:1px solid var(--border);
-  color:var(--text);
-  cursor:pointer;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px 20px;
+}
+
+.summary .label{
+  font-size:13px;
+  font-weight:500;
+  color:var(--text-muted);
   white-space:nowrap;
 }
 
-.bookmark-btn.bookmarked{
-  background:#78350f;
-  border-color:#f59e0b;
-  color:#fbbf24;
+.summary .value{
+  font-size:28px;
+  font-weight:700;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
 }
 
-.toast{
-  position:fixed;
-  left:50%;
-  bottom:24px;
-  transform:translate(-50%, 20px);
+.filter-area,
+.date-filter-area{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px 20px;
+}
+
+/* 対象の切り替え（全曲／収益化後のみ） */
+.global-filter{
+  display:flex;
+}
+
+.seg{
+  position:relative;
+  display:inline-flex;
+  flex-wrap:wrap;
+  padding:3px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:999px;
+  pointer-events:none;
+}
+
+.seg input{
+  position:absolute;
+  width:1px;
+  height:1px;
+  min-width:0;
+  margin:0;
+  padding:0;
+  opacity:0;
+  pointer-events:none;
+}
+
+.seg-option{
+  pointer-events:auto;
+  cursor:pointer;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--text-muted);
+  transition:background .15s, color .15s;
+}
+
+.seg-option:hover{
+  color:var(--text);
+}
+
+/* 選ばれている方は強調し、押しても何も起きないようにする */
+.seg input:not(:checked) ~ .seg-off,
+.seg input:checked ~ .seg-on{
+  background:var(--accent-soft);
+  color:#ffffff;
+  font-weight:700;
+  pointer-events:none;
+}
+
+.seg:has(input:focus-visible){
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.filter-message{
+  font-size:12px;
+  color:var(--text-subtle);
+}
+
+/* 期間 */
+.date-input{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+
+.filter-label{
+  font-size:13px;
+  font-weight:500;
+  color:var(--text-muted);
+  white-space:nowrap;
+}
+
+.startDate,
+.endDate{
+  width:160px;
+  box-sizing:border-box;
+  height:38px;
+  padding:0 10px;
+  background:var(--bg);
+}
+
+.quick-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.quick-buttons button{
+  background:transparent;
+  color:var(--text-muted);
+  border:1px solid var(--border-strong);
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:13px;
+}
+
+.quick-buttons button:hover{
+  color:var(--text);
+  border-color:var(--accent);
+}
+
+.quick-buttons button.active{
+  background:var(--accent-soft);
+  border-color:transparent;
+  color:#ffffff;
+  font-weight:700;
+}
+
+/* リセット（data-typeなし） */
+.quick-buttons button:not([data-type]){
+  border-style:dashed;
+  color:var(--text-subtle);
+}
+
+/* 弾き語り・視聴可能のみ（横並びのチップ） */
+.note-filter-row{
+  display:inline-flex;
+  margin:0 8px 14px 0;
+}
+
+.note-filter{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  cursor:pointer;
+  padding:6px 14px;
+  border-radius:999px;
   background:var(--surface);
   color:var(--text);
-  border:1px solid var(--border);
-  padding:10px 20px;
+  border:1px solid var(--border-strong);
+  transition:border-color .15s, background .15s;
+}
+
+.note-filter:hover{
+  border-color:var(--accent);
+}
+
+.note-filter:has(input:checked){
+  background:var(--accent-soft);
+  border-color:var(--accent);
+}
+
+.note-filter input[type="checkbox"]{
+  width:16px;
+  height:16px;
+  margin:0;
+  flex:0 0 auto;
+}
+
+/* =========================
+   検索・並べ替え
+========================= */
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.toolbar input{
+  flex:1 1 320px;
+  min-width:0;
+  padding:11px 14px 11px 42px;
+  font-size:15px;
+  border-radius:14px;
+  background:var(--surface) var(--icon-search) no-repeat 14px center / 18px 18px;
+}
+
+.clear-btn{
+  white-space:nowrap;
+  background:transparent;
+  color:var(--text-muted);
+}
+
+.search-options{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+
+.search-options label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  cursor:pointer;
+  padding:6px 12px;
   border-radius:999px;
-  font-size:14px;
-  opacity:0;
-  transition:0.25s;
-  z-index:100;
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border-strong);
+  transition:border-color .15s, background .15s;
 }
 
-.toast.show{
-  opacity:1;
-  transform:translate(-50%, 0);
+.search-options label:hover{
+  border-color:var(--accent);
 }
 
-.song-card{
-  position:relative;
+.search-options label:has(input:checked){
+  background:var(--accent-soft);
+  border-color:var(--accent);
 }
 
+.search-options input[type="checkbox"]{
+  width:16px;
+  height:16px;
+  min-width:16px;
+  margin:0;
+  padding:0;
+  cursor:pointer;
+}
+
+.toolbar select{
+  padding:10px 12px;
+}
+
+/* =========================
+   表（曲一覧・アーティスト別）
+========================= */
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:clip;
+}
+
+thead th{
+  position:sticky;
+  top:var(--sticky-top);
+  z-index:2;
+  background:var(--surface);
+  color:var(--text-subtle);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.04em;
+  text-align:left;
+  white-space:nowrap;
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+}
+
+td{
+  padding:12px 16px;
+  font-size:15px;
+  border-bottom:1px solid var(--border-subtle);
+  vertical-align:middle;
+}
+
+tbody tr:last-child td{
+  border-bottom:0;
+}
+
+tbody tr:hover{
+  background:var(--row-hover);
+}
+
+#songsTable{
+  table-layout:fixed;
+}
+
+#songsTable th:nth-child(1),
+#songsTable td:nth-child(1){
+  width:35%;
+}
+
+#songsTable th:nth-child(2),
+#songsTable td:nth-child(2){
+  width:38%;
+}
+
+#songsTable th:nth-child(3),
+#songsTable td:nth-child(3){
+  width:6%;
+  text-align:center;
+}
+
+#songsTable th:nth-child(4),
+#songsTable td:nth-child(4){
+  width:11%;
+  text-align:center;
+}
+
+#songsTable th:nth-child(5),
+#songsTable td:nth-child(5){
+  width:10%;
+}
+
+#songsTable td{
+  white-space:normal;
+  word-break:break-word;
+}
+
+#songsTable td:nth-child(1){
+  font-size:16px;
+  font-weight:700;
+}
+
+#songsTable td:nth-child(2){
+  color:var(--text-muted);
+}
+
+#songsTable td:nth-child(3){
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+#songsTable td:nth-child(5){
+  font-size:13px;
+  color:var(--warm);
+}
+
+.song-play-area{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+
+.play-group{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+
+.play-group + .play-group{
+  margin-top:12px;
+}
+
+.song-date{
+  font-size:12px;
+  line-height:1.4;
+  color:var(--text-muted);
+  font-variant-numeric:tabular-nums;
+}
+
+/* アーティスト別 */
+#artistsTable tr.artist-header td{
+  background:var(--surface-raised);
+  font-weight:700;
+  font-size:15px;
+  padding:10px 16px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+#artistsTable tbody tr.artist-header:first-child td{
+  border-top:0;
+}
+
+#artistsTable tr.artist-header:hover{
+  background:transparent;
+}
+
+#artistsTable tr.artist-song-row td{
+  padding:8px 16px;
+}
+
+/* =========================
+   再生ボタン
+========================= */
+.play-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  padding:0;
+  font-size:0;
+  border:0;
+  border-radius:999px;
+  background:var(--accent);
+  color:var(--on-accent);
+  text-decoration:none;
+  cursor:pointer;
+  box-sizing:border-box;
+  transition:background .15s, transform .15s;
+}
+
+.play-btn::before{
+  content:"";
+  width:14px;
+  height:14px;
+  background:currentColor;
+  -webkit-mask:var(--icon-play) center / contain no-repeat;
+  mask:var(--icon-play) center / contain no-repeat;
+}
+
+.play-btn:hover{
+  background:var(--accent-strong);
+  border-color:transparent;
+  transform:translateY(-1px);
+  text-decoration:none;
+}
+
+/* 再生不可（unlisted / gone） */
+.play-btn:disabled{
+  cursor:not-allowed;
+  background:transparent;
+  color:var(--text-subtle);
+  border:1px dashed var(--border-strong);
+  transform:none;
+}
+
+.play-btn:disabled::before{
+  -webkit-mask-image:var(--icon-lock);
+  mask-image:var(--icon-lock);
+}
+
+.status-note-inline{
+  margin-left:10px;
+  font-size:13px;
+  color:var(--text-muted);
+}
+
+/* プレイリストに追加（＋） */
 .playlist-add-btn{
   position:absolute;
   right:8px;
   bottom:8px;
-  width:26px;
-  height:26px;
+  width:28px;
+  height:28px;
   padding:0;
   border-radius:50%;
-  background:var(--surface-2);
-  border:1px solid var(--border);
-  color:var(--text);
+  background:transparent;
+  border:1px solid var(--border-strong);
+  color:var(--text-muted);
   font-size:16px;
   line-height:1;
-  cursor:pointer;
 }
 
 .playlist-add-btn:hover{
-  background:var(--surface-hover);
-}
-
-.playlist-menu{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:6px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-  min-width:160px;
-  z-index:100;
-}
-
-.playlist-menu-title{
-  font-size:12px;
-  color:var(--text-muted);
-  padding:4px 8px 8px;
-}
-
-.playlist-menu-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  text-align:left;
-  background:transparent;
-  border:none;
   color:var(--text);
-  padding:6px 8px;
-  border-radius:6px;
-  cursor:pointer;
-  font-size:13px;
-  white-space:nowrap;
-}
-
-.playlist-menu-check{
-  font-size:14px;
-}
-
-.playlist-menu-item:hover{
-  background:var(--surface-hover);
-}
-
-.playlist-menu-new{
-  border-top:1px solid var(--border);
-  margin-top:2px;
-  padding-top:8px;
-  color:var(--link);
-}
-
-.playlist-layout{
-  display:grid;
-  grid-template-columns:2fr 3fr;
-  gap:16px;
-  align-items:start;
-}
-
-.playlist-empty-hint{
-  color:var(--text-muted);
-}
-
-.playlist-song-reorder{
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-}
-
-.playlist-song-reorder button{
-  padding:2px 6px;
-  font-size:10px;
-  line-height:1;
-}
-
-.playlist-song-reorder button:disabled{
-  opacity:0.3;
-  cursor:not-allowed;
-}
-
-.playlist-drag-handle{
-  cursor:grab;
-  color:var(--text-subtle);
-  font-size:16px;
-  padding:0 4px;
-  user-select:none;
-}
-
-.playlist-drag-handle:active{
-  cursor:grabbing;
-}
-
-.playlist-song-row.dragging{
-  opacity:0.5;
-  box-shadow:0 8px 16px rgba(0,0,0,0.4);
-  transform:scale(1.02);
   background:var(--surface-2);
-  z-index:10;
-  position:relative;
-}
-
-.playlist-song-row.drag-over-top{
-  box-shadow:inset 0 2px 0 0 var(--accent);
-}
-
-.playlist-song-row.drag-over-bottom{
-  box-shadow:inset 0 -2px 0 0 var(--accent);
 }
 
 .song-play-area .playlist-add-btn{
@@ -1092,23 +850,209 @@ body.hjm-theme .date-input .filter-label{
   margin-top:4px;
 }
 
+/* =========================
+   配信一覧・ブックマーク（配信）のカード
+========================= */
+#streamsCount,
+#bookmarksCount{
+  font-size:14px;
+  font-weight:700;
+  color:var(--text-muted);
+  margin-bottom:12px;
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px 24px;
+  margin-bottom:16px;
+}
+
+.stream-title-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  font-size:18px;
+  font-weight:700;
+  line-height:1.5;
+  margin-bottom:4px;
+}
+
+.stream-title-row a{
+  color:var(--text);
+}
+
+.stream-title-row a:hover{
+  color:var(--link-hover);
+}
+
+.stream-date{
+  font-size:13px;
+  font-weight:500;
+  color:var(--text-muted);
+  margin-bottom:12px;
+}
+
+.stream-notes{
+  margin:0 0 14px;
+  padding:10px 14px;
+  font-size:14px;
+  background:rgba(245,185,113,.08);
+  border:1px solid rgba(245,185,113,.3);
+  border-radius:12px;
+}
+
+.stream-notes b{
+  color:var(--warm);
+}
+
+.stream-notes ul{
+  margin:4px 0 0;
+  padding-left:20px;
+}
+
+.stream-notes li{
+  margin:2px 0;
+}
+
+.bookmark-btn{
+  flex-shrink:0;
+  font-size:13px;
+  font-weight:500;
+  padding:6px 12px;
+  border-radius:999px;
+  background:transparent;
+  border:1px solid var(--border-strong);
+  color:var(--text);
+  white-space:nowrap;
+}
+
+.bookmark-btn.bookmarked{
+  background:rgba(245,185,113,.14);
+  border-color:var(--warm);
+  color:var(--warm);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+}
+
+.song-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-height:120px;
+  padding:12px 14px;
+  background:var(--surface-sunken);
+  border:1px solid var(--border-subtle);
+  border-radius:12px;
+}
+
+.song-card.highlight{
+  background:rgba(143,180,255,.14);
+  border-color:var(--accent);
+}
+
+.song-card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.song-card-head .play-btn{
+  width:32px;
+  height:32px;
+}
+
+.num{
+  font-size:13px;
+  font-weight:700;
+  color:var(--text-subtle);
+  font-variant-numeric:tabular-nums;
+}
+
+.song-card-title{
+  font-size:15px;
+  font-weight:700;
+  line-height:1.5;
+  word-break:break-all;
+}
+
+.song-card-artist{
+  font-size:13px;
+  line-height:1.5;
+  color:var(--text-muted);
+  word-break:break-all;
+  padding-right:30px;
+}
+
+/* =========================
+   モーダル（動画・設定・プライバシーポリシー）
+========================= */
+#modal.hidden,
+#settingsModal.hidden,
+#privacyModal.hidden{
+  display:none !important;
+}
+
+#modal,
+#settingsModal,
+#privacyModal{
+  position:fixed;
+  inset:0;
+  background:rgba(8,10,20,.8);
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+  z-index:9999;
+}
+
+.modal-content{
+  width:min(1400px,96vw);
+}
+
+#modal .modal-content > button{
+  margin-top:12px;
+}
+
+iframe{
+  width:100%;
+  height:min(78vh,900px);
+  border:0;
+  border-radius:12px;
+}
+
 .settings-content{
   width:min(480px, 92vw);
+  box-sizing:border-box;
   background:var(--surface);
-  border-radius:12px;
-  padding:24px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px 28px;
   position:relative;
   max-height:85vh;
   overflow-y:auto;
+}
+
+.settings-content h2{
+  margin:0 0 4px;
+  font-size:20px;
 }
 
 .modal-close{
   position:fixed;
   top:calc(50% - 42.5vh + 20px);
   right:calc(50% - min(240px, 46vw) + 4px);
-  background:var(--surface-2);
-  border:1px solid var(--border);
-  border-radius:999px;
   width:32px;
   height:32px;
   padding:0;
@@ -1116,9 +1060,8 @@ body.hjm-theme .date-input .filter-label{
   display:flex;
   align-items:center;
   justify-content:center;
-  color:var(--text);
+  border-radius:999px;
   font-size:18px;
-  cursor:pointer;
   z-index:10001;
 }
 
@@ -1127,14 +1070,10 @@ body.hjm-theme .date-input .filter-label{
   top:1px;
 }
 
-.modal-close:hover{
-  background:var(--surface-hover);
-}
-
 .settings-section{
   margin-top:20px;
   padding-top:20px;
-  border-top:1px solid var(--border);
+  border-top:1px solid var(--border-subtle);
 }
 
 .settings-section:first-of-type{
@@ -1162,22 +1101,103 @@ body.hjm-theme .date-input .filter-label{
 }
 
 .settings-danger button{
-  background:#7f1d1d;
-  border-color:#b91c1c;
+  background:rgba(248,113,113,.12);
+  border-color:var(--danger);
   color:#fecaca;
 }
 
 .settings-danger button:hover{
-  background:#991b1b;
+  background:rgba(248,113,113,.22);
+  border-color:var(--danger);
 }
 
-.auth-hint-static{
+/* =========================
+   トースト通知・プレイリスト追加メニュー
+========================= */
+.toast{
   position:fixed;
-  top:56px;
-  right:16px;
+  left:50%;
+  bottom:24px;
+  transform:translate(-50%, 20px);
+  background:var(--surface-2);
+  color:var(--text);
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow);
+  padding:10px 20px;
+  border-radius:999px;
+  font-size:14px;
+  opacity:0;
+  transition:.25s;
+  z-index:100;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%, 0);
+}
+
+.playlist-menu{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  padding:6px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:180px;
+  z-index:100;
+}
+
+.playlist-menu-title{
   font-size:12px;
-  color:var(--text-muted);
-  z-index:50;
+  color:var(--text-subtle);
+  padding:4px 8px 6px;
+}
+
+.playlist-menu-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  text-align:left;
+  background:transparent;
+  border:none;
+  color:var(--text);
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:13px;
+  white-space:nowrap;
+}
+
+.playlist-menu-item:hover{
+  background:var(--surface-2);
+}
+
+.playlist-menu-check{
+  font-size:14px;
+}
+
+.playlist-menu-new{
+  border-top:1px solid var(--border-subtle);
+  border-radius:0 0 8px 8px;
+  margin-top:2px;
+  padding-top:9px;
+  color:var(--link);
+}
+
+/* =========================
+   ブックマーク（曲）・連続再生プレーヤー
+========================= */
+#playlists{
+  padding-bottom:110px;
+}
+
+.playlist-layout{
+  display:grid;
+  grid-template-columns:2fr 3fr;
+  gap:16px;
+  align-items:start;
 }
 
 .playlist-accordion-wrap{
@@ -1189,12 +1209,16 @@ body.hjm-theme .date-input .filter-label{
 .new-playlist-btn{
   width:100%;
   box-sizing:border-box;
+  padding:10px 14px;
+  background:transparent;
+  border-style:dashed;
 }
 
 .playlist-accordion{
   background:var(--surface);
-  border-radius:12px;
   border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
   max-height:60vh;
   overflow-y:auto;
 }
@@ -1203,9 +1227,14 @@ body.hjm-theme .date-input .filter-label{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:12px 14px;
+  padding:12px 16px;
   cursor:pointer;
-  border-bottom:1px solid var(--border);
+  border-bottom:1px solid var(--border-subtle);
+  transition:background .15s;
+}
+
+.playlist-accordion-header:hover{
+  background:var(--row-hover);
 }
 
 .playlist-accordion-header:last-child{
@@ -1221,70 +1250,58 @@ body.hjm-theme .date-input .filter-label{
   font-weight:700;
 }
 
+.playlist-count{
+  font-size:12px;
+  font-weight:400;
+  color:var(--text-subtle);
+  margin-left:6px;
+}
+
 .playlist-accordion-actions{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:6px;
 }
 
 .playlist-accordion-actions button{
-  padding:4px 8px;
+  padding:3px 8px;
   font-size:12px;
+  background:transparent;
 }
 
 .playlist-accordion-chevron{
   font-size:12px;
-  color:var(--text-muted);
+  color:var(--text-subtle);
   margin-left:4px;
 }
 
+.playlist-accordion-body{
+  padding:4px 0;
+}
+
+.playlist-accordion-body.hidden{
+  display:none;
+}
+
+.playlist-accordion-body-scroll{
+  max-height:420px;
+  overflow-y:scroll;
+}
+
+.playlist-empty-hint{
+  color:var(--text-muted);
+  padding:8px 16px;
+}
+
+.playlist-song-header,
 .playlist-song-row{
   display:grid;
   grid-template-columns:20px 26px 26px 1fr 80px 40px 48px;
   align-items:center;
   gap:8px;
-  padding:8px 20px 8px 20px;
-  border-bottom:1px solid var(--border-subtle);
-  cursor:pointer;
-}
-
-.playlist-song-row:hover{
-  background:var(--surface-2);
-}
-
-.playlist-song-row.now-playing{
-  background:var(--accent-soft);
-}
-
-.playlist-song-info{
-  flex:1;
-  min-width:0;
-}
-
-.playlist-song-title{
-  font-size:13px;
-  font-weight:600;
-  white-space:normal;
-  overflow-wrap:break-word;
-}
-
-.playlist-song-artist{
-  font-size:12px;
-  color:var(--text-muted);
-}
-
-.playlist-song-date{
-  font-size:11px;
-  color:var(--text-muted);
-  white-space:nowrap;
-  text-align:right;
 }
 
 .playlist-song-header{
-  display:grid;
-  grid-template-columns:20px 26px 26px 1fr 80px 40px 48px;
-  align-items:center;
-  gap:8px;
   padding:6px 36px 6px 20px;
   font-size:11px;
   color:var(--text-subtle);
@@ -1309,15 +1326,134 @@ body.hjm-theme .date-input .filter-label{
   flex-shrink:0;
 }
 
-.playlist-accordion-body-scroll{
-  max-height:420px;
-  overflow-y:scroll;
+.playlist-song-row{
+  padding:8px 20px;
+  border-bottom:1px solid var(--border-subtle);
+  cursor:pointer;
+  transition:background .15s;
+}
+
+.playlist-song-row:hover{
+  background:var(--row-hover);
+}
+
+.playlist-song-row.now-playing{
+  background:var(--accent-soft);
+}
+
+.playlist-song-row.dragging{
+  opacity:.5;
+  box-shadow:0 8px 16px rgba(0,0,0,.4);
+  transform:scale(1.02);
+  background:var(--surface-2);
+  z-index:10;
+  position:relative;
+}
+
+.playlist-song-row.drag-over-top{
+  box-shadow:inset 0 2px 0 0 var(--accent);
+}
+
+.playlist-song-row.drag-over-bottom{
+  box-shadow:inset 0 -2px 0 0 var(--accent);
+}
+
+.playlist-drag-handle{
+  cursor:grab;
+  color:var(--text-subtle);
+  font-size:16px;
+  padding:0 4px;
+  user-select:none;
+}
+
+.playlist-drag-handle:active{
+  cursor:grabbing;
+}
+
+.playlist-song-reorder{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.playlist-song-reorder button{
+  padding:2px 6px;
+  font-size:10px;
+  line-height:1;
+  background:transparent;
+}
+
+.playlist-song-reorder button:disabled{
+  opacity:.3;
+  cursor:not-allowed;
+}
+
+.playlist-play-in-app-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  border:none;
+  color:var(--accent);
+  padding:4px;
+}
+
+.playlist-play-in-app-btn:hover{
+  background:transparent;
+  color:var(--accent-strong);
+}
+
+.playlist-song-info{
+  flex:1;
+  min-width:0;
+}
+
+.playlist-song-title{
+  font-size:13px;
+  font-weight:700;
+  white-space:normal;
+  overflow-wrap:break-word;
+}
+
+.playlist-song-artist{
+  font-size:12px;
+  color:var(--text-muted);
+}
+
+.playlist-song-date,
+.playlist-song-duration{
+  font-size:11px;
+  color:var(--text-subtle);
+  white-space:nowrap;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.playlist-song-remove{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  margin-left:20px;
+  color:var(--text-subtle);
+  background:transparent;
+  border:1px solid var(--border-strong);
+  border-radius:8px;
+}
+
+.playlist-song-remove:hover{
+  background:transparent;
+  color:var(--danger);
+  border-color:var(--danger);
 }
 
 .playlist-now-playing{
   background:var(--surface);
-  border-radius:12px;
   border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
   padding:12px;
 }
 
@@ -1325,7 +1461,7 @@ body.hjm-theme .date-input .filter-label{
   position:relative;
   aspect-ratio:16/9;
   background:#000;
-  border-radius:8px;
+  border-radius:10px;
   overflow:hidden;
   margin-bottom:10px;
 }
@@ -1348,7 +1484,7 @@ body.hjm-theme .date-input .filter-label{
 }
 
 .playlist-now-title{
-  font-size:14px;
+  font-size:15px;
   font-weight:700;
 }
 
@@ -1357,6 +1493,7 @@ body.hjm-theme .date-input .filter-label{
   color:var(--text-muted);
 }
 
+/* 下部の操作バー */
 .playlist-controlbar{
   position:fixed;
   left:50%;
@@ -1365,8 +1502,12 @@ body.hjm-theme .date-input .filter-label{
   width:100%;
   max-width:1350px;
   box-sizing:border-box;
-  background:var(--surface);
-  border-top:1px solid var(--border);
+  background:rgba(22,27,46,.9);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--border);
+  border-bottom:0;
+  border-radius:var(--radius) var(--radius) 0 0;
   padding:12px 20px;
   z-index:100;
 }
@@ -1375,7 +1516,7 @@ body.hjm-theme .date-input .filter-label{
   display:flex;
   align-items:center;
   gap:10px;
-  margin-bottom:10px;
+  margin-bottom:8px;
 }
 
 .playlist-time-label{
@@ -1383,6 +1524,7 @@ body.hjm-theme .date-input .filter-label{
   color:var(--text-muted);
   min-width:38px;
   flex-shrink:0;
+  font-variant-numeric:tabular-nums;
 }
 
 .playlist-time-label:last-child{
@@ -1394,7 +1536,9 @@ body.hjm-theme .date-input .filter-label{
   appearance:none;
   flex:1;
   height:6px;
-  background:var(--surface-hover);
+  min-width:0;
+  background:var(--surface-2);
+  border:0;
   border-radius:3px;
   box-sizing:border-box;
   margin:0;
@@ -1423,8 +1567,13 @@ body.hjm-theme .date-input .filter-label{
 
 #playlistSeek::-moz-range-track{
   height:6px;
-  background:var(--surface-hover);
+  background:var(--surface-2);
   border-radius:3px;
+}
+
+#playlistSeek:disabled{
+  opacity:.3;
+  cursor:not-allowed;
 }
 
 .playlist-controls{
@@ -1445,7 +1594,6 @@ body.hjm-theme .date-input .filter-label{
   width:44px;
   height:44px;
   border-radius:50%;
-  cursor:pointer;
   padding:0;
   line-height:1;
 }
@@ -1459,94 +1607,26 @@ body.hjm-theme .date-input .filter-label{
   color:var(--accent);
 }
 
-.playlist-ctrl-main{
-  width:60px;
-  height:60px;
-  background:var(--accent);
-  color:var(--on-accent);
-  border-radius:50%;
-}
-
-.playlist-ctrl-main:hover{
-  color:var(--on-accent);
-  background:var(--accent-strong);
-}
-
-@media (max-width: 900px){
-  .playlist-layout{
-    grid-template-columns:1fr;
-  }
-}
-
-.playlist-accordion-body.hidden{
-  display:none;
-}
-
-.playlist-accordion-body{
-  padding:4px 0;
-}
-
-.playlist-play-in-app-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:transparent;
-  border:none;
-  color:var(--text);
-  cursor:pointer;
-  padding:4px;
-}
-
-.playlist-count{
-  font-size:12px;
-  font-weight:400;
-  color:var(--text-muted);
-  margin-left:6px;
-}
-
-.playlist-song-duration{
-  font-size:11px;
-  color:var(--text-muted);
-  white-space:nowrap;
-  text-align:right;
-}
-
-.playlist-song-remove{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:32px;
-  height:32px;
-  padding:0;
-  margin-left:20px;
-  color:var(--text-muted);
-  background:transparent;
-  border:1px solid var(--border);
-  border-radius:8px;
-  cursor:pointer;
-}
-
-.playlist-song-remove:hover{
-  color:#f87171;
-  border-color:#f87171;
-}
-
-#playlists{
-  padding-bottom:100px;
-}
-
 .playlist-ctrl-btn:disabled{
-  opacity:0.3;
+  opacity:.3;
   cursor:not-allowed;
 }
 
 .playlist-ctrl-btn:disabled:hover{
   color:var(--text-muted);
+  background:transparent;
 }
 
-#playlistSeek:disabled{
-  opacity:0.3;
-  cursor:not-allowed;
+.playlist-ctrl-main{
+  width:56px;
+  height:56px;
+  background:var(--accent);
+  color:var(--on-accent);
+}
+
+.playlist-ctrl-main:hover{
+  background:var(--accent-strong);
+  color:var(--on-accent);
 }
 
 .playlist-ctrl-btn svg{
@@ -1557,4 +1637,154 @@ body.hjm-theme .date-input .filter-label{
 .playlist-ctrl-main svg{
   width:26px;
   height:26px;
+}
+
+/* =========================
+   画面幅ごとの調整
+========================= */
+@media (max-width: 1200px){
+  .grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 900px){
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .summary-row-wrap{
+    grid-template-columns:1fr;
+  }
+
+  .playlist-layout{
+    grid-template-columns:1fr;
+  }
+
+  .toolbar input{
+    flex-basis:100%;
+  }
+}
+
+@media (max-width: 600px){
+  body{
+    padding:8px 12px 40px;
+  }
+
+  .site-header{
+    padding:10px 12px;
+    gap:10px;
+    margin-bottom:16px;
+  }
+
+  h1.page-title{
+    font-size:18px;
+  }
+
+  .header-account{
+    margin-left:0;
+    width:100%;
+    justify-content:space-between;
+  }
+
+  .tabs{
+    width:100%;
+    box-sizing:border-box;
+  }
+
+  .tab-button{
+    flex:1 1 auto;
+    padding:7px 10px;
+    font-size:13px;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .summary{
+    gap:8px;
+  }
+
+  .summary-row{
+    padding:10px 12px;
+  }
+
+  .summary .label{
+    font-size:11px;
+  }
+
+  .summary .value{
+    font-size:20px;
+  }
+
+  .filter-area,
+  .date-filter-area{
+    padding:14px;
+  }
+
+  .card{
+    padding:16px;
+  }
+
+  .stream-title-row{
+    font-size:16px;
+  }
+
+  td{
+    padding:10px 8px;
+    font-size:14px;
+  }
+
+  thead th{
+    padding:12px 8px;
+  }
+
+  #songsTable td:nth-child(1){
+    font-size:14px;
+  }
+
+  #songsTable td{
+    padding:10px 6px;
+  }
+
+  #songsTable th:nth-child(1),
+  #songsTable td:nth-child(1){
+    width:28%;
+  }
+
+  #songsTable th:nth-child(2),
+  #songsTable td:nth-child(2){
+    width:24%;
+  }
+
+  #songsTable th:nth-child(3),
+  #songsTable td:nth-child(3){
+    width:10%;
+  }
+
+  #songsTable th:nth-child(4),
+  #songsTable td:nth-child(4){
+    width:24%;
+  }
+
+  #songsTable th:nth-child(5),
+  #songsTable td:nth-child(5){
+    width:14%;
+    font-size:12px;
+  }
+
+  .song-date{
+    font-size:11px;
+  }
+
+  .tabs{
+    border-radius:var(--radius);
+  }
+
+  .startDate,
+  .endDate{
+    flex:1 1 120px;
+    width:auto;
+  }
 }
