@@ -1673,10 +1673,10 @@ iframe{
 }
 
 /* =========================
-   スマホ・タブレット（タッチ操作の端末）
+   スマホ・タブレット（タッチ操作の端末、または画面の物理幅が1024px以下の端末）
    ※ページ全体はPCと同じ表示のまま、ブックマーク（曲）の再生画面だけリストの下に並べる
 ========================= */
-@media (hover: none) and (pointer: coarse){
+@media (hover: none), (pointer: coarse), (max-device-width: 1024px){
   .playlist-layout{
     grid-template-columns:1fr;
   }
