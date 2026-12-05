@@ -590,7 +590,14 @@ h1.page-title{
   flex-basis:100%;
   display:flex;
   flex-wrap:wrap;
+  align-items:center;
   gap:8px;
+}
+
+.sort-label{
+  font-size:14px;
+  color:var(--chrome-muted);
+  white-space:nowrap;
 }
 
 .toolbar select{
@@ -619,7 +626,7 @@ thead th{
   z-index:2;
   background:var(--surface-head);
   color:#475569;
-  font-size:12px;
+  font-size:14px;
   font-weight:700;
   letter-spacing:.04em;
   text-align:left;
@@ -629,7 +636,7 @@ thead th{
 
 td{
   padding:12px 16px;
-  font-size:15px;
+  font-size:17px;
   vertical-align:middle;
 }
 
@@ -697,7 +704,6 @@ td{
 }
 
 #songsTable td:nth-child(1){
-  font-size:16px;
   font-weight:700;
 }
 
@@ -711,7 +717,7 @@ td{
 }
 
 #songsTable td:nth-child(5){
-  font-size:13px;
+  font-size:15px;
   font-weight:500;
   color:var(--warm);
 }
@@ -735,7 +741,7 @@ td{
 }
 
 .song-date{
-  font-size:12px;
+  font-size:14px;
   line-height:1.4;
   color:var(--text-muted);
   font-variant-numeric:tabular-nums;
@@ -745,7 +751,7 @@ td{
 #artistsTable tr.artist-header td{
   background:var(--surface-head);
   font-weight:700;
-  font-size:15px;
+  font-size:17px;
   padding:10px 16px;
   border-top:1px solid var(--border-strong);
 }
@@ -1664,6 +1670,16 @@ iframe{
 .playlist-ctrl-main svg{
   width:26px;
   height:26px;
+}
+
+/* =========================
+   スマホ・タブレット（タッチ操作の端末）
+   ※ページ全体はPCと同じ表示のまま、ブックマーク（曲）の再生画面だけリストの下に並べる
+========================= */
+@media (hover: none) and (pointer: coarse){
+  .playlist-layout{
+    grid-template-columns:1fr;
+  }
 }
 
 /* =========================
