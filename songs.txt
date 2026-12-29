@@ -1,6 +1,6 @@
 video: https://www.youtube.com/watch?v=O8mWt46bHdI
 
-status: メン限
+status: メンバー限定
 note: アカペラで1曲歌唱
 
 video: https://www.youtube.com/watch?v=kd9EHquxBRA
