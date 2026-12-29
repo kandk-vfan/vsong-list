@@ -85,6 +85,11 @@ function getFilteredData(){
   return result;
 }
 
+// 曲が登録されていない配信のデータ(noSongs)を除いたもの。曲・アーティストの一覧や集計で使う
+function getFilteredSongData(){
+  return getFilteredData().filter(d => !d.noSongs);
+}
+
 function syncDateInputs(start, end){
   document.querySelectorAll(".startDate").forEach(el=>{
     el.value = start;
@@ -266,7 +271,7 @@ function renderSummary(){
   let src;
 
   if(isStreams){
-    let base = getFilteredData();
+    let base = getFilteredSongData();
 
     const unplayableOnly = document.getElementById("filterStreamsUnplayable")?.checked;
     if(unplayableOnly){
@@ -285,7 +290,7 @@ function renderSummary(){
     }
 
   }else{
-    let base = getFilteredData();
+    let base = getFilteredSongData();
 
     const unplayableOnly = document.getElementById("filterUnplayable")?.checked;
     if(unplayableOnly){
@@ -328,7 +333,7 @@ function renderSummary(){
 }
 
 function renderSongs(){
-  let src = getFilteredData();
+  let src = getFilteredSongData();
 
   const unplayableOnly = document.getElementById("filterUnplayable")?.checked;
   if(unplayableOnly){
@@ -501,7 +506,7 @@ function renderSongs(){
 }
 
 function renderArtists(){
-  const src = getFilteredData();
+  const src = getFilteredSongData();
 
   const map={};
 
@@ -596,10 +601,11 @@ function renderStreams(){
         title:d.videoTitle,
         latestDate:new Date(d.date),
         streamNote:d.streamNote || "",
+        status:d.status || "public",
         songs:[]
       };
     }
-    map[d.videoId].songs.push(d);
+    if(!d.noSongs) map[d.videoId].songs.push(d);
   
     const dDate = new Date(d.date);
     if(dDate > map[d.videoId].latestDate){
@@ -666,7 +672,7 @@ function renderStreams(){
         note: s.note.trim()
       }));
 
-    const videoStatus = unique[0]?.status || "public";
+    const videoStatus = v.status;
     
     function isMatch(s){
       if(!keywords[0]) return false;
