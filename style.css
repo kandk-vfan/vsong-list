@@ -1036,7 +1036,7 @@ body.hjm-theme #artistsTable tr.artist-songs-row{ background:#ffffff; }
 
 /* 上に戻る */
 #toTop{
-  position:fixed; right:24px; bottom:24px; z-index:100;
+  position:fixed; right:60px; bottom:110px; z-index:100;
   display:flex; align-items:center; gap:6px;
   padding:12px 18px; border-radius:999px; font-size:15px; font-weight:700;
   box-shadow:0 4px 14px rgba(0,0,0,.4);
