@@ -3,8 +3,6 @@ video: https://www.youtube.com/watch?v=O8mWt46bHdI
 status: メンバー限定
 note: アカペラで1曲歌唱
 
-1:04:18-1:07:59 スクランブルメンタル / ASOBOiSM | アカペラ
-
 video: https://www.youtube.com/watch?v=kd9EHquxBRA
 
 0:05:38-0:10:29 フェイク / Mr.Children
