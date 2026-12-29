@@ -332,6 +332,14 @@ function renderSummary(){
   }
 }
 
+// 曲一覧ページで使う短い表記
+function shortStatusLabel(status){
+  if(status === "unlisted") return "🔒 限定公開";
+  if(status === "gone") return "🔒 非公開/削除";
+  if(status === "members") return "🔒 メンバー限定";
+  return "";
+}
+
 function renderSongs(){
   let src = getFilteredSongData();
 
@@ -486,15 +494,15 @@ function renderSongs(){
     ${s.displayNote.includes("・") ? `
     <div class="play-group">
       ${renderPlayButton(s.latestOngen)}
-      <div class="song-date">${formatDate(s.latestOngen.date)}<br>(音源)${s.latestOngen.status && s.latestOngen.status !== "public" ? `<br>${statusLabel(s.latestOngen.status)}` : ""}</div>
+      <div class="song-date">${formatDate(s.latestOngen.date)}<br>(音源)${s.latestOngen.status && s.latestOngen.status !== "public" ? `<br>${shortStatusLabel(s.latestOngen.status)}` : ""}</div>
     </div>
     <div class="play-group">
       ${renderPlayButton(s.latestHikigatari)}
-      <div class="song-date">${formatDate(s.latestHikigatari.date)}<br>(弾き語り)${s.latestHikigatari.status && s.latestHikigatari.status !== "public" ? `<br>${statusLabel(s.latestHikigatari.status)}` : ""}</div>
+      <div class="song-date">${formatDate(s.latestHikigatari.date)}<br>(弾き語り)${s.latestHikigatari.status && s.latestHikigatari.status !== "public" ? `<br>${shortStatusLabel(s.latestHikigatari.status)}` : ""}</div>
     </div>
     ` : `
     ${renderPlayButton(s.latest)}
-    <div class="song-date">${formatDate(s.latest.date)}${s.latest.status && s.latest.status !== "public" ? `<br>${statusLabel(s.latest.status)}` : ""}</div>
+    <div class="song-date">${formatDate(s.latest.date)}${s.latest.status && s.latest.status !== "public" ? `<br>${shortStatusLabel(s.latest.status)}` : ""}</div>
     `}
   </div>
 </td>
@@ -573,13 +581,10 @@ function renderArtists(){
       getYomi(t1, a).localeCompare(getYomi(t2, a),"ja")
     );
 
-    songs.forEach(t=>{
-      html+=`
-<tr class="artist-song-row">
-<td></td>
-<td>${t}</td>
+    html+=`
+<tr class="artist-songs-row">
+<td colspan="2"><div class="artist-songs">${songs.map(t=>`<div>${t}</div>`).join("")}</div></td>
 </tr>`;
-    });
   });
 
   tbody.innerHTML=html;
@@ -732,7 +737,7 @@ ${renderPlayButton({videoId: vid, time: s.time, status: s.status})}
     container.appendChild(card);
   });
 
-  document.getElementById("streamsCount").innerText = `配信数：${hitCount}件`;
+  document.getElementById("streamsCount").innerHTML = `<div class="summary-row"><span class="label">配信数</span><span class="value">${hitCount}</span></div>`;
   
   if(hitCount===0){
     container.innerHTML="<p>該当する結果がありません</p>";
@@ -875,3 +880,9 @@ document.getElementById("filterHikigatari").addEventListener("change", renderAll
 
 document.getElementById("filterStreamsUnplayable")?.addEventListener("change", renderAll);
 document.getElementById("filterUnplayable")?.addEventListener("change", renderAll);
+
+const toTop = document.getElementById("toTop");
+window.addEventListener("scroll", ()=>{
+  toTop.classList.toggle("hidden", window.scrollY < 600);
+});
+toTop.addEventListener("click", ()=>window.scrollTo({top:0}));

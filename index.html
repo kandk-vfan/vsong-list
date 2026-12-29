@@ -4,6 +4,8 @@
 <base href="./">
 <meta charset="UTF-8">
 <title>hajime Songs</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5/700.css">
 <link rel="stylesheet" href="style.css">
 
 <link rel="icon" type="image/svg+xml" href="drink.svg">
@@ -27,34 +29,32 @@
 
 <div id="songs" class="section">
 
-  <div class="summary-row-wrap">
-  
-    <div class="summary" id="songsSummary"></div>
-  
-    <div class="filter-area">
-      <div class="global-filter">
-        <span class="filter-label">🎵全曲</span>
-        <label class="toggle">
-          <input type="checkbox" class="monetizedToggle">
-          <span class="slider"></span>
-        </label>
-        <span class="filter-label">📌収益化後のみ（2026/02/24以降）</span>
-      </div>
-  
-      <div class="filter-message">
-        　※音源の関係で歌えない曲があるかもしれないので、<br>
-        　　リクエストを通したい場合は絞り込み推奨
-      </div>
+  <div class="controls">
+
+    <div class="search-row">
+      <input id="searchSongs" placeholder="曲名・アーティスト名（&&でAND検索可）">
+      <details class="search-detail">
+        <summary>詳細検索</summary>
+        <div class="search-options">
+          <label><input type="checkbox" id="exactMatchSongs"><span>完全一致</span></label>
+          <label><input type="checkbox" id="caseSensitiveSongs"><span>大文字・小文字を区別</span></label>
+        </div>
+      </details>
+      <button id="clearSongs" class="clear-btn">クリア</button>
     </div>
-  
-    <div class="date-filter-area">
-      <div class="date-input">
-        <span class="filter-label">📅期間</span>
-        <input type="date" class="startDate">
-        <span>〜</span>
-        <input type="date" class="endDate">
-      </div>
-  
+
+    <div class="check-row">
+      <label class="note-filter"><input type="checkbox" class="monetizedToggle"><span>収益化後のみ（2026/02/24以降）</span></label>
+      <label class="note-filter"><input type="checkbox" id="filterHikigatari"><span>弾き語りで歌ったことがある曲</span></label>
+      <label class="note-filter"><input type="checkbox" id="filterUnplayable"><span>視聴可能のみ</span></label>
+      <span class="filter-message">※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は「収益化後のみ」推奨</span>
+    </div>
+
+    <div class="date-row">
+      <span class="filter-label">📅期間</span>
+      <input type="date" class="startDate">
+      <span>〜</span>
+      <input type="date" class="endDate">
       <div class="quick-buttons">
         <button type="button" data-type="thisMonth">今月</button>
         <button type="button" data-type="lastMonth">先月</button>
@@ -64,41 +64,26 @@
         <button type="button">リセット</button>
       </div>
     </div>
-  
+
   </div>
 
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterHikigatari">
-      <span>弾き語りで歌ったことがある曲</span>
-    </label>
-  </div>
-
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterUnplayable">
-      <span>視聴可能のみ</span>
-    </label>
-  </div>
-
-  <div class="toolbar">
-    <input id="searchSongs" placeholder="曲名・アーティスト名（&&でAND検索可）">
-    <button id="clearSongs" class="clear-btn">クリア</button>
-  
-    <div class="search-options">
-      <label><input type="checkbox" id="exactMatchSongs"><span>完全一致</span></label>
-      <label><input type="checkbox" id="caseSensitiveSongs"><span>大文字・小文字を区別</span></label>
+  <div class="list-head">
+    <div class="stats">
+      <div class="summary" id="songsSummary"></div>
     </div>
-    <select id="sortSongsType">
-      <option value="title">曲名</option>
-      <option value="artist">アーティスト</option>
-      <option value="count">回数</option>
-      <option value="date">最新歌唱日</option>
-    </select>
-    <select id="sortSongsOrder">
-      <option value="asc">昇順</option>
-      <option value="desc">降順</option>
-    </select>
+    <div class="sort-group">
+      <span class="sort-label">並び替え</span>
+        <select id="sortSongsType">
+              <option value="title">曲名</option>
+              <option value="artist">アーティスト</option>
+              <option value="count">回数</option>
+              <option value="date">最新歌唱日</option>
+            </select>
+        <select id="sortSongsOrder">
+              <option value="asc">昇順</option>
+              <option value="desc">降順</option>
+            </select>
+    </div>
   </div>
 
   <table id="songsTable">
@@ -111,34 +96,32 @@
 
 <div id="streams" class="section hidden">
 
-  <div class="summary-row-wrap">
-  
-    <div class="summary" id="streamsSummary"></div>
-  
-    <div class="filter-area">
-      <div class="global-filter">
-        <span class="filter-label">🎵全曲</span>
-        <label class="toggle">
-          <input type="checkbox" class="monetizedToggle">
-          <span class="slider"></span>
-        </label>
-        <span class="filter-label">📌収益化後のみ（2026/02/24以降）</span>
-      </div>
-  
-      <div class="filter-message">
-        　※音源の関係で歌えない曲があるかもしれないので、<br>
-        　　リクエストを通したい場合は絞り込み推奨
-      </div>
+  <div class="controls">
+
+    <div class="search-row">
+      <input id="searchStreams" placeholder="曲名・アーティスト名（&&でAND検索可）">
+      <details class="search-detail">
+        <summary>詳細検索</summary>
+        <div class="search-options">
+          <label><input type="checkbox" id="exactMatchStreams"><span>完全一致</span></label>
+          <label><input type="checkbox" id="caseSensitiveStreams"><span>大文字・小文字を区別</span></label>
+        </div>
+      </details>
+      <button id="clearStreams" class="clear-btn">クリア</button>
     </div>
 
-    <div class="date-filter-area">
-      <div class="date-input">
-        <span class="filter-label">📅期間</span>
-        <input type="date" class="startDate">
-        <span>〜</span>
-        <input type="date" class="endDate">
-      </div>
-  
+    <div class="check-row">
+      <label class="note-filter"><input type="checkbox" class="monetizedToggle"><span>収益化後のみ（2026/02/24以降）</span></label>
+      <label class="note-filter"><input type="checkbox" id="filterStreamsHikigatari"><span>弾き語り配信のみ</span></label>
+      <label class="note-filter"><input type="checkbox" id="filterStreamsUnplayable"><span>視聴可能のみ</span></label>
+      <span class="filter-message">※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は「収益化後のみ」推奨</span>
+    </div>
+
+    <div class="date-row">
+      <span class="filter-label">📅期間</span>
+      <input type="date" class="startDate">
+      <span>〜</span>
+      <input type="date" class="endDate">
       <div class="quick-buttons">
         <button type="button" data-type="thisMonth">今月</button>
         <button type="button" data-type="lastMonth">先月</button>
@@ -148,71 +131,52 @@
         <button type="button">リセット</button>
       </div>
     </div>
-  
+
   </div>
 
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterStreamsHikigatari">
-      <span>弾き語り配信のみ</span>
-    </label>
-  </div>
-
-  <div class="note-filter-row">
-    <label class="note-filter">
-      <input type="checkbox" id="filterStreamsUnplayable">
-      <span>視聴可能のみ</span>
-    </label>
-  </div>
-
-  <div class="toolbar">
-    <input id="searchStreams" placeholder="曲名・アーティスト名（&&でAND検索可）">
-    <button id="clearStreams" class="clear-btn">クリア</button>
-  
-    <div class="search-options">
-      <label><input type="checkbox" id="exactMatchStreams"><span>完全一致</span></label>
-      <label><input type="checkbox" id="caseSensitiveStreams"><span>大文字・小文字を区別</span></label>
+  <div class="list-head">
+    <div class="stats">
+      <div id="streamsCount"></div>
+      <div class="summary" id="streamsSummary"></div>
     </div>
-    <select id="sortStreamsOrder">
-      <option value="desc">新しい順</option>
-      <option value="asc">古い順</option>
-    </select>
+    <div class="sort-group">
+      <span class="sort-label">並び替え</span>
+        <select id="sortStreamsOrder">
+              <option value="desc">新しい順</option>
+              <option value="asc">古い順</option>
+            </select>
+    </div>
   </div>
 
-  <div id="streamsCount"></div>
   <div id="streamsContainer"></div>
 </div>
 
 <div id="artists" class="section hidden">
 
-  <div class="summary-row-wrap">
-  
-    <div class="summary" id="artistsSummary"></div>
-  
-    <div class="filter-area">
-      <div class="global-filter">
-        <span class="filter-label">🎵全曲</span>
-        <label class="toggle">
-          <input type="checkbox" class="monetizedToggle">
-          <span class="slider"></span>
-        </label>
-        <span class="filter-label">📌収益化後のみ（2026/02/24以降）</span>
-      </div>
+  <div class="controls">
 
-      <div class="filter-message">
-        　※音源の関係で歌えない曲があるかもしれないので、<br>
-        　　リクエストを通したい場合は絞り込み推奨
-      </div>
+    <div class="search-row">
+      <input id="searchArtists" placeholder="曲名・アーティスト名（&&でAND検索可）">
+      <details class="search-detail">
+        <summary>詳細検索</summary>
+        <div class="search-options">
+          <label><input type="checkbox" id="exactMatchArtists"><span>完全一致</span></label>
+          <label><input type="checkbox" id="caseSensitiveArtists"><span>大文字・小文字を区別</span></label>
+        </div>
+      </details>
+      <button id="clearArtists" class="clear-btn">クリア</button>
     </div>
 
-    <div class="date-filter-area">
-      <div class="date-input">
-        <span class="filter-label">📅期間</span>
-        <input type="date" class="startDate">
-        <span>〜</span>
-        <input type="date" class="endDate">
-      </div>
-  
+    <div class="check-row">
+      <label class="note-filter"><input type="checkbox" class="monetizedToggle"><span>収益化後のみ（2026/02/24以降）</span></label>
+      <span class="filter-message">※音源の関係で歌えない曲があるかもしれないので、リクエストを通したい場合は「収益化後のみ」推奨</span>
+    </div>
+
+    <div class="date-row">
+      <span class="filter-label">📅期間</span>
+      <input type="date" class="startDate">
+      <span>〜</span>
+      <input type="date" class="endDate">
       <div class="quick-buttons">
         <button type="button" data-type="thisMonth">今月</button>
         <button type="button" data-type="lastMonth">先月</button>
@@ -224,24 +188,22 @@
     </div>
 
   </div>
-  
-  <div class="toolbar">
-    <input id="searchArtists" placeholder="曲名・アーティスト名（&&でAND検索可）">
-    <button id="clearArtists" class="clear-btn">クリア</button>
-  
-    <div class="search-options">
-      <label><input type="checkbox" id="exactMatchArtists"><span>完全一致</span></label>
-      <label><input type="checkbox" id="caseSensitiveArtists"><span>大文字・小文字を区別</span></label>
-    </div>
-    <select id="sortArtistsType">
-      <option value="name">アーティスト名</option>
-      <option value="count">曲数</option>
-    </select>
 
-    <select id="sortArtistsOrder">
-      <option value="asc">昇順</option>
-      <option value="desc">降順</option>
-    </select>
+  <div class="list-head">
+    <div class="stats">
+      <div class="summary" id="artistsSummary"></div>
+    </div>
+    <div class="sort-group">
+      <span class="sort-label">並び替え</span>
+        <select id="sortArtistsType">
+              <option value="name">アーティスト名</option>
+              <option value="count">曲数</option>
+            </select>
+        <select id="sortArtistsOrder">
+              <option value="asc">昇順</option>
+              <option value="desc">降順</option>
+            </select>
+    </div>
   </div>
 
   <table id="artistsTable">
@@ -254,6 +216,8 @@
     <tbody id="artistsBody"></tbody>
   </table>
 </div>
+
+<button id="toTop" class="hidden" type="button" aria-label="上に戻る">↑<span>上に戻る</span></button>
 
 <div id="modal" class="hidden">
   <div class="modal-content">
