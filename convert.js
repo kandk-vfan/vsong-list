@@ -10,6 +10,7 @@ let videoInfo = null;
 const results = [];
 const streamNotes = {};
 const manualStatuses = {};
+const registeredVideos = {};
 
 // songs.txtに手動で書く status: の日本語表記 -> 内部コード
 const STATUS_MAP = {
@@ -161,6 +162,7 @@ function parseSongLine(line) {
     
         videoCache[videoId] = videoInfo;
       }
+      registeredVideos[videoId] = videoInfo;
       continue;
     }
     
@@ -193,6 +195,26 @@ function parseSongLine(line) {
       date: videoInfo.date,
       time: parsed.time,
       endTime: parsed.endTime || ""
+    });
+  }
+
+  // 曲が1曲も登録されていない配信は、配信一覧に表示するためのデータだけ出力する
+  const videosWithSongs = new Set(results.map(item => item.videoId));
+
+  for (const [id, info] of Object.entries(registeredVideos)) {
+    if (videosWithSongs.has(id)) continue;
+
+    results.push({
+      title: "",
+      artist: "",
+      note: "",
+      streamNote: "",
+      status: "",
+      videoId: id,
+      videoTitle: info.title,
+      date: info.date,
+      time: "",
+      noSongs: true
     });
   }
 
