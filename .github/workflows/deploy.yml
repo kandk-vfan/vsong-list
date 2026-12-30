@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - hjm
+      - sayomachi
       - onlyfortest
   workflow_dispatch: {}
 
@@ -29,6 +30,24 @@ jobs:
 
       - run: |
           cd tmp-hjm
+          node convert.js
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+
+      # ======================
+      # sayomachi
+      # ======================
+      - uses: actions/checkout@v4
+        with:
+          ref: sayomachi
+          path: tmp-sayomachi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: |
+          cd tmp-sayomachi
           node convert.js
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -77,6 +96,11 @@ jobs:
           mkdir -p public/hjm
           rsync -av --exclude='.git' --exclude='.github' tmp-hjm/ public/hjm/
 
+      # copy sayomachi
+      - run: |
+          mkdir -p public/sayomachi
+          rsync -av --exclude='.git' --exclude='.github' tmp-sayomachi/ public/sayomachi/
+          
       # copy onlyfortest
       - run: |
           mkdir -p public/onlyfortest
