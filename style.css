@@ -1784,4 +1784,4 @@ body.hjm-theme .playlist-now-artist{ font-size:16px; }
 body:has(#playlists:not(.hidden)) #toTop{ bottom:140px; }
 
 /* 保存場所の案内 */
-.storage-note{ margin:0 0 14px; font-size:15px; color:#e5e7eb; }
+.storage-note{ margin:0 0 14px; font-size:15px; line-height:1.5; color:#e5e7eb; }
