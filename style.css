@@ -1045,7 +1045,7 @@ body.hjm-theme #toTop{ background:#1e3a8a; color:#ffffff; border:2px solid #ffff
 
 /* =========================
    ここから下は onlyfortest だけの機能
-   （ログイン・配信ブックマーク・プレイリスト）
+   （配信ブックマーク・プレイリスト）
    ここより上は hjm の style.css と同じ
 ========================= */
 :root{
@@ -1076,146 +1076,10 @@ body.hjm-theme #toTop{ background:#1e3a8a; color:#ffffff; border:2px solid #ffff
   --shadow:0 2px 6px rgba(0,0,0,.25);
 }
 
-/* ヘッダー：タイトルの右端にログイン */
-.site-header{ display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:0 24px; }
-.header-account{ display:flex; align-items:center; gap:12px; margin:8px 0 16px; }
-.auth-panel,.settings-content,#playlists{ line-height:1.5; }
-.settings-content a{ color:var(--link); }
-
+#playlists{ line-height:1.5; }
 /* プレイリスト内のボタンの基本形 */
 body.hjm-theme :where(#playlists,.playlist-menu) button{
   background:var(--surface); color:var(--text); border:1px solid var(--border-strong);
-}
-
-body.hjm-theme .auth-hint-static{
-  font-size:12px;
-  color:var(--chrome-subtle);
-}
-
-body.hjm-theme .auth-area{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-}
-
-body.hjm-theme .auth-trigger{
-  background:transparent;
-  color:var(--chrome-text);
-  border:1px solid #475569;
-  border-radius:999px;
-  padding:7px 16px;
-  font-size:14px;
-}
-
-body.hjm-theme .auth-trigger:hover{
-  background:var(--chrome-surface);
-  border-color:var(--chrome-subtle);
-}
-
-body.hjm-theme .auth-panel{
-  position:absolute;
-  top:calc(100% + 8px);
-  right:0;
-  width:280px;
-  box-sizing:border-box;
-  background:var(--surface);
-  color:var(--text);
-  border-radius:14px;
-  box-shadow:0 8px 24px rgba(0,0,0,.35);
-  padding:18px 16px 16px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  z-index:70;
-}
-
-body.hjm-theme .auth-panel.hidden{
-  display:none;
-}
-
-body.hjm-theme .auth-close{
-  position:absolute;
-  top:8px;
-  right:8px;
-  background:transparent;
-  border:none;
-  color:var(--text-subtle);
-  font-size:16px;
-  line-height:1;
-  padding:4px 6px;
-}
-
-body.hjm-theme .auth-close:hover{
-  background:var(--surface-alt);
-  color:var(--text);
-}
-
-body.hjm-theme .auth-panel input{
-  width:100%;
-  box-sizing:border-box;
-  min-width:0;
-}
-
-body.hjm-theme .auth-panel-title{
-  font-weight:700;
-  font-size:15px;
-}
-
-body.hjm-theme .auth-error{
-  color:var(--danger);
-  font-size:13px;
-}
-
-body.hjm-theme .auth-hint{
-  color:var(--warm);
-  font-size:13px;
-  padding-right:20px;
-}
-
-body.hjm-theme .auth-note{
-  font-size:12px;
-  color:var(--text-subtle);
-}
-
-body.hjm-theme .auth-switch{
-  background:transparent;
-  border:none;
-  color:var(--link);
-  font-size:12px;
-  text-decoration:underline;
-  padding:2px 0;
-  text-align:left;
-}
-
-body.hjm-theme .auth-switch:hover{
-  background:transparent;
-  color:var(--link-hover);
-}
-
-body.hjm-theme .auth-password-row{
-  position:relative;
-  display:flex;
-}
-
-body.hjm-theme .auth-password-row input{
-  flex:1;
-  padding-right:40px;
-}
-
-body.hjm-theme .auth-toggle-pw{
-  position:absolute;
-  right:4px;
-  top:50%;
-  transform:translateY(-50%);
-  background:transparent;
-  border:none;
-  font-size:14px;
-  padding:4px 6px;
-}
-
-body.hjm-theme .auth-toggle-pw:hover{
-  background:var(--surface-alt);
 }
 
 body.hjm-theme .playlist-add-btn{
@@ -1264,105 +1128,6 @@ body.hjm-theme .bookmark-btn.bookmarked{
   background:#fef3c7;
   border-color:#d97706;
   color:var(--warm);
-}
-
-body.hjm-theme #settingsModal.hidden,
-body.hjm-theme #privacyModal.hidden{
-  display:none !important;
-}
-
-body.hjm-theme #settingsModal,
-body.hjm-theme #privacyModal{
-  position:fixed;
-  inset:0;
-  background:rgba(2,6,23,.82);
-  -webkit-backdrop-filter:blur(4px);
-  backdrop-filter:blur(4px);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:24px;
-  z-index:9999;
-}
-
-body.hjm-theme .settings-content{
-  width:min(480px, 92vw);
-  box-sizing:border-box;
-  background:var(--surface);
-  color:var(--text);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:24px 28px;
-  position:relative;
-  max-height:85vh;
-  overflow-y:auto;
-}
-
-body.hjm-theme .settings-content h2{
-  margin:0 0 4px;
-  font-size:20px;
-}
-
-body.hjm-theme .modal-close{
-  position:fixed;
-  top:calc(50% - 42.5vh + 20px);
-  right:calc(50% - min(240px, 46vw) + 4px);
-  width:32px;
-  height:32px;
-  padding:0;
-  line-height:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:999px;
-  font-size:18px;
-  z-index:10001;
-}
-
-body.hjm-theme .modal-close span{
-  position:relative;
-  top:1px;
-}
-
-body.hjm-theme .settings-section{
-  margin-top:20px;
-  padding-top:20px;
-  border-top:1px solid var(--border);
-}
-
-body.hjm-theme .settings-section:first-of-type{
-  margin-top:12px;
-  padding-top:0;
-  border-top:none;
-}
-
-body.hjm-theme .settings-section h3{
-  margin:0 0 8px;
-  font-size:15px;
-}
-
-body.hjm-theme .settings-desc{
-  font-size:13px;
-  color:var(--text-muted);
-  margin:0 0 8px;
-}
-
-body.hjm-theme .settings-msg{
-  display:block;
-  font-size:13px;
-  margin-top:6px;
-  color:var(--text-muted);
-}
-
-body.hjm-theme .settings-danger button{
-  background:#fef2f2;
-  border-color:#fca5a5;
-  color:#b91c1c;
-}
-
-body.hjm-theme .settings-danger button:hover{
-  background:#fee2e2;
-  border-color:var(--danger);
 }
 
 body.hjm-theme .toast{
@@ -1988,7 +1753,6 @@ body.hjm-theme .playlist-ctrl-main svg{
 /* 配信カード：タイトルの右に☆ブックマーク */
 .stream-title-row:has(.bookmark-btn){ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
 #bookmarksCount{ margin:0; }
-
 /* ＋ボタン（曲カードでは右下、曲一覧では日付の右） */
 .song-card{ position:relative; }
 .song-card:has(.playlist-add-btn) .song-card-artist{ padding-right:30px; }
@@ -2003,19 +1767,10 @@ body.hjm-theme .song-play-area .playlist-add-btn{ flex:0 0 auto; margin:0 0 0 au
 }
 
 /* 文字の大きさを他のページに合わせる */
-body.hjm-theme .auth-trigger,
 body.hjm-theme .bookmark-btn,
 body.hjm-theme .playlist-menu-item,
 body.hjm-theme .toast{ font-size:16px; }
-body.hjm-theme .auth-hint-static,
-body.hjm-theme .auth-switch,
-body.hjm-theme .auth-note,
-body.hjm-theme .auth-hint,
-body.hjm-theme .auth-error,
-body.hjm-theme .settings-desc,
-body.hjm-theme .settings-msg,
 body.hjm-theme .playlist-menu-title{ font-size:14px; }
-body.hjm-theme .settings-section h3{ font-size:17px; }
 body.hjm-theme .playlist-accordion-name{ font-size:17px; }
 body.hjm-theme .playlist-count,
 body.hjm-theme .playlist-song-artist{ font-size:14px; }
@@ -2025,6 +1780,8 @@ body.hjm-theme .playlist-song-date,
 body.hjm-theme .playlist-song-duration{ font-size:13px; }
 body.hjm-theme .playlist-now-title{ font-size:18px; }
 body.hjm-theme .playlist-now-artist{ font-size:16px; }
-
 /* プレイリストでは下の操作バーに重ならない位置にする */
 body:has(#playlists:not(.hidden)) #toTop{ bottom:140px; }
+
+/* 保存場所の案内 */
+.storage-note{ margin:0 0 14px; font-size:15px; color:#e5e7eb; }

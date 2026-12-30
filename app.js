@@ -17,7 +17,7 @@ function getYomi(str, artist){
   return YOMI_MAP[key] || YOMI_MAP[s] || s;
 }
 
-let bookmarkedIds = new Set();
+let bookmarkedIds = window.vsongStore.getBookmarks();
 
 window.onBookmarksChanged = function(ids){
   bookmarkedIds = ids;
@@ -46,7 +46,18 @@ function escapeHtml(str){
     .replace(/'/g, "&#39;");
 }
 
-let myPlaylists = [];
+let myPlaylists = window.vsongStore.getPlaylists();
+
+// 保存の処理を実行する。保存できなかったときは知らせてfalseを返す
+function trySave(fn){
+  try{
+    fn();
+    return true;
+  }catch(e){
+    showToast("保存できませんでした。ブラウザの設定をご確認ください");
+    return false;
+  }
+}
 
 window.onPlaylistsChanged = function(playlists){
   myPlaylists = playlists;
@@ -57,15 +68,14 @@ window.onPlaylistsChanged = function(playlists){
 };
 
 function closePlaylistMenu(){
+  document.removeEventListener("click", closePlaylistMenu);
   document.getElementById("activePlaylistMenu")?.remove();
 }
 
-async function openPlaylistMenu(btn, title, artist, videoId, time, note){
+function openPlaylistMenu(btn, title, artist, videoId, time, note){
   closePlaylistMenu();
 
-  const uid = window.vsongAuth.auth.currentUser.uid;
-  const playlistIds = myPlaylists.map(p => p.id);
-  const containing = await window.vsongPlaylists.getPlaylistsContainingSong(uid, playlistIds, title, artist, videoId, time);
+  const containing = window.vsongStore.getPlaylistsContainingSong(title, artist, videoId, time);
 
   const menu = document.createElement("div");
   menu.className = "playlist-menu";
@@ -101,7 +111,7 @@ async function openPlaylistMenu(btn, title, artist, videoId, time, note){
   menu.style.visibility = "";
 
   menu.querySelectorAll(".playlist-menu-item").forEach(item => {
-    item.addEventListener("click", async (e) => {
+    item.addEventListener("click", (e) => {
       e.stopPropagation();
       const id = item.dataset.id;
 
@@ -109,20 +119,22 @@ async function openPlaylistMenu(btn, title, artist, videoId, time, note){
         closePlaylistMenu();
         const name = prompt("新しいリスト名を入力してください");
         if(!name) return;
-        const newId = await window.vsongPlaylists.createPlaylist(uid, name);
-        await window.vsongPlaylists.addSongToPlaylist(uid, newId, title, artist, videoId, time, note);
-        showToast(`「${name}」に追加しました`);
+        const ok = trySave(() => {
+          const newId = window.vsongStore.createPlaylist(name);
+          window.vsongStore.addSongToPlaylist(newId, title, artist, videoId, time, note);
+        });
+        if(ok) showToast(`「${name}」に追加しました`);
         return;
       }
 
       const name = item.querySelector("span").textContent;
 
       if(containing[id]){
-        await window.vsongPlaylists.removeSongFromPlaylist(uid, id, title, artist, videoId, time);
-        showToast(`「${name}」から外しました`);
+        const ok = trySave(() => window.vsongStore.removeSongFromPlaylist(id, title, artist, videoId, time));
+        if(ok) showToast(`「${name}」から外しました`);
       }else{
-        await window.vsongPlaylists.addSongToPlaylist(uid, id, title, artist, videoId, time, note);
-        showToast(`「${name}」に追加しました`);
+        const ok = trySave(() => window.vsongStore.addSongToPlaylist(id, title, artist, videoId, time, note));
+        if(ok) showToast(`「${name}」に追加しました`);
       }
 
       closePlaylistMenu();
@@ -147,21 +159,12 @@ document.addEventListener("click", (e) => {
   openPlaylistMenu(btn, btn.dataset.title, btn.dataset.artist, btn.dataset.videoId, btn.dataset.time, btn.dataset.note);
 });
 
-function toggleBookmark(videoId, videoTitle){
-  if(!currentUsername){
-    return;
-  }
-
+function toggleBookmark(videoId){
   const isBookmarked = bookmarkedIds.has(videoId);
-  const uid = window.vsongAuth.auth.currentUser.uid;
 
-  window.vsongBookmarks.toggleBookmark(uid, videoId, !isBookmarked)
-    .then(() => {
-      showToast(isBookmarked ? "ブックマークを解除しました" : "ブックマークに追加しました");
-    })
-    .catch(() => {
-      showToast("エラーが発生しました");
-    });
+  if(trySave(() => window.vsongStore.toggleBookmark(videoId, !isBookmarked))){
+    showToast(isBookmarked ? "ブックマークを解除しました" : "ブックマークに追加しました");
+  }
 }
 
 function matchText(text, keyword, exact, caseSensitive){
@@ -357,7 +360,7 @@ Promise.all([
 
   renderAll();
 
-  if(expandedPlaylistId && window.vsongAuth?.auth?.currentUser){
+  if(expandedPlaylistId){
     renderPlaylistSongs(expandedPlaylistId);
   }
 });
@@ -393,7 +396,6 @@ function renderPlayButton(item){
 }
 
 function renderPlaylistAddButton(item){
-  if(!currentUsername) return "";
   if(!item.status || item.status !== "public") return "";
 
   return `<button class="playlist-add-btn" data-title="${escapeHtml(item.title)}" data-artist="${escapeHtml(item.artist)}" data-video-id="${item.videoId}" data-time="${item.time}" data-end-time="${item.endTime || ""}" data-note="${escapeHtml(item.note || "")}" title="プレイリストに追加">＋</button>`;
@@ -864,11 +866,9 @@ function renderStreamList(config){
     card.innerHTML=`
 <div class="stream-title-row">
 <a href="https://youtube.com/watch?v=${vid}" target="_blank">${v.title}</a>
-${currentUsername ? `
 <button class="bookmark-btn ${bookmarked ? "bookmarked" : ""}" onclick="toggleBookmark('${vid}')" title="${bookmarked ? "ブックマーク済み(クリックで解除)" : "ブックマークに追加"}">
 ${bookmarked ? "★" : "☆"}ブックマーク${bookmarked ? "済み" : ""}
 </button>
-` : ""}
 </div>
 
 <div class="stream-date">${formatDate(v.latestDate)}</div>
@@ -979,190 +979,6 @@ function formatDate(d){
   const date=new Date(d);
   return `${date.getFullYear()}/${String(date.getMonth()+1).padStart(2,"0")}/${String(date.getDate()).padStart(2,"0")}`;
 }
-
-let currentUsername = null;
-let lastRenderedAuthState = "__unset__";
-
-function renderAuthArea(user){
-  if(user === lastRenderedAuthState){
-    return;
-  }
-  lastRenderedAuthState = user;
-  currentUsername = user;
-
-  document.querySelector(".auth-hint-static")?.classList.toggle("hidden", !!user);
-
-  const el = document.getElementById("authArea");
-
-  if(user){
-    el.innerHTML = `
-      <button id="authTrigger" class="auth-trigger">👤 ${user}</button>
-      <div id="authPanel" class="auth-panel hidden">
-        <button id="authClose" class="auth-close">×</button>
-        <button id="openSettingsBtn">設定</button>
-        <button class="auth-switch" onclick="openPrivacyModal()">プライバシーポリシー</button>
-        <button id="logoutBtn">ログアウト</button>
-      </div>
-    `;
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      window.vsongAuth.logOut();
-    });
-
-    document.getElementById("openSettingsBtn").addEventListener("click", () => {
-      document.getElementById("authPanel").classList.add("hidden");
-      openSettingsModal();
-    });
-
-    document.getElementById("authTrigger").addEventListener("click", () => {
-      document.getElementById("authPanel").classList.toggle("hidden");
-    });
-
-    document.getElementById("authClose").addEventListener("click", () => {
-      document.getElementById("authPanel").classList.add("hidden");
-    });
-  }else{
-    renderAuthPanelBody(el, "login");
-  }
-}
-
-function markLoggedIn(){
-  if(!currentUsername){
-    currentUsername = "…";
-  }
-}
-window.markLoggedIn = markLoggedIn;
-
-function renderAuthPanelBody(el, mode){
-  const isSignup = mode === "signup";
-
-  el.innerHTML = `
-    <button id="authTrigger" class="auth-trigger">ログイン</button>
-    <div id="authPanel" class="auth-panel hidden">
-      <button id="authClose" class="auth-close">×</button>
-      <div class="auth-panel-title">${isSignup ? "新規登録" : "ログイン"}</div>
-      <input id="authUsername" placeholder="ユーザー名">
-      <div class="auth-password-row">
-        <input id="authPassword" type="password" placeholder="パスワード">
-        <button id="authTogglePw" type="button" class="auth-toggle-pw">👁</button>
-      </div>
-      ${isSignup ? `<span class="auth-note">パスワードは6文字以上で設定してください</span>` : ""}
-      ${isSignup ? `
-      <input id="authEmail" type="email" placeholder="メールアドレス(任意)">
-      <span class="auth-note">パスワードを忘れた際の再発行に使えます。後から登録はできません</span>
-      ` : ""}
-      <button id="authSubmit">${isSignup ? "登録する" : "ログイン"}</button>
-      <button id="authSwitch" class="auth-switch">${isSignup ? "ログインはこちら" : "はじめての方はこちら(新規登録)"}</button>
-      ${!isSignup ? `<button id="authForgotPw" class="auth-switch">パスワードを忘れた方はこちら</button>` : ""}
-      <button class="auth-switch" onclick="openPrivacyModal()">プライバシーポリシー</button>
-      <span id="authError" class="auth-error"></span>
-    </div>
-  `;
-
-  document.getElementById("authTogglePw").addEventListener("click", () => {
-    const pwInput = document.getElementById("authPassword");
-    pwInput.type = pwInput.type === "password" ? "text" : "password";
-  });
-
-  document.getElementById("authTrigger").addEventListener("click", () => {
-    document.getElementById("authHint")?.remove();
-    const panel = document.getElementById("authPanel");
-    panel.classList.toggle("hidden");
-    document.querySelector(".auth-hint-static")?.classList.toggle("hidden", !panel.classList.contains("hidden"));
-  });
-
-  document.getElementById("authClose").addEventListener("click", () => {
-    document.getElementById("authPanel").classList.add("hidden");
-    document.querySelector(".auth-hint-static")?.classList.remove("hidden");
-  });
-
-  document.getElementById("authSwitch").addEventListener("click", () => {
-    renderAuthPanelBody(el, isSignup ? "login" : "signup");
-    document.getElementById("authPanel").classList.remove("hidden");
-  });
-
-  document.getElementById("authForgotPw")?.addEventListener("click", async () => {
-    const username = document.getElementById("authUsername").value.trim();
-    const errorEl = document.getElementById("authError");
-
-    if(!username){
-      errorEl.textContent = "ユーザー名を入力してから押してください";
-      return;
-    }
-
-    try{
-      await window.vsongAccount.sendPasswordReset(username);
-      errorEl.textContent = "";
-      errorEl.style.color = "#4ade80";
-      errorEl.textContent = "登録済みのメールアドレスに再設定用のメールを送りました";
-    }catch(e){
-      errorEl.style.color = "";
-      errorEl.textContent = e.message || "エラーが発生しました";
-    }
-  });
-
-  document.getElementById("authSubmit").addEventListener("click", async () => {
-    const username = document.getElementById("authUsername").value.trim();
-    const password = document.getElementById("authPassword").value;
-    const errorEl = document.getElementById("authError");
-
-    if(!username || !password){
-      errorEl.textContent = "ユーザー名とパスワードを両方入力してください";
-      return;
-    }
-
-    try{
-      if(isSignup){
-        const email = document.getElementById("authEmail").value.trim();
-        await window.vsongAuth.signUp(username, password, email || null);
-      }else{
-        await window.vsongAuth.logIn(username, password);
-      }
-      renderAuthArea(username);
-      renderAll();
-    }catch(e){
-      errorEl.textContent = e.message || "エラーが発生しました";
-    }
-  });
-}
-
-function showProtectedTab(id, btn){
-  if(!currentUsername){
-    const panel = document.getElementById("authPanel");
-    panel.classList.remove("hidden");
-    document.querySelector(".auth-hint-static")?.classList.add("hidden");
-
-    let hint = document.getElementById("authHint");
-    if(!hint){
-      hint = document.createElement("div");
-      hint.id = "authHint";
-      hint.className = "auth-hint";
-      panel.prepend(hint);
-    }
-    hint.textContent = "ログインするとブックマーク・プレイリストが使えます";
-    return;
-  }
-  showTab(id, btn);
-}
-
-function handleLogout(){
-  stopPlaylistPlayback();
-
-  const protectedIds = ["bookmarks", "playlists"];
-  const current = protectedIds.find(id => !document.getElementById(id).classList.contains("hidden"));
-
-  if(!current){
-    return;
-  }
-
-  const songsBtn = document.querySelector('.tab-button[onclick*="\'songs\'"]');
-  showTab("songs", songsBtn);
-}
-
-window.vsongAuthReady = window.vsongAuth
-  ? Promise.resolve()
-  : new Promise(resolve => {
-      window.addEventListener("vsong-auth-ready", resolve, { once: true });
-    });
 
 document.getElementById("searchSongs").addEventListener("input", debounce(renderSongs));
 document.getElementById("searchStreams").addEventListener("input", debounce(renderStreams));
@@ -1314,25 +1130,23 @@ function renderPlaylistAccordion(){
   });
 
   el.querySelectorAll(".playlist-rename-btn").forEach(btn => {
-    btn.addEventListener("click", async (e) => {
+    btn.addEventListener("click", (e) => {
       e.stopPropagation();
       const playlist = myPlaylists.find(p => p.id === btn.dataset.id);
       const newName = prompt("新しい名前を入力してください", playlist.name);
       if(!newName || newName === playlist.name) return;
 
-      const uid = window.vsongAuth.auth.currentUser.uid;
-      await window.vsongPlaylists.renamePlaylist(uid, btn.dataset.id, newName);
+      trySave(() => window.vsongStore.renamePlaylist(btn.dataset.id, newName));
     });
   });
 
   el.querySelectorAll(".playlist-delete-btn").forEach(btn => {
-    btn.addEventListener("click", async (e) => {
+    btn.addEventListener("click", (e) => {
       e.stopPropagation();
       const playlist = myPlaylists.find(p => p.id === btn.dataset.id);
       if(!confirm(`「${playlist.name}」を削除しますか？中の曲もすべて削除されます。`)) return;
 
-      const uid = window.vsongAuth.auth.currentUser.uid;
-      await window.vsongPlaylists.deletePlaylist(uid, btn.dataset.id);
+      if(!trySave(() => window.vsongStore.deletePlaylist(btn.dataset.id))) return;
 
       if(currentPlaylistId === btn.dataset.id){
         stopPlaylistPlayback();
@@ -1372,9 +1186,7 @@ function renderPlaylistSongs(playlistId){
 
   unsubPlaylistSongs?.();
 
-  const uid = window.vsongAuth.auth.currentUser.uid;
-
-  unsubPlaylistSongs = window.vsongPlaylists.watchPlaylistSongs(uid, playlistId, allSongs => {
+  unsubPlaylistSongs = window.vsongStore.watchPlaylistSongs(playlistId, allSongs => {
     const songs = allSongs.filter(s => {
       const live = data.find(d => d.videoId === s.videoId && d.time === s.time);
       if(!live) return !dataLoaded;
@@ -1440,8 +1252,8 @@ function renderPlaylistSongs(playlistId){
 
     const keys = songs.map(s => s.key);
 
-    async function applyReorder(newKeys){
-      await window.vsongPlaylists.reorderPlaylistSongs(uid, playlistId, newKeys);
+    function applyReorder(newKeys){
+      trySave(() => window.vsongStore.reorderPlaylistSongs(playlistId, newKeys));
     }
 
     el.querySelectorAll(".playlist-move-up").forEach(btn => {
@@ -1465,16 +1277,16 @@ function renderPlaylistSongs(playlistId){
     });
 
     el.querySelectorAll(".playlist-song-remove").forEach(btn => {
-      btn.addEventListener("click", async () => {
+      btn.addEventListener("click", () => {
         if(!confirm(`「${btn.dataset.title}」をリストから削除しますか？`)) return;
 
         if(btn.dataset.key === nowPlayingKey){
           stopPlaylistPlayback();
         }
 
-        await window.vsongPlaylists.removeSongFromPlaylist(
-          uid, playlistId, btn.dataset.title, btn.dataset.artist, btn.dataset.videoId, btn.dataset.time
-        );
+        trySave(() => window.vsongStore.removeSongFromPlaylist(
+          playlistId, btn.dataset.title, btn.dataset.artist, btn.dataset.videoId, btn.dataset.time
+        ));
       });
     });
 
@@ -1525,52 +1337,15 @@ function renderPlaylistSongs(playlistId){
   });
 }
 
-document.getElementById("newPlaylistBtn").addEventListener("click", async () => {
+document.getElementById("newPlaylistBtn").addEventListener("click", () => {
   const name = prompt("新しいリスト名を入力してください");
   if(!name) return;
 
-  const uid = window.vsongAuth.auth.currentUser.uid;
-  const newId = await window.vsongPlaylists.createPlaylist(uid, name);
-  expandedPlaylistId = newId;
+  trySave(() => {
+    expandedPlaylistId = window.vsongStore.createPlaylist(name);
+    renderPlaylistAccordion();
+  });
 });
-
-function openSettingsModal(){
-  document.getElementById("settingsDeleteMsg").textContent = "";
-
-  const hasRecoveryEmail = !window.vsongAuth.auth.currentUser.email.endsWith("@vsong-list.internal");
-  document.getElementById("settingsEmailStatus").textContent = hasRecoveryEmail
-    ? `登録済み: ${window.vsongAuth.auth.currentUser.email}`
-    : "未登録";
-
-  document.getElementById("settingsModal").classList.remove("hidden");
-}
-
-function closeSettingsModal(){
-  document.getElementById("settingsModal").classList.add("hidden");
-}
-
-document.getElementById("settingsDeleteBtn").addEventListener("click", async () => {
-  const msg = document.getElementById("settingsDeleteMsg");
-
-  if(!confirm("本当にアカウントを削除しますか？ブックマーク・リストなど全てのデータが完全に削除され、元に戻せません。")){
-    return;
-  }
-
-  try{
-    await window.vsongAccount.deleteAccount();
-    closeSettingsModal();
-  }catch(e){
-    msg.textContent = e.message || "エラーが発生しました";
-  }
-});
-
-function openPrivacyModal(){
-  document.getElementById("privacyModal").classList.remove("hidden");
-}
-
-function closePrivacyModal(){
-  document.getElementById("privacyModal").classList.add("hidden");
-}
 
 let ytPlayer = null;
 let ytPlayerReady = false;
@@ -1980,6 +1755,7 @@ document.getElementById("playlistFwd10Btn").addEventListener("click", () => {
 });
 
 updatePlaylistControlsEnabled(false);
+renderPlaylistAccordion();
 
 const toTop = document.getElementById("toTop");
 window.addEventListener("scroll", ()=>{
