@@ -1042,3 +1042,746 @@ body.hjm-theme #artistsTable tr.artist-songs-row{ background:#ffffff; }
   box-shadow:0 4px 14px rgba(0,0,0,.4);
 }
 body.hjm-theme #toTop{ background:#1e3a8a; color:#ffffff; border:2px solid #ffffff; }
+
+/* =========================
+   ここから下は onlyfortest だけの機能
+   （配信ブックマーク・プレイリスト）
+   ここより上は hjm の style.css と同じ
+========================= */
+:root{
+  --chrome-surface:#1e293b;
+  --chrome-border:#334155;
+  --chrome-text:#e5e7eb;
+  --chrome-muted:#cbd5e1;
+  --chrome-subtle:#94a3b8;
+  --chrome-accent:#93c5fd;
+  --surface:#ffffff;
+  --surface-alt:#f1f5f9;
+  --surface-head:#e2e8f0;
+  --surface-hover:#e0e7ff;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --text:#111827;
+  --text-muted:#374151;
+  --text-subtle:#6b7280;
+  --accent:#1e3a8a;
+  --accent-soft:#dbeafe;
+  --play:#ef4444;
+  --play-hover:#dc2626;
+  --link:#1e40af;
+  --link-hover:#1e3a8a;
+  --warm:#92400e;
+  --danger:#dc2626;
+  --radius:16px;
+  --shadow:0 2px 6px rgba(0,0,0,.25);
+}
+
+#playlists{ line-height:1.5; }
+/* プレイリスト内のボタンの基本形 */
+body.hjm-theme :where(#playlists,.playlist-menu) button{
+  background:var(--surface); color:var(--text); border:1px solid var(--border-strong);
+}
+
+body.hjm-theme .playlist-add-btn{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  width:28px;
+  height:28px;
+  padding:0;
+  border-radius:50%;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  color:var(--text-muted);
+  font-size:16px;
+  line-height:1;
+}
+
+body.hjm-theme .playlist-add-btn:hover{
+  color:var(--accent);
+  border-color:var(--accent);
+}
+
+body.hjm-theme .song-play-area .playlist-add-btn{
+  position:static;
+  margin-top:4px;
+}
+
+body.hjm-theme .bookmark-btn{
+  flex-shrink:0;
+  font-size:13px;
+  font-weight:500;
+  padding:6px 12px;
+  border-radius:999px;
+  background:#ffffff;
+  border:2px solid #6b7280;
+  color:var(--text);
+  white-space:nowrap;
+}
+
+body.hjm-theme .bookmark-btn:hover{
+  background:var(--surface-alt);
+  border-color:#374151;
+}
+
+body.hjm-theme .bookmark-btn.bookmarked{
+  background:#fef3c7;
+  border-color:#d97706;
+  color:var(--warm);
+}
+
+body.hjm-theme .toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translate(-50%, 20px);
+  background:var(--chrome-surface);
+  color:var(--chrome-text);
+  border:1px solid var(--chrome-border);
+  box-shadow:var(--shadow);
+  padding:10px 20px;
+  border-radius:999px;
+  font-size:14px;
+  opacity:0;
+  transition:.25s;
+  z-index:100;
+}
+
+body.hjm-theme .toast.show{
+  opacity:1;
+  transform:translate(-50%, 0);
+}
+
+body.hjm-theme .playlist-menu{
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  padding:6px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:180px;
+  z-index:100;
+}
+
+body.hjm-theme .playlist-menu-title{
+  font-size:12px;
+  color:var(--text-subtle);
+  padding:4px 8px 6px;
+}
+
+body.hjm-theme .playlist-menu-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  text-align:left;
+  background:transparent;
+  border:none;
+  color:var(--text);
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:13px;
+  white-space:nowrap;
+}
+
+body.hjm-theme .playlist-menu-item:hover{
+  background:var(--surface-alt);
+}
+
+body.hjm-theme .playlist-menu-check{
+  font-size:14px;
+}
+
+body.hjm-theme .playlist-menu-new{
+  border-top:1px solid var(--border);
+  border-radius:0 0 8px 8px;
+  margin-top:2px;
+  padding-top:9px;
+  color:var(--link);
+}
+
+body.hjm-theme #playlists,
+body.hjm-theme .playlist-menu{
+  --surface:#1e293b;
+  --surface-alt:#273449;
+  --surface-head:#334155;
+  --surface-hover:rgba(255,255,255,.06);
+  --border:#334155;
+  --border-strong:#475569;
+  --text:#e5e7eb;
+  --text-muted:#cbd5e1;
+  --text-subtle:#94a3b8;
+  --accent-soft:#1e3a8a;
+  --link:#93c5fd;
+  --link-hover:#bfdbfe;
+  color:var(--text);
+}
+
+body.hjm-theme #playlists{
+  padding-bottom:110px;
+}
+
+body.hjm-theme .playlist-layout{
+  display:grid;
+  grid-template-columns:2fr 3fr;
+  gap:16px;
+  align-items:start;
+}
+
+body.hjm-theme .playlist-accordion-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+body.hjm-theme .new-playlist-btn{
+  width:100%;
+  box-sizing:border-box;
+  padding:10px 14px;
+  background:transparent;
+  color:var(--chrome-text);
+  border:1px dashed #475569;
+}
+
+body.hjm-theme .new-playlist-btn:hover{
+  background:var(--chrome-surface);
+  border-color:var(--chrome-subtle);
+}
+
+body.hjm-theme .playlist-accordion{
+  background:var(--surface);
+  color:var(--text);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  max-height:60vh;
+  overflow-y:auto;
+}
+
+body.hjm-theme .playlist-accordion-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+  cursor:pointer;
+  border-bottom:1px solid var(--border);
+  transition:background .15s;
+}
+
+body.hjm-theme .playlist-accordion-header:hover{
+  background:var(--surface-alt);
+}
+
+body.hjm-theme .playlist-accordion-header:last-child{
+  border-bottom:none;
+}
+
+body.hjm-theme .playlist-accordion-header.active{
+  background:var(--surface-head);
+}
+
+body.hjm-theme .playlist-accordion-name{
+  font-size:14px;
+  font-weight:700;
+}
+
+body.hjm-theme .playlist-count{
+  font-size:12px;
+  font-weight:400;
+  color:var(--text-subtle);
+  margin-left:6px;
+}
+
+body.hjm-theme .playlist-accordion-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+body.hjm-theme .playlist-accordion-actions button{
+  padding:3px 8px;
+  font-size:12px;
+}
+
+body.hjm-theme .playlist-accordion-chevron{
+  font-size:12px;
+  color:var(--text-subtle);
+  margin-left:4px;
+}
+
+body.hjm-theme .playlist-accordion-body{
+  padding:4px 0;
+}
+
+body.hjm-theme .playlist-accordion-body.hidden{
+  display:none;
+}
+
+body.hjm-theme .playlist-accordion-body-scroll{
+  max-height:420px;
+  overflow-y:scroll;
+}
+
+body.hjm-theme .playlist-empty-hint{
+  color:var(--text-muted);
+  padding:8px 16px;
+}
+
+body.hjm-theme .playlist-song-header,
+body.hjm-theme .playlist-song-row{
+  display:grid;
+  grid-template-columns:20px 26px 34px 1fr 80px 40px 48px;
+  align-items:center;
+  gap:8px;
+}
+
+body.hjm-theme .playlist-song-header{
+  padding:6px 36px 6px 20px;
+  font-size:11px;
+  color:var(--text-subtle);
+  border-bottom:1px solid var(--border);
+}
+
+body.hjm-theme .playlist-song-header-info{
+  flex:1;
+}
+
+body.hjm-theme .playlist-song-header-date{
+  white-space:nowrap;
+  text-align:right;
+}
+
+body.hjm-theme .playlist-song-header-duration{
+  justify-self:end;
+}
+
+body.hjm-theme .playlist-song-header-remove{
+  width:52px;
+  flex-shrink:0;
+}
+
+body.hjm-theme .playlist-song-row{
+  padding:8px 20px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:background .15s;
+}
+
+body.hjm-theme .playlist-song-row:nth-child(even){
+  background:rgba(255,255,255,.03);
+}
+
+body.hjm-theme .playlist-song-row:hover{
+  background:var(--surface-hover);
+}
+
+body.hjm-theme .playlist-song-row.now-playing{
+  background:var(--accent-soft);
+}
+
+body.hjm-theme .playlist-song-row.dragging{
+  opacity:.5;
+  box-shadow:0 8px 16px rgba(0,0,0,.3);
+  transform:scale(1.02);
+  background:var(--surface-alt);
+  z-index:10;
+  position:relative;
+}
+
+body.hjm-theme .playlist-song-row.drag-over-top{
+  box-shadow:inset 0 2px 0 0 var(--accent);
+}
+
+body.hjm-theme .playlist-song-row.drag-over-bottom{
+  box-shadow:inset 0 -2px 0 0 var(--accent);
+}
+
+body.hjm-theme .playlist-drag-handle{
+  cursor:grab;
+  color:var(--text-subtle);
+  font-size:16px;
+  padding:0 4px;
+  user-select:none;
+}
+
+body.hjm-theme .playlist-drag-handle:active{
+  cursor:grabbing;
+}
+
+body.hjm-theme .playlist-song-reorder{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+body.hjm-theme .playlist-song-reorder button{
+  padding:2px 6px;
+  font-size:10px;
+  line-height:1;
+}
+
+body.hjm-theme .playlist-song-reorder button:disabled{
+  opacity:.3;
+  cursor:not-allowed;
+}
+
+body.hjm-theme .playlist-play-in-app-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  border:none;
+  border-radius:50%;
+  background:var(--play);
+  color:#ffffff;
+}
+
+body.hjm-theme .playlist-play-in-app-btn svg{
+  width:16px;
+  height:16px;
+  margin-left:2px;
+}
+
+body.hjm-theme .playlist-play-in-app-btn:hover{
+  background:var(--play-hover);
+  color:#ffffff;
+}
+
+body.hjm-theme .playlist-song-info{
+  flex:1;
+  min-width:0;
+}
+
+body.hjm-theme .playlist-song-title{
+  font-size:13px;
+  font-weight:700;
+  white-space:normal;
+  overflow-wrap:break-word;
+}
+
+body.hjm-theme .playlist-song-artist{
+  font-size:12px;
+  color:var(--text-muted);
+}
+
+body.hjm-theme .playlist-song-date,
+body.hjm-theme .playlist-song-duration{
+  font-size:11px;
+  color:var(--text-subtle);
+  white-space:nowrap;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+body.hjm-theme .playlist-song-remove{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  margin-left:20px;
+  color:var(--text-subtle);
+  background:transparent;
+  border:1px solid var(--border-strong);
+  border-radius:8px;
+}
+
+body.hjm-theme .playlist-song-remove:hover{
+  background:rgba(248,113,113,.12);
+  color:var(--danger);
+  border-color:var(--danger);
+}
+
+body.hjm-theme .playlist-now-playing{
+  background:var(--surface);
+  color:var(--text);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:12px;
+}
+
+body.hjm-theme #playlistPlayerVideoContainer{
+  position:relative;
+  aspect-ratio:16/9;
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+
+body.hjm-theme .playlist-player-overlay{
+  position:absolute;
+  inset:0;
+  background:transparent;
+  cursor:default;
+  z-index:5;
+}
+
+body.hjm-theme .playlist-player-overlay.hidden{
+  display:none;
+}
+
+body.hjm-theme #playlistPlayerVideo{
+  width:100%;
+  height:100%;
+}
+
+body.hjm-theme .playlist-now-title{
+  font-size:15px;
+  font-weight:700;
+}
+
+body.hjm-theme .playlist-now-artist{
+  font-size:13px;
+  color:var(--text-muted);
+}
+
+body.hjm-theme .playlist-controlbar{
+  position:fixed;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:1350px;
+  box-sizing:border-box;
+  background:rgba(15,23,42,.92);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--chrome-border);
+  border-bottom:0;
+  border-radius:var(--radius) var(--radius) 0 0;
+  padding:12px 20px;
+  z-index:100;
+}
+
+body.hjm-theme .playlist-seek-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+body.hjm-theme .playlist-time-label{
+  font-size:13px;
+  color:var(--chrome-muted);
+  min-width:38px;
+  flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+}
+
+body.hjm-theme .playlist-time-label:last-child{
+  text-align:right;
+}
+
+body.hjm-theme #playlistSeek{
+  -webkit-appearance:none;
+  appearance:none;
+  flex:1;
+  height:6px;
+  min-width:0;
+  background:var(--chrome-border);
+  border:0;
+  border-radius:3px;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  display:block;
+}
+
+body.hjm-theme #playlistSeek::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--chrome-accent);
+  cursor:pointer;
+}
+
+body.hjm-theme #playlistSeek::-moz-range-thumb{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--chrome-accent);
+  border:none;
+  cursor:pointer;
+}
+
+body.hjm-theme #playlistSeek::-moz-range-track{
+  height:6px;
+  background:var(--chrome-border);
+  border-radius:3px;
+}
+
+body.hjm-theme #playlistSeek:disabled{
+  opacity:.3;
+  cursor:not-allowed;
+}
+
+body.hjm-theme .playlist-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+
+body.hjm-theme .playlist-ctrl-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  border:none;
+  color:var(--chrome-subtle);
+  font-size:24px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  padding:0;
+  line-height:1;
+}
+
+body.hjm-theme .playlist-ctrl-btn:hover{
+  color:#ffffff;
+  background:var(--chrome-surface);
+}
+
+body.hjm-theme .playlist-ctrl-btn.active{
+  color:var(--chrome-accent);
+}
+
+body.hjm-theme .playlist-ctrl-btn:disabled{
+  opacity:.3;
+  cursor:not-allowed;
+}
+
+body.hjm-theme .playlist-ctrl-btn:disabled:hover{
+  color:var(--chrome-subtle);
+  background:transparent;
+}
+
+body.hjm-theme .playlist-ctrl-main{
+  width:56px;
+  height:56px;
+  background:var(--play);
+  color:#ffffff;
+}
+
+body.hjm-theme .playlist-ctrl-main:hover{
+  background:var(--play-hover);
+  color:#ffffff;
+}
+
+body.hjm-theme .playlist-ctrl-btn svg{
+  width:22px;
+  height:22px;
+}
+
+body.hjm-theme .playlist-ctrl-main svg{
+  width:26px;
+  height:26px;
+}
+
+@media (hover: none), (pointer: coarse), (max-device-width: 1024px){
+  body.hjm-theme .playlist-layout{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width: 900px){
+  body.hjm-theme .playlist-layout{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width: 600px){
+  body.hjm-theme .playlist-song-header{
+    display:none;
+  }
+
+  body.hjm-theme .playlist-song-row{
+    grid-template-columns:26px 34px auto minmax(0,1fr) 34px;
+    grid-template-areas:
+      "reorder play info info remove"
+      "reorder play date dur  remove";
+    column-gap:8px;
+    row-gap:2px;
+    padding:8px 12px;
+  }
+
+  body.hjm-theme .playlist-drag-handle{
+    display:none;
+  }
+
+  body.hjm-theme .playlist-song-reorder{
+    grid-area:reorder;
+  }
+
+  body.hjm-theme .playlist-song-row > .num{
+    grid-area:play;
+  }
+
+  body.hjm-theme .playlist-song-info{
+    grid-area:info;
+  }
+
+  body.hjm-theme .playlist-song-date{
+    grid-area:date;
+    text-align:left;
+  }
+
+  body.hjm-theme .playlist-song-duration{
+    grid-area:dur;
+    text-align:left;
+    padding-left:4px;
+  }
+
+  body.hjm-theme .playlist-song-date::after{
+    content:" ・";
+  }
+
+  body.hjm-theme .playlist-song-remove{
+    grid-area:remove;
+    margin-left:0;
+  }
+}
+
+/* 配信カード：タイトルの右に☆ブックマーク */
+.stream-title-row:has(.bookmark-btn){ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+#bookmarksCount{ margin:0; }
+/* ＋ボタン（曲カードでは右下、曲一覧では日付の右） */
+.song-card{ position:relative; }
+.song-card:has(.playlist-add-btn) .song-card-artist{ padding-right:30px; }
+body.hjm-theme .song-play-area .playlist-add-btn{ flex:0 0 auto; margin:0 0 0 auto; }
+#songsTable:has(.playlist-add-btn) .song-play-area:not(:has(.play-group)),
+#songsTable:has(.playlist-add-btn) .play-group{ width:100%; }
+#songsTable:has(.playlist-add-btn) th:nth-child(4),
+#songsTable:has(.playlist-add-btn) td:nth-child(4){ width:250px; }
+@media (max-width:1200px){
+  #songsTable:has(.playlist-add-btn) th:nth-child(1),
+  #songsTable:has(.playlist-add-btn) td:nth-child(1){ width:27%; }
+}
+
+/* 文字の大きさを他のページに合わせる */
+body.hjm-theme .bookmark-btn,
+body.hjm-theme .playlist-menu-item,
+body.hjm-theme .toast{ font-size:16px; }
+body.hjm-theme .playlist-menu-title{ font-size:14px; }
+body.hjm-theme .playlist-accordion-name{ font-size:17px; }
+body.hjm-theme .playlist-count,
+body.hjm-theme .playlist-song-artist{ font-size:14px; }
+body.hjm-theme .playlist-song-title{ font-size:16px; }
+body.hjm-theme .playlist-song-header,
+body.hjm-theme .playlist-song-date,
+body.hjm-theme .playlist-song-duration{ font-size:13px; }
+body.hjm-theme .playlist-now-title{ font-size:18px; }
+body.hjm-theme .playlist-now-artist{ font-size:16px; }
+/* プレイリストでは下の操作バーに重ならない位置にする */
+body:has(#playlists:not(.hidden)) #toTop{ bottom:140px; }
+
+/* 保存場所の案内 */
+.storage-note{ margin:0 0 14px; font-size:15px; line-height:1.5; color:#e5e7eb; }
