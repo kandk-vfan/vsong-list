@@ -3,7 +3,6 @@ let dataLoaded = false;
 let currentRangeType = null;
 
 const STORAGE_KEY = "tableTheme";
-const MONETIZED_DATE = new Date("2026-02-23");
 
 let YOMI_MAP = {};
 function getYomi(str, artist){
@@ -211,13 +210,7 @@ function toLocalDateString(dateStr){
 }
 
 function getFilteredData(){
-  const isMonetizedOnly = document.querySelector(".monetizedToggle")?.checked;
-
   let result = data;
-
-  if(isMonetizedOnly){
-    result = result.filter(d => toLocalDateString(d.date) >= toLocalDateString(MONETIZED_DATE));
-  }
 
   const startEl = document.querySelector(".startDate");
   const endEl = document.querySelector(".endDate");
@@ -430,45 +423,7 @@ function renderAll(){
 
 function renderSummary(){
   const isStreams = !document.getElementById("streams").classList.contains("hidden");
-
-  let src;
-
-  if(isStreams){
-    let base = getFilteredSongData();
-
-    const unplayableOnly = document.getElementById("filterStreamsUnplayable")?.checked;
-    if(unplayableOnly){
-      base = base.filter(d => (d.status || "public") === "public");
-    }
-
-    const hikigatariOnly = document.getElementById("filterStreamsHikigatari")?.checked;
-
-    if(hikigatariOnly){
-      src = base.filter(d =>
-        normalize(d.videoTitle).includes("弾き語り") ||
-        normalize(d.videoTitle).includes("ギター")
-      );
-    }else{
-      src = base;
-    }
-
-  }else{
-    let base = getFilteredSongData();
-
-    const unplayableOnly = document.getElementById("filterUnplayable")?.checked;
-    if(unplayableOnly){
-      base = base.filter(d => (d.status || "public") === "public");
-    }
-
-    const hikigatariOnly = document.getElementById("filterHikigatari")?.checked;
-    if(hikigatariOnly){
-      src = base.filter(d =>
-        (d.note || "").replace(/^[\s　]+|[\s　]+$/g, "") === "弾き語り"
-      );
-    }else{
-      src = base;
-    }
-  }
+  const src = getFilteredSongData();
 
   const songSet=new Set();
   const artistSet=new Set();
@@ -504,12 +459,7 @@ function shortStatusLabel(status){
 }
 
 function renderSongs(){
-  let src = getFilteredSongData();
-
-  const unplayableOnly = document.getElementById("filterUnplayable")?.checked;
-  if(unplayableOnly){
-    src = src.filter(d => (d.status || "public") === "public");
-  }
+  const src = getFilteredSongData();
 
   const map={};
 
@@ -571,14 +521,7 @@ function renderSongs(){
     } else {
       s.displayNote = labels.join("・");
     }
-  
-    s.hasHikigatari = notes.has("弾き語り");
   });
-
-  const hikigatariOnly = document.getElementById("filterHikigatari").checked;
-  if(hikigatariOnly){
-    arr = arr.filter(s => s.hasHikigatari);
-  }
 
   let keyword = document.getElementById("searchSongs").value;
   const {mode, keywords} = parseKeyword(keyword);
@@ -796,14 +739,6 @@ function renderStreamList(config){
 
   let arr=Object.entries(map);
 
-  const hikigatariOnly = document.getElementById(config.hikigatariCheckboxId)?.checked;
-  if(hikigatariOnly){
-    arr = arr.filter(([vid, v]) =>
-      normalize(v.title).includes("弾き語り") ||
-      normalize(v.title).includes("ギター")
-    );
-  }
-
   const order=document.getElementById(config.sortSelectId).value;
 
   arr.sort((a,b)=>{
@@ -930,15 +865,7 @@ ${renderPlaylistAddButton({ title: s.title, artist: s.artist, videoId: vid, time
 
 function renderStreams(){
   renderStreamList({
-    getSrc: () => {
-      let src = getFilteredData();
-      const unplayableOnly = document.getElementById("filterStreamsUnplayable")?.checked;
-      if(unplayableOnly){
-        src = src.filter(d => (d.status || "public") === "public");
-      }
-      return src;
-    },
-    hikigatariCheckboxId: "filterStreamsHikigatari",
+    getSrc: getFilteredData,
     searchInputId: "searchStreams",
     exactId: "exactMatchStreams",
     caseId: "caseSensitiveStreams",
@@ -952,15 +879,7 @@ function renderStreams(){
 
 function renderBookmarks(){
   renderStreamList({
-    getSrc: () => {
-      let src = data.filter(d => bookmarkedIds.has(d.videoId));
-      const unplayableOnly = document.getElementById("filterBookmarksUnplayable")?.checked;
-      if(unplayableOnly){
-        src = src.filter(d => (d.status || "public") === "public");
-      }
-      return src;
-    },
-    hikigatariCheckboxId: "filterBookmarksHikigatari",
+    getSrc: () => data.filter(d => bookmarkedIds.has(d.videoId)),
     searchInputId: "searchBookmarks",
     exactId: "exactMatchBookmarks",
     caseId: "caseSensitiveBookmarks",
@@ -1034,19 +953,6 @@ document.getElementById("sortSongsType").addEventListener("change", ()=>{
   renderSongs();
 });
 
-document.querySelector(".monetizedToggle").addEventListener("change", renderAll);
-document.querySelectorAll(".monetizedToggle").forEach(el=>{
-  el.addEventListener("change", ()=>{
-    const checked = el.checked;
-
-    document.querySelectorAll(".monetizedToggle").forEach(t=>{
-      t.checked = checked;
-    });
-
-    renderAll();
-  });
-});
-
 document.querySelectorAll(".quick-buttons button[data-type]").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     setDateRange(btn.dataset.type);
@@ -1108,18 +1014,10 @@ document.getElementById("caseSensitiveStreams").addEventListener("change", rende
 document.getElementById("exactMatchArtists").addEventListener("change", renderArtists);
 document.getElementById("caseSensitiveArtists").addEventListener("change", renderArtists);
 
-document.getElementById("filterStreamsHikigatari").addEventListener("change", renderAll);
-document.getElementById("filterHikigatari").addEventListener("change", renderAll);
-
-document.getElementById("filterStreamsUnplayable")?.addEventListener("change", renderAll);
-document.getElementById("filterUnplayable")?.addEventListener("change", renderAll);
-
 document.getElementById("searchBookmarks").addEventListener("input", debounce(renderBookmarks));
 document.getElementById("sortBookmarksOrder").addEventListener("change", renderBookmarks);
 document.getElementById("exactMatchBookmarks").addEventListener("change", renderBookmarks);
 document.getElementById("caseSensitiveBookmarks").addEventListener("change", renderBookmarks);
-document.getElementById("filterBookmarksHikigatari").addEventListener("change", renderBookmarks);
-document.getElementById("filterBookmarksUnplayable").addEventListener("change", renderBookmarks);
 
 document.getElementById("clearBookmarks").addEventListener("click", ()=>{
   document.getElementById("searchBookmarks").value = "";

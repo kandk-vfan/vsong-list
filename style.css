@@ -7,58 +7,59 @@
   /* ----- 1. まず変えるところ（印象がほぼ決まる） ----- */
   --font:"LINE Seed JP",sans-serif;
 
-  --bg:#0f172a;               /* ページの背景 */
-  --main:#1e3a8a;             /* メインカラー：選択中のタブ、件数の数字、配信タイトル */
+  --bg:#2b2b4f;               /* ページの背景 */
+  --bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%23474778' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M60 52v22M49 63h22M330 28v14M323 35h14M210 150v26M197 163h26M372 214v18M363 223h18M96 258v14M89 265h14M286 330v22M275 341h22M34 384v12M28 390h12M168 392v10M163 397h10'/%3E%3Cpath d='M150 40a15 15 0 1 0 14 21 12 12 0 1 1-14-21zM318 110a11 11 0 1 0 10 15 9 9 0 1 1-10-15zM52 170a11 11 0 1 0 10 15 9 9 0 1 1-10-15zM392 366a13 13 0 1 0 12 18 10 10 0 1 1-12-18z' fill='%23474778' stroke='none'/%3E%3C/svg%3E");  /* 背景の月と星。なしにするときは none */
+  --main:#55549a;             /* メインカラー：選択中のタブ、件数の数字、配信タイトル */
   --main-text:#ffffff;        /* メインカラーの上の文字 */
-  --main-light:#93c5fd;       /* メインカラーの明るい版：暗い面の上のリンクやつまみ */
-  --main-soft:#dbeafe;        /* メインカラーの淡い版：検索に当てはまった曲カード */
-  --title-line:#1e40af;       /* サイト名の下線 */
-  --play:#ef4444;             /* 再生ボタン */
-  --play-text:#ffffff;        /* 再生ボタンの▶ */
-  --play-hover:#dc2626;       /* 再生ボタン（プレイリスト）にカーソルを乗せたとき */
+  --main-light:#d0ccf0;       /* メインカラーの明るい版：暗い面の上のリンクやつまみ */
+  --main-soft:#e6e4f8;        /* メインカラーの淡い版：検索に当てはまった曲カード */
+  --title-line:#f0dc8c;       /* サイト名の下線 */
+  --play:#f0dc8c;             /* 再生ボタン */
+  --play-text:#33325c;        /* 再生ボタンの▶ */
+  --play-hover:#f7e9ae;       /* 再生ボタン（プレイリスト）にカーソルを乗せたとき */
 
   /* ----- 2. 背景の上に直接のる文字 ----- */
-  --bg-text:#e5e7eb;
+  --bg-text:#eeecfa;
   --bg-text-strong:#ffffff;
 
   /* ----- 3. 白い箱（検索欄、ボタン、カード、表） ----- */
   --box:#ffffff;
-  --box-sub:#f8fafc;          /* ほんの少し色のついた白：ボタン、入力欄、配信カード、表の奇数行 */
-  --box-hover:#f1f5f9;
-  --box-line:#6b7280;         /* 枠線 */
-  --box-line-soft:#cbd5e1;    /* 薄い枠線：＋ボタン */
-  --box-line-strong:#111827;  /* 濃い枠線：選択中のタブ */
-  --box-text:#1f2937;
-  --box-text-strong:#111827;
-  --box-text-date:#374151;    /* 日付 */
-  --box-text-artist:#4b5563;  /* アーティスト名（曲一覧の表） */
-  --box-text-weak:#6b7280;    /* アーティスト名（曲カード） */
+  --box-sub:#fdfbf8;          /* ほんの少し色のついた白：ボタン、入力欄、配信カード、表の奇数行 */
+  --box-hover:#f3f1fb;
+  --box-line:#8a8ebe;         /* 枠線 */
+  --box-line-soft:#d0ccf0;    /* 薄い枠線：＋ボタン */
+  --box-line-strong:#d0ccf0;  /* 濃い枠線：選択中のタブ */
+  --box-text:#33325c;
+  --box-text-strong:#2b2a4f;
+  --box-text-date:#4a4975;    /* 日付 */
+  --box-text-artist:#575683;  /* アーティスト名（曲一覧の表） */
+  --box-text-weak:#68678f;    /* アーティスト名（曲カード） */
 
-  --table-line:#334155;
-  --table-head:#cbd5e1;
-  --table-stripe:#e2e8f0;     /* 曲一覧の偶数行、アーティスト別の見出し行 */
+  --table-line:#8a8ebe;
+  --table-head:#d0ccf0;
+  --table-stripe:#ecebf8;     /* 曲一覧の偶数行、アーティスト別の見出し行 */
 
   /* ----- 4. 暗い面（プレイリスト、＋のメニュー、お知らせ） ----- */
-  --panel:#1e293b;
-  --panel-hover:#273449;
-  --panel-head:#334155;       /* 開いているリストの見出し */
+  --panel:#3a3a68;
+  --panel-hover:#454577;
+  --panel-head:#4b4b80;       /* 開いているリストの見出し */
   --panel-row-even:rgba(255,255,255,.03);
   --panel-row-hover:rgba(255,255,255,.06);
-  --panel-line:#334155;
-  --panel-line-strong:#475569;
-  --panel-text:#e5e7eb;
-  --panel-text-sub:#cbd5e1;
-  --panel-text-weak:#94a3b8;
-  --player-bar:rgba(15,23,42,.92);  /* 画面下の操作バー：背景色を少し透かしたもの */
+  --panel-line:#525289;
+  --panel-line-strong:#7a7ab4;
+  --panel-text:#f2f1fb;
+  --panel-text-sub:#d6d3ef;
+  --panel-text-weak:#c4c2e3;
+  --player-bar:rgba(43,43,79,.94);  /* 画面下の操作バー：背景色を少し透かしたもの */
 
   /* ----- 5. 意味のある色（基本はそのままでよい） ----- */
-  --disabled:#cbd5e1;         /* 押せない再生ボタン */
-  --disabled-text:#6b7280;
-  --note:rgba(255,255,255,.05);
-  --note-line:#ffb347;        /* 備考の左の線 */
-  --bookmarked:#fef3c7;       /* ★ブックマーク済み */
-  --bookmarked-line:#d97706;
-  --bookmarked-text:#92400e;
+  --disabled:#dcdaea;         /* 押せない再生ボタン */
+  --disabled-text:#7f7da0;
+  --note:rgba(108,108,171,.08);
+  --note-line:#bca99e;        /* 備考の左の線 */
+  --bookmarked:#fdf4d3;       /* ★ブックマーク済み */
+  --bookmarked-line:#cfae4d;
+  --bookmarked-text:#735713;
   --danger:#dc2626;           /* 削除ボタン */
   --danger-soft:rgba(248,113,113,.12);
 }
@@ -93,7 +94,7 @@ body{
   max-width:1350px;
   margin:0 auto;
   padding:24px 16px;
-  background:var(--bg);
+  background:var(--bg) var(--bg-pattern);
   color:var(--bg-text);
   font-family:var(--font);
 }
@@ -208,7 +209,6 @@ input[type="checkbox"]{
 }
 
 .search-row,
-.check-row,
 .date-row{
   display:flex;
   flex-wrap:wrap;
@@ -294,7 +294,6 @@ input[type="checkbox"]{
 
 /* ----- チェックボックス ----- */
 
-.note-filter,
 .search-options label{
   display:inline-flex;
   align-items:center;
@@ -302,23 +301,14 @@ input[type="checkbox"]{
   padding:6px 14px;
   background:var(--box-sub);
   color:var(--box-text);
-  border:1px solid var(--box-line);
+  border:1px solid var(--table-line);
   border-radius:999px;
   font-size:16px;
   cursor:pointer;
 }
 
-.search-options label{
-  border-color:var(--table-line);
-}
-
 .search-options input{
   cursor:pointer;
-}
-
-.filter-message{
-  color:var(--bg-text-strong);
-  font-size:15px;
 }
 
 /* ----- 期間 ----- */
@@ -612,6 +602,7 @@ thead th{
 /* 保存場所の案内（プレイリストと共通） */
 .storage-note{
   margin:0 0 14px;
+  color:var(--bg-text);
   font-size:15px;
   line-height:1.5;
 }
@@ -779,6 +770,7 @@ thead th{
   width:100%;
   padding:10px 14px;
   background:transparent;
+  color:var(--bg-text);
   border-style:dashed;
 }
 
@@ -1387,7 +1379,7 @@ body:has(#playlists:not(.hidden)) #toTop{
   .filter-toggle{ display:block; order:1; flex:1 0 100%; height:44px; padding:0 14px; }
   .filter-toggle::after{ content:"▼"; margin-left:6px; font-size:10px; }
   .filters-open .filter-toggle::after{ content:"▲"; }
-  .controls:not(.filters-open):has(.check-row input:checked,.quick-buttons button.active) .filter-toggle{ background:var(--main); color:var(--main-text); border-color:var(--main-light); }
+  .controls:not(.filters-open):has(.quick-buttons button.active) .filter-toggle{ background:var(--main); color:var(--main-text); border-color:var(--main-light); }
 
   /* クリアは、入力したときだけ検索欄の右端に×で出す */
   .search-row .clear-btn{ position:absolute; right:126px; top:1px; width:44px; height:44px; padding:0; background:none; border:0; font-size:0; }
@@ -1400,11 +1392,9 @@ body:has(#playlists:not(.hidden)) #toTop{
   .search-row > input{ padding-inline:12px; font-size:16px; }
   .search-row > input:not(:placeholder-shown){ padding-right:44px; }
   .and-hint{ display:block; order:1; flex:1 0 100%; margin:0; font-size:13px; line-height:1.4; }
-  .controls:not(.filters-open) :is(.check-row,.date-row){ display:none; }
+  .controls:not(.filters-open) .date-row{ display:none; }
 
-  .check-row,.date-row{ gap:8px; }
-  .note-filter{ min-height:40px; box-sizing:border-box; font-size:15px; }
-  .filter-message{ font-size:13px; line-height:1.5; }
+  .date-row{ gap:8px; }
   .date-row .filter-label{ flex-basis:100%; background:none; color:var(--bg-text); padding:0; }
   .startDate,.endDate{ flex:1 1 0; width:auto; min-width:0; height:44px; padding:0 8px; }
   .quick-buttons{ gap:6px; margin-left:0; }
