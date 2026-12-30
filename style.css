@@ -16,7 +16,6 @@
   --title-line:#f0dc8c;       /* サイト名の下線 */
   --play:#f0dc8c;             /* 再生ボタン */
   --play-text:#33325c;        /* 再生ボタンの▶ */
-  --play-hover:#f7e9ae;       /* 再生ボタン（プレイリスト）にカーソルを乗せたとき */
 
   /* ----- 2. 背景の上に直接のる文字 ----- */
   --bg-text:#eeecfa;
@@ -25,12 +24,10 @@
   /* ----- 3. 白い箱（検索欄、ボタン、カード、表） ----- */
   --box:#ffffff;
   --box-sub:#fdfbf8;          /* ほんの少し色のついた白：ボタン、入力欄、配信カード、表の奇数行 */
-  --box-hover:#f3f1fb;
   --box-line:#8a8ebe;         /* 枠線 */
-  --box-line-soft:#d0ccf0;    /* 薄い枠線：＋ボタン */
+  --box-line-soft:#d0ccf0;    /* 薄い枠線：スマホの曲の区切り */
   --box-line-strong:#d0ccf0;  /* 濃い枠線：選択中のタブ */
   --box-text:#33325c;
-  --box-text-strong:#2b2a4f;
   --box-text-date:#4a4975;    /* 日付 */
   --box-text-artist:#575683;  /* アーティスト名（曲一覧の表） */
   --box-text-weak:#68678f;    /* アーティスト名（曲カード） */
@@ -39,29 +36,14 @@
   --table-head:#d0ccf0;
   --table-stripe:#ecebf8;     /* 曲一覧の偶数行、アーティスト別の見出し行 */
 
-  /* ----- 4. 暗い面（プレイリスト、＋のメニュー、お知らせ） ----- */
-  --panel:#3a3a68;
-  --panel-hover:#454577;
-  --panel-head:#4b4b80;       /* 開いているリストの見出し */
-  --panel-row-even:rgba(255,255,255,.03);
-  --panel-row-hover:rgba(255,255,255,.06);
-  --panel-line:#525289;
-  --panel-line-strong:#7a7ab4;
-  --panel-text:#f2f1fb;
-  --panel-text-sub:#d6d3ef;
-  --panel-text-weak:#c4c2e3;
-  --player-bar:rgba(43,43,79,.94);  /* 画面下の操作バー：背景色を少し透かしたもの */
+  /* ----- 4. スマホの下に固定したタブ ----- */
+  --tab-line:#7a7ab4;          /* タブの上の線 */
 
   /* ----- 5. 意味のある色（基本はそのままでよい） ----- */
   --disabled:#dcdaea;         /* 押せない再生ボタン */
   --disabled-text:#7f7da0;
   --note:rgba(108,108,171,.08);
   --note-line:#bca99e;        /* 備考の左の線 */
-  --bookmarked:#fdf4d3;       /* ★ブックマーク済み */
-  --bookmarked-line:#cfae4d;
-  --bookmarked-text:#735713;
-  --danger:#dc2626;           /* 削除ボタン */
-  --danger-soft:rgba(248,113,113,.12);
 }
 
 
@@ -74,10 +56,9 @@
    6. 再生ボタンと日付
    7. 曲一覧
    8. アーティスト別
-   9. 配信一覧と配信ブックマーク
-  10. プレイリスト
-  11. 画面に重なるもの（動画、＋のメニュー、お知らせ、上に戻る）
-  12. 画面の幅に合わせた調整
+   9. 配信一覧
+  10. 画面に重なるもの（動画、上に戻る）
+  11. 画面の幅に合わせた調整
 */
 
 
@@ -432,26 +413,6 @@ input[type="checkbox"]{
   cursor:not-allowed;
 }
 
-/* プレイリストに追加する＋ボタン（曲カードでは右下に置く） */
-.playlist-add-btn{
-  position:absolute;
-  right:8px;
-  bottom:8px;
-  width:28px;
-  height:28px;
-  padding:0;
-  background:var(--box);
-  color:var(--box-text-date);
-  border:1px solid var(--box-line-soft);
-  border-radius:50%;
-  line-height:1;
-}
-
-.playlist-add-btn:hover{
-  color:var(--main);
-  border-color:var(--main);
-}
-
 
 /* =========================================================
    7. 曲一覧
@@ -509,9 +470,6 @@ thead th{
 #songsTable :is(th,td):nth-child(4){ width:216px; }
 #songsTable :is(th,td):nth-child(5){ width:130px; }
 
-/* ＋ボタンがあるときは、再生の列をその分広げる */
-#songsTable:has(.playlist-add-btn) :is(th,td):nth-child(4){ width:250px; }
-
 #songsTable tbody td:nth-child(1){
   font-weight:700;
 }
@@ -539,18 +497,8 @@ thead th{
   gap:10px;
 }
 
-#songsTable:has(.playlist-add-btn) :is(.song-play-area:not(:has(.play-group)),.play-group){
-  width:100%;
-}
-
 .song-play-area .play-btn{
   flex:0 0 auto;
-}
-
-.song-play-area .playlist-add-btn{
-  position:static;
-  flex:0 0 auto;
-  margin-left:auto;
 }
 
 .song-date{
@@ -596,16 +544,8 @@ thead th{
 
 
 /* =========================================================
-   9. 配信一覧と配信ブックマーク
+   9. 配信一覧
    ========================================================= */
-
-/* 保存場所の案内（プレイリストと共通） */
-.storage-note{
-  margin:0 0 14px;
-  color:var(--bg-text);
-  font-size:15px;
-  line-height:1.5;
-}
 
 /* ----- 配信カード ----- */
 
@@ -654,27 +594,6 @@ thead th{
 
 .stream-notes li{
   margin:2px 0;
-}
-
-.bookmark-btn{
-  flex-shrink:0;
-  padding:6px 12px;
-  background:var(--box);
-  color:var(--box-text-strong);
-  border-radius:999px;
-  font-weight:500;
-  white-space:nowrap;
-}
-
-.bookmark-btn:hover{
-  background:var(--box-hover);
-  border-color:var(--box-text-date);
-}
-
-.bookmark-btn.bookmarked{
-  background:var(--bookmarked);
-  color:var(--bookmarked-text);
-  border-color:var(--bookmarked-line);
 }
 
 /* ----- 曲カード ----- */
@@ -726,474 +645,9 @@ thead th{
   word-break:break-all;
 }
 
-/* 右下の＋ボタンに文字が重ならないようにする */
-.song-card:has(.playlist-add-btn) .song-card-artist{
-  padding-right:30px;
-}
-
 
 /* =========================================================
-   10. プレイリスト
-   ========================================================= */
-
-/* 下の余白は、画面下に固定した操作バーの分 */
-#playlists{
-  padding-bottom:110px;
-  color:var(--panel-text);
-  line-height:1.5;
-}
-
-/* 暗い面の上のボタン */
-:where(#playlists,.playlist-menu) button{
-  background:var(--panel);
-  color:var(--panel-text);
-  border:1px solid var(--panel-line-strong);
-}
-
-.playlist-layout{
-  display:grid;
-  grid-template-columns:2fr 3fr;
-  align-items:start;
-  gap:16px;
-}
-
-/* ----- リストの一覧 ----- */
-
-.playlist-accordion-wrap{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-.new-playlist-btn{
-  box-sizing:border-box;
-  width:100%;
-  padding:10px 14px;
-  background:transparent;
-  color:var(--bg-text);
-  border-style:dashed;
-}
-
-.new-playlist-btn:hover{
-  background:var(--panel);
-  border-color:var(--panel-text-weak);
-}
-
-.playlist-accordion{
-  max-height:60vh;
-  overflow-y:auto;
-  background:var(--panel);
-  border-radius:16px;
-  box-shadow:0 2px 6px rgba(0,0,0,.25);
-}
-
-.playlist-accordion-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:12px 16px;
-  border-bottom:1px solid var(--panel-line);
-  cursor:pointer;
-  transition:background .15s;
-}
-
-.playlist-accordion-header:hover{
-  background:var(--panel-hover);
-}
-
-.playlist-accordion-header:last-child{
-  border-bottom:none;
-}
-
-.playlist-accordion-header.active{
-  background:var(--panel-head);
-}
-
-.playlist-accordion-name{
-  font-size:17px;
-  font-weight:700;
-}
-
-.playlist-count{
-  margin-left:6px;
-  color:var(--panel-text-weak);
-  font-size:14px;
-  font-weight:400;
-}
-
-.playlist-accordion-actions{
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-
-.playlist-accordion-actions button{
-  padding:3px 8px;
-  font-size:12px;
-}
-
-.playlist-accordion-chevron{
-  margin-left:4px;
-  color:var(--panel-text-weak);
-  font-size:12px;
-}
-
-.playlist-accordion-body{
-  padding:4px 0;
-}
-
-.playlist-accordion-body-scroll{
-  max-height:420px;
-  overflow-y:scroll;
-}
-
-.playlist-empty-hint{
-  padding:8px 16px;
-  color:var(--panel-text-sub);
-}
-
-/* ----- リストの中の曲 ----- */
-
-/* 列：つまみ、▲▼、再生、曲名、配信日、長さ、削除 */
-.playlist-song-header,
-.playlist-song-row{
-  display:grid;
-  grid-template-columns:20px 26px 34px 1fr 80px 40px 48px;
-  align-items:center;
-  gap:8px;
-  border-bottom:1px solid var(--panel-line);
-}
-
-.playlist-song-header{
-  padding:6px 36px 6px 20px;
-  color:var(--panel-text-weak);
-  font-size:13px;
-}
-
-.playlist-song-header-date{
-  text-align:right;
-  white-space:nowrap;
-}
-
-.playlist-song-header-duration{
-  justify-self:end;
-}
-
-.playlist-song-header-remove{
-  width:52px;
-}
-
-.playlist-song-row{
-  padding:8px 20px;
-  cursor:pointer;
-  transition:background .15s;
-}
-
-.playlist-song-row:nth-child(even){
-  background:var(--panel-row-even);
-}
-
-.playlist-song-row:hover{
-  background:var(--panel-row-hover);
-}
-
-.playlist-song-row.now-playing{
-  background:var(--main);
-}
-
-.playlist-song-row.dragging{
-  position:relative;
-  z-index:10;
-  background:var(--panel-hover);
-  box-shadow:0 8px 16px rgba(0,0,0,.3);
-  opacity:.5;
-  transform:scale(1.02);
-}
-
-.playlist-song-row.drag-over-top{
-  box-shadow:inset 0 2px 0 0 var(--main);
-}
-
-.playlist-song-row.drag-over-bottom{
-  box-shadow:inset 0 -2px 0 0 var(--main);
-}
-
-.playlist-drag-handle{
-  padding:0 4px;
-  color:var(--panel-text-weak);
-  cursor:grab;
-  user-select:none;
-}
-
-.playlist-drag-handle:active{
-  cursor:grabbing;
-}
-
-.playlist-song-reorder{
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-}
-
-.playlist-song-reorder button{
-  padding:2px 6px;
-  font-size:10px;
-  line-height:1;
-}
-
-.playlist-play-in-app-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:32px;
-  height:32px;
-  padding:0;
-  background:var(--play);
-  color:var(--play-text);
-  border:none;
-  border-radius:50%;
-}
-
-.playlist-play-in-app-btn:hover{
-  background:var(--play-hover);
-}
-
-.playlist-play-in-app-btn svg{
-  width:16px;
-  height:16px;
-  margin-left:2px;
-}
-
-.playlist-song-info{
-  min-width:0;
-}
-
-.playlist-song-title{
-  font-weight:700;
-  overflow-wrap:break-word;
-}
-
-.playlist-song-artist{
-  color:var(--panel-text-sub);
-  font-size:14px;
-}
-
-.playlist-song-date,
-.playlist-song-duration{
-  color:var(--panel-text-weak);
-  font-size:13px;
-  font-variant-numeric:tabular-nums;
-  text-align:right;
-  white-space:nowrap;
-}
-
-.playlist-song-remove{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:32px;
-  height:32px;
-  margin-left:20px;
-  padding:0;
-  background:transparent;
-  color:var(--panel-text-weak);
-}
-
-.playlist-song-remove:hover{
-  background:var(--danger-soft);
-  color:var(--danger);
-  border-color:var(--danger);
-}
-
-/* ----- 再生中の動画 ----- */
-
-.playlist-now-playing{
-  padding:12px;
-  background:var(--panel);
-  border-radius:16px;
-  box-shadow:0 2px 6px rgba(0,0,0,.25);
-}
-
-#playlistPlayerVideoContainer{
-  position:relative;
-  aspect-ratio:16/9;
-  margin-bottom:10px;
-  overflow:hidden;
-  background:#000000;
-  border-radius:10px;
-}
-
-#playlistPlayerVideo{
-  width:100%;
-  height:100%;
-}
-
-/* 動画を直接押せないようにする透明な板 */
-.playlist-player-overlay{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  cursor:default;
-}
-
-.playlist-now-title{
-  font-size:18px;
-  font-weight:700;
-}
-
-.playlist-now-artist{
-  color:var(--panel-text-sub);
-}
-
-/* ----- 画面下の操作バー ----- */
-
-.playlist-controlbar{
-  position:fixed;
-  left:50%;
-  bottom:0;
-  z-index:100;
-  box-sizing:border-box;
-  width:100%;
-  max-width:1350px;
-  padding:12px 20px;
-  background:var(--player-bar);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  border:1px solid var(--panel-line);
-  border-bottom:0;
-  border-radius:16px 16px 0 0;
-  transform:translateX(-50%);
-}
-
-.playlist-seek-row{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:8px;
-}
-
-.playlist-time-label{
-  flex-shrink:0;
-  min-width:38px;
-  color:var(--panel-text-sub);
-  font-size:13px;
-  font-variant-numeric:tabular-nums;
-}
-
-.playlist-time-label:last-child{
-  text-align:right;
-}
-
-#playlistSeek{
-  -webkit-appearance:none;
-  appearance:none;
-  flex:1;
-  display:block;
-  box-sizing:border-box;
-  min-width:0;
-  height:6px;
-  margin:0;
-  padding:0;
-  background:var(--panel-line);
-  border:0;
-  border-radius:3px;
-}
-
-#playlistSeek::-webkit-slider-thumb{
-  -webkit-appearance:none;
-  appearance:none;
-  width:14px;
-  height:14px;
-  background:var(--main-light);
-  border-radius:50%;
-  cursor:pointer;
-}
-
-/* Firefox用 */
-#playlistSeek::-moz-range-thumb{
-  width:14px;
-  height:14px;
-  background:var(--main-light);
-  border:none;
-  border-radius:50%;
-  cursor:pointer;
-}
-
-#playlistSeek::-moz-range-track{
-  height:6px;
-  background:var(--panel-line);
-  border-radius:3px;
-}
-
-.playlist-controls{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:16px;
-}
-
-.playlist-ctrl-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:44px;
-  height:44px;
-  padding:0;
-  background:transparent;
-  color:var(--panel-text-weak);
-  border:none;
-  border-radius:50%;
-}
-
-.playlist-ctrl-btn:hover{
-  background:var(--panel);
-  color:var(--bg-text-strong);
-}
-
-.playlist-ctrl-btn.active{
-  color:var(--main-light);
-}
-
-.playlist-ctrl-btn svg{
-  width:22px;
-  height:22px;
-}
-
-/* 真ん中の再生ボタン */
-.playlist-ctrl-main{
-  width:56px;
-  height:56px;
-  background:var(--play);
-  color:var(--play-text);
-}
-
-.playlist-ctrl-main:hover{
-  background:var(--play-hover);
-  color:var(--play-text);
-}
-
-.playlist-ctrl-main svg{
-  width:26px;
-  height:26px;
-}
-
-.playlist-ctrl-btn:disabled:hover{
-  background:transparent;
-  color:var(--panel-text-weak);
-}
-
-/* ----- 操作できないとき ----- */
-
-.playlist-song-reorder button:disabled,
-#playlistSeek:disabled,
-.playlist-ctrl-btn:disabled{
-  opacity:.3;
-  cursor:not-allowed;
-}
-
-
-/* =========================================================
-   11. 画面に重なるもの
+   10. 画面に重なるもの
    ========================================================= */
 
 /* ----- 動画 ----- */
@@ -1211,79 +665,6 @@ thead th{
 
 .modal-content{
   width:min(1400px,96vw);
-}
-
-/* ----- ＋ボタンのメニュー（位置は app.js が決める） ----- */
-
-.playlist-menu{
-  z-index:100;
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-  min-width:180px;
-  padding:6px;
-  background:var(--panel);
-  color:var(--panel-text);
-  border:1px solid var(--panel-line);
-  border-radius:12px;
-  box-shadow:0 8px 24px rgba(0,0,0,.35);
-}
-
-.playlist-menu-title{
-  padding:4px 8px 6px;
-  color:var(--panel-text-weak);
-  font-size:14px;
-}
-
-.playlist-menu-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:7px 10px;
-  background:transparent;
-  border:none;
-  text-align:left;
-  white-space:nowrap;
-}
-
-.playlist-menu-item:hover{
-  background:var(--panel-hover);
-}
-
-.playlist-menu-check{
-  font-size:14px;
-}
-
-.playlist-menu-new{
-  margin-top:2px;
-  padding-top:9px;
-  color:var(--main-light);
-  border-top:1px solid var(--panel-line);
-  border-radius:0 0 8px 8px;
-}
-
-/* ----- お知らせ（「追加しました」など） ----- */
-
-.toast{
-  position:fixed;
-  left:50%;
-  bottom:24px;
-  z-index:100;
-  padding:10px 20px;
-  background:var(--panel);
-  color:var(--panel-text);
-  border:1px solid var(--panel-line);
-  border-radius:999px;
-  box-shadow:0 2px 6px rgba(0,0,0,.25);
-  opacity:0;
-  transform:translate(-50%,20px);
-  transition:.25s;
-}
-
-.toast.show{
-  opacity:1;
-  transform:translate(-50%,0);
 }
 
 /* ----- 上に戻る ----- */
@@ -1306,30 +687,14 @@ thead th{
   font-weight:700;
 }
 
-/* プレイリストでは下の操作バーに重ならない位置にする */
-body:has(#playlists:not(.hidden)) #toTop{
-  bottom:140px;
-}
-
 
 /* =========================================================
-   12. 画面の幅に合わせた調整
+   11. 画面の幅に合わせた調整
    ========================================================= */
-
-/* スマホやタブレット、または狭い画面：動画をリストの下に置く */
-@media (hover:none), (pointer:coarse), (max-device-width:1024px), (max-width:900px){
-  .playlist-layout{
-    grid-template-columns:1fr;
-  }
-}
 
 @media (max-width:1200px){
   .grid{
     grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-
-  #songsTable:has(.playlist-add-btn) :is(th,td):nth-child(1){
-    width:27%;
   }
 }
 
@@ -1348,7 +713,6 @@ body:has(#playlists:not(.hidden)) #toTop{
   /* ----- タブ：画面の下に固定する（高さ58px） ----- */
 
 
-
   .tabs{
     position:fixed;
     inset:auto 0 0;
@@ -1360,13 +724,13 @@ body:has(#playlists:not(.hidden)) #toTop{
     margin:0;
     padding:5px 4px;
     background:var(--bg);
-    border-top:1px solid var(--panel-line-strong);
+    border-top:1px solid var(--tab-line);
   }
   .tab-button{
     flex:1 1 auto;
     padding:2px 1px;
     border-radius:8px;
-    font-size:clamp(10.5px,3.05vw,14px);
+    font-size:15px;
     line-height:1.3;
     word-break:keep-all;
   }
@@ -1418,10 +782,10 @@ body:has(#playlists:not(.hidden)) #toTop{
 
   #songsTable tbody tr{
     display:grid;
-    grid-template-columns:44px minmax(0,1fr) 40px 44px;
+    grid-template-columns:44px minmax(0,1fr) 44px;
     align-items:center;
     column-gap:10px;
-    padding:9px 6px 9px 10px;
+    padding:9px 10px;
     border-bottom:1px solid var(--box-line-soft);
   }
   #songsTable tbody td{ display:block; width:auto !important; padding:0; border:0; text-align:left; }
@@ -1439,14 +803,12 @@ body:has(#playlists:not(.hidden)) #toTop{
   .song-play-area > .play-btn{ grid-area:1 / 1 / 5 / 2; width:44px; height:44px; }
   .song-play-area > .song-date{ grid-area:3 / 2; line-height:1.4; color:var(--box-text-weak); font-size:13px; }
   .song-date::before{ content:"最新："; }
-  .song-play-area > .playlist-add-btn{ grid-area:1 / 4 / 5 / 5; }
-  .song-play-area .playlist-add-btn{ width:40px; height:40px; font-size:20px; }
 
   /* 音源と弾き語りの両方がある曲：曲名の下に再生ボタンを2段並べる */
-  #songsTable tbody tr:has(.play-group) td:nth-child(1){ grid-area:1 / 1 / 2 / 5; }
+  #songsTable tbody tr:has(.play-group) td:nth-child(1){ grid-area:1 / 1 / 2 / 4; }
   #songsTable tbody tr:has(.play-group) td:nth-child(2){ grid-area:2 / 1 / 3 / 3; }
   #songsTable tbody tr:has(.play-group) td:nth-child(3){ grid-area:2 / 3; }
-  #songsTable tbody tr:has(.play-group) td:nth-child(4){ display:block !important; grid-area:3 / 1 / 4 / 5; padding-top:8px; }
+  #songsTable tbody tr:has(.play-group) td:nth-child(4){ display:block !important; grid-area:3 / 1 / 4 / 4; padding-top:8px; }
   .play-group{ width:100%; }
   .play-group .play-btn{ width:44px; height:44px; }
 
@@ -1455,11 +817,9 @@ body:has(#playlists:not(.hidden)) #toTop{
   #artistsTable :is(th,td){ font-size:16px; }
   .artist-songs-row td{ padding-left:20px; }
 
-  /* ----- 配信一覧と配信ブックマーク ----- */
-  .storage-note{ font-size:13px; }
+  /* ----- 配信一覧 ----- */
   .card{ margin-bottom:14px; padding:14px 12px; }
   .stream-title-row{ flex-direction:column; gap:8px; margin-bottom:6px; font-size:17px; }
-  .bookmark-btn{ min-height:40px; font-size:15px; }
   .stream-date{ margin-bottom:10px; font-size:14px; }
 
   .songs-toggle{ display:block; width:100%; min-height:44px; background:var(--box); }
@@ -1469,7 +829,7 @@ body:has(#playlists:not(.hidden)) #toTop{
 
   .song-card{
     display:grid;
-    grid-template-columns:24px 44px minmax(0,1fr) 40px;
+    grid-template-columns:24px 44px minmax(0,1fr);
     align-items:center;
     gap:0 10px;
     min-height:0;
@@ -1485,70 +845,11 @@ body:has(#playlists:not(.hidden)) #toTop{
   .song-card .play-btn{ grid-area:1 / 2 / 3 / 3; width:44px; height:44px; }
   .song-card-title{ grid-area:1 / 3; font-size:16px; line-height:1.35; word-break:normal; overflow-wrap:anywhere; }
   .song-card-artist{ grid-area:2 / 3; font-size:13px; line-height:1.4; word-break:normal; overflow-wrap:anywhere; }
-  .song-card:has(.playlist-add-btn) .song-card-artist{ padding-right:0; }
-  .song-card .playlist-add-btn{ position:static; grid-area:1 / 4 / 3 / 5; width:40px; height:40px; font-size:20px; }
-
-  /* ----- プレイリスト ----- */
-  .playlist-accordion-header{ padding:10px 12px; }
-  .playlist-accordion-actions button{ min-width:40px; min-height:40px; font-size:15px; }
-  .playlist-controlbar{ bottom:58px; padding:8px 12px; }
-  .playlist-seek-row{ margin-bottom:2px; }
-  .playlist-controls{ gap:4px; justify-content:space-between; }
-  .playlist-ctrl-main{ flex:0 0 auto; width:50px; height:50px; }
-  .playlist-menu-item{ min-height:44px; }
 
   /* ----- 重なるもの ----- */
-  .toast{ bottom:74px; white-space:nowrap; font-size:15px; }
   #modal{ padding:12px; }
   .modal-content iframe{ height:auto; aspect-ratio:16/9; }
   .modal-content button{ width:100%; min-height:44px; margin-top:8px; }
   #toTop{ right:14px; bottom:74px; justify-content:center; width:48px; height:48px; padding:0; font-size:20px; }
   #toTop span{ display:none; }
-  body:has(#playlists:not(.hidden)) #toTop{ bottom:180px; }
-}
-
-@media (max-width:600px){
-  /* プレイリストの曲を2段にする */
-  .playlist-song-header,
-  .playlist-drag-handle{
-    display:none;
-  }
-
-  .playlist-song-row{
-    grid-template-columns:26px 34px auto minmax(0,1fr) 34px;
-    grid-template-areas:
-      "reorder play info info remove"
-      "reorder play date dur  remove";
-    gap:2px 8px;
-    padding:8px 12px;
-  }
-
-  .playlist-song-reorder{ grid-area:reorder; }
-  .playlist-song-row > .num{ grid-area:play; }
-  .playlist-song-info{ grid-area:info; }
-
-  .playlist-song-date{
-    grid-area:date;
-    text-align:left;
-  }
-
-  .playlist-song-date::after{
-    content:" ・";
-  }
-
-  .playlist-song-duration{
-    grid-area:dur;
-    padding-left:4px;
-    text-align:left;
-  }
-
-  .playlist-song-remove{
-    grid-area:remove;
-    margin-left:0;
-  }
-
-  .playlist-song-row{ grid-template-columns:36px 40px auto minmax(0,1fr) 40px; }
-  .playlist-song-reorder button{ min-width:36px; min-height:26px; font-size:12px; }
-  .playlist-play-in-app-btn,
-  .playlist-song-remove{ width:40px; height:40px; }
 }
