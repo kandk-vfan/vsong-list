@@ -1,374 +1,105 @@
-body{
-  background:#0f172a;
-  color:#e5e7eb;
-  font-family:sans-serif;
-  padding:24px 16px;
-  margin:0 auto;
-  max-width:1350px;
+/* =========================================================
+   サイトの色とフォント
+   別の配信者のサイトを作るときは、ここだけ変える
+   ========================================================= */
+:root{
+
+  /* ----- 1. まず変えるところ（印象がほぼ決まる） ----- */
+  --font:"LINE Seed JP",sans-serif;
+
+  --bg:#0f172a;               /* ページの背景 */
+  --main:#1e3a8a;             /* メインカラー：選択中のタブ、件数の数字、配信タイトル */
+  --main-text:#ffffff;        /* メインカラーの上の文字 */
+  --main-light:#93c5fd;       /* メインカラーの明るい版：暗い面の上のリンクやつまみ */
+  --main-soft:#dbeafe;        /* メインカラーの淡い版：検索に当てはまった曲カード */
+  --title-line:#1e40af;       /* サイト名の下線 */
+  --play:#ef4444;             /* 再生ボタン */
+  --play-text:#ffffff;        /* 再生ボタンの▶ */
+  --play-hover:#dc2626;       /* 再生ボタン（プレイリスト）にカーソルを乗せたとき */
+
+  /* ----- 2. 背景の上に直接のる文字 ----- */
+  --bg-text:#e5e7eb;
+  --bg-text-strong:#ffffff;
+
+  /* ----- 3. 白い箱（検索欄、ボタン、カード、表） ----- */
+  --box:#ffffff;
+  --box-sub:#f8fafc;          /* ほんの少し色のついた白：ボタン、入力欄、配信カード、表の奇数行 */
+  --box-hover:#f1f5f9;
+  --box-line:#6b7280;         /* 枠線 */
+  --box-line-soft:#cbd5e1;    /* 薄い枠線：＋ボタン */
+  --box-line-strong:#111827;  /* 濃い枠線：選択中のタブ */
+  --box-text:#1f2937;
+  --box-text-strong:#111827;
+  --box-text-date:#374151;    /* 日付 */
+  --box-text-artist:#4b5563;  /* アーティスト名（曲一覧の表） */
+  --box-text-weak:#6b7280;    /* アーティスト名（曲カード） */
+
+  --table-line:#334155;
+  --table-head:#cbd5e1;
+  --table-stripe:#e2e8f0;     /* 曲一覧の偶数行、アーティスト別の見出し行 */
+
+  /* ----- 4. 暗い面（プレイリスト、＋のメニュー、お知らせ） ----- */
+  --panel:#1e293b;
+  --panel-hover:#273449;
+  --panel-head:#334155;       /* 開いているリストの見出し */
+  --panel-row-even:rgba(255,255,255,.03);
+  --panel-row-hover:rgba(255,255,255,.06);
+  --panel-line:#334155;
+  --panel-line-strong:#475569;
+  --panel-text:#e5e7eb;
+  --panel-text-sub:#cbd5e1;
+  --panel-text-weak:#94a3b8;
+  --player-bar:rgba(15,23,42,.92);  /* 画面下の操作バー：背景色を少し透かしたもの */
+
+  /* ----- 5. 意味のある色（基本はそのままでよい） ----- */
+  --disabled:#cbd5e1;         /* 押せない再生ボタン */
+  --disabled-text:#6b7280;
+  --note:rgba(255,255,255,.05);
+  --note-line:#ffb347;        /* 備考の左の線 */
+  --bookmarked:#fef3c7;       /* ★ブックマーク済み */
+  --bookmarked-line:#d97706;
+  --bookmarked-text:#92400e;
+  --danger:#dc2626;           /* 削除ボタン */
+  --danger-soft:rgba(248,113,113,.12);
 }
 
-/* スクロールバーを常に表示 */
+
+/* 目次
+   1. 全体の基本
+   2. ボタンと入力欄
+   3. サイト名とタブ
+   4. 検索と絞り込み
+   5. 件数と並び替え
+   6. 再生ボタンと日付
+   7. 曲一覧
+   8. アーティスト別
+   9. 配信一覧と配信ブックマーク
+  10. プレイリスト
+  11. 画面に重なるもの（動画、＋のメニュー、お知らせ、上に戻る）
+  12. 画面の幅に合わせた調整
+*/
+
+
+/* =========================================================
+   1. 全体の基本
+   ========================================================= */
+
+/* タブを切り替えても横にずれないよう、スクロールバーを常に出す */
 html{
-  overflow-y: scroll;
+  overflow-y:scroll;
 }
 
-.stream-notes {
-  margin: 8px 0 12px;
-  padding: 8px 12px;
-  background: rgba(255,255,255,.05);
-  border-left: 4px solid #ffb347;
-  border-radius: 4px;
-}
-
-.stream-notes ul {
-  margin: 4px 0 0;
-  padding-left: 20px;
-}
-
-.stream-notes li {
-  margin: 2px 0;
-}
-
-.note-filter{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  font-size:13px;
-  cursor:pointer;
-  margin:0;
-  padding:4px 10px;
-  border-radius:999px;
-  background:#f8fafc;
-  color:#1f2937;
-  border:1px solid #6b7280;
-}
-
-.note-filter input[type="checkbox"]{
-  width:16px;
-  height:16px;
-  min-width:16px;
-  margin:0;
-  padding:0;
-  flex:0 0 auto;
-}
-
-.note-filter-row{
-  display:flex;
-  align-items:center;
-  margin-top:0;
-  margin-bottom:10px;
-}
-
-.status-note-inline{
-  margin-left:10px;
-  font-size:13px;
-  color:#e5e7eb;
-}
-
-.play-group{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-}
-
-.play-group + .play-group{
-  margin-top:18px;
-}
-
-.song-play-area{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-}
-
-.song-date{
-  font-size:15px;
-  color:#374151;
-  line-height:1;
-}
-
-.search-options{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  white-space:nowrap;
-  flex:0 0 auto;
-  margin-left:-28px;
-}
-
-.search-options label{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  font-size:13px;
-  cursor:pointer;
-  margin:0;
-  padding:4px 10px;
-  border-radius:999px;
-  background:#1e293b;
-  color:#e5e7eb;
-  border:1px solid #334155;
-  transition:0.2s;
-}
-
-.search-options input[type="checkbox"]{
-  width:16px;
-  height:16px;
-  min-width:16px;
-  margin:0;
-  padding:0;
-  flex:0 0 auto;
-  cursor:pointer;
-}
-
-.search-options + select{
-  margin-left:28px;
-}
-
-th{
-  white-space: nowrap;
-}
-
-h1{
-  margin:0 0 20px 0;
-  font-size:32px;
-}
-
-.global-filter{
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:0;
-  padding:10px 14px;
-  border-radius:12px;
-  border:1px solid #334155;
-  background:#111827;
-  flex-wrap:nowrap;
-}
-
-.filter-message{
-  margin-top:0;
-  font-size:14px;
-}
-
-.summary{
-  font-size:16px;
-  font-weight:700;
-  margin-bottom:0;
-  color:#cbd5f5;
-  background:#111827;
-  padding:8px 16px;
-  border-radius:12px;
-  border:1px solid #334155;
-  display:grid;
-  grid-template-columns:auto 1fr;
-  width:190px;
-  min-width:190px;
-  max-width:190px;
-  row-gap:4px;
-  column-gap:0.4em;
-}
-
-.summary-row{
-  display:contents;
-}
-
-.summary-row-wrap{
-  display:grid;
-  grid-template-columns:auto max-content minmax(420px,1fr);
-  align-items:stretch;
-  gap:16px;
-  margin-bottom:28px;
-}
-
-.filter-area,
-.date-filter-area{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:8px;
-}
-
-.date-input{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:nowrap;
-}
-
-.date-input .filter-label{
-  white-space:nowrap;
-  width:3.5em;
-}
-
-.quick-buttons{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.quick-buttons button{
-  padding:6px 10px;
-  font-size:13px;
-}
-
-.quick-buttons button.active{
-  background:#3b82f6;
-  border-color:#3b82f6;
-  color:#fff;
-}
-
-.label{
-  position:relative;
-  text-align:left;
-  padding-right:1em;
-  white-space:nowrap;
-}
-
-.label::after{
-  content:"：";
-  position:absolute;
-  right:0;
-  top:0;
-}
-
-.value{
-  text-align:right;
-}
-
-.tabs{
-  display:flex;
-  gap:12px;
-  margin-bottom:20px;
-  flex-wrap:wrap;
-}
-
-.tab-button{
-  background:#1e293b;
-  color:#e5e7eb;
-  border:1px solid #334155;
-  border-radius:12px;
-  padding:14px 24px;
-  font-size:16px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-.tab-button:hover{
-  background:#334155;
-}
-
-.tab-button.active{
-  background:#3b82f6;
-  border-color:#3b82f6;
-  color:#ffffff;
-}
-
-.section{
-  margin-top:8px;
-}
-
-.toolbar{
-  display:flex;
-  gap:16px;
-  align-items:center;
-  margin-bottom:20px;
-  flex-wrap:wrap;
-}
-
-input,select{
-  background:#1e293b;
-  color:#e5e7eb;
-  border:1px solid #334155;
-  border-radius:10px;
-  padding:10px 12px;
-  font-size:14px;
-}
-
-input{
-  min-width:320px;
-}
-
-.theme-switch{
-  margin-left:auto;
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.toggle{
-  display:flex;
-  align-items:center;
-}
-
-.toggle input{
-  display:none;
-}
-
-.slider{
-  width:42px;
-  height:22px;
-  background:#334155;
-  border-radius:999px;
-  position:relative;
-  cursor:pointer;
-  transition:0.2s;
-}
-
-.slider::before{
-  content:"";
-  position:absolute;
-  width:18px;
-  height:18px;
-  background:#e5e7eb;
-  border-radius:50%;
-  top:2px;
-  left:2px;
-  transition:0.2s;
-}
-
-.toggle input:checked + .slider{
-  background:#3b82f6;
-}
-
-.toggle input:checked + .slider::before{
-  transform:translateX(20px);
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  background:#111827;
-}
-
-thead th{
-  position:sticky;
-  top:0;
-  background:#111827;
-  z-index:2;
-}
-
-td,th{
-  border:1px solid #334155;
-  padding:12px;
-}
-
-tbody tr:nth-child(even){
-  background:#0b1220;
-}
-
-tbody tr:hover{
-  background:#1e293b;
-}
-
-.hidden{
-  display:none !important;
+body{
+  max-width:1350px;
+  margin:0 auto;
+  padding:24px 16px;
+  background:var(--bg);
+  color:var(--bg-text);
+  font-family:var(--font);
 }
 
 a{
-  color:#93c5fd;
+  color:var(--main-light);
   text-decoration:none;
 }
 
@@ -376,119 +107,12 @@ a:hover{
   text-decoration:underline;
 }
 
-button{
-  background:#1e293b;
-  color:#e5e7eb;
-  border:1px solid #334155;
-  border-radius:8px;
-  padding:8px 12px;
-  cursor:pointer;
+.section{
+  margin-top:8px;
 }
 
-button:hover{
-  background:#334155;
-}
-
-.card{
-  border:1px solid #334155;
-  border-radius:14px;
-  padding:20px;
-  margin-bottom:24px;
-  background:#111827;
-}
-
-.song-card.highlight{
-  border-color:#3b82f6;
-  background:#1e293b;
-}
-
-.stream-title-row{
-  font-size:20px;
-  font-weight:700;
-  margin-bottom:10px;
-  line-height:1.4;
-}
-
-.stream-date{
-  font-size:14px;
-  color:#94a3b8;
-  margin-bottom:14px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:12px;
-}
-
-.song-card{
-  border:1px solid #334155;
-  border-radius:12px;
-  padding:14px;
-  background:#0b1220;
-  min-height:130px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-.song-card-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.song-card-title{
-  font-size:16px;
-  line-height:1.5;
-  word-break:break-all;
-  font-weight:600;
-}
-
-.song-card-artist{
-  font-size:14px;
-  color:#94a3b8;
-  line-height:1.5;
-  word-break:break-all;
-}
-
-td, th{
-  font-size:17px;
-}
-
-.num{
-  font-size:14px;
-  font-weight:700;
-  color:#94a3b8;
-}
-
-.artist-header{
-  background:#020617;
-  font-weight:700;
-  font-size:16px;
-}
-
-.artist-song-row td{
-  padding-left:20px;
-}
-
-#modal.hidden{
+.hidden{
   display:none !important;
-}
-
-#modal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.82);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:24px;
-  z-index:9999;
-}
-
-.modal-content{
-  width:min(1400px,96vw);
 }
 
 iframe{
@@ -498,32 +122,1232 @@ iframe{
   border-radius:12px;
 }
 
-@media (max-width: 1200px){
+
+/* =========================================================
+   2. ボタンと入力欄
+   ========================================================= */
+
+button,
+input,
+select{
+  background:var(--box-sub);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  font-family:var(--font);
+  font-size:16px;
+}
+
+button{
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+input,
+select{
+  padding:10px 12px;
+  border-radius:10px;
+}
+
+input[type="checkbox"]{
+  flex:0 0 auto;
+  width:16px;
+  height:16px;
+  margin:0;
+  padding:0;
+}
+
+
+/* =========================================================
+   3. サイト名とタブ
+   ========================================================= */
+
+.page-title{
+  display:inline-block;
+  box-sizing:border-box;
+  margin:0 0 16px;
+  padding:10px 20px;
+  background:var(--box);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  border-bottom:4px solid var(--title-line);
+  border-radius:14px;
+  font-size:32px;
+}
+
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.tab-button{
+  padding:14px 24px;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:700;
+}
+
+.tab-button.active,
+.quick-buttons button.active{
+  background:var(--main);
+  color:var(--main-text);
+  border-color:var(--box-line-strong);
+}
+
+
+/* =========================================================
+   4. 検索と絞り込み
+   ========================================================= */
+
+.controls{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.search-row,
+.check-row,
+.date-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+
+/* ----- 検索欄の行 ----- */
+
+.search-row > input{
+  flex:0 1 620px;
+  box-sizing:border-box;
+  min-width:0;
+  height:50px;
+  padding:0 16px;
+  font-size:17px;
+}
+
+.clear-btn{
+  box-sizing:border-box;
+  height:50px;
+  white-space:nowrap;
+}
+
+/* ----- 詳細検索 ----- */
+
+.search-detail{
+  position:relative;
+}
+
+.search-detail summary{
+  display:flex;
+  align-items:center;
+  box-sizing:border-box;
+  height:50px;
+  padding:0 16px;
+  background:var(--box-sub);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  border-radius:8px;
+  font-size:16px;
+  white-space:nowrap;
+  list-style:none;
+  cursor:pointer;
+}
+
+.search-detail summary::-webkit-details-marker{
+  display:none;
+}
+
+.search-detail summary::after{
+  content:"▼";
+  margin-left:6px;
+  font-size:10px;
+}
+
+.search-detail[open] summary::after{
+  content:"▲";
+}
+
+/* 畳んでいても、チェックが入っていれば色で分かるようにする */
+.search-detail:has(input:checked) summary{
+  background:var(--main);
+  color:var(--main-text);
+  border-color:var(--main-light);
+}
+
+.search-options{
+  position:absolute;
+  top:calc(100% + 6px);
+  left:0;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px;
+  background:var(--box);
+  border:2px solid var(--box-line);
+  border-radius:10px;
+  box-shadow:0 8px 20px rgba(0,0,0,.3);
+  white-space:nowrap;
+}
+
+/* ----- チェックボックス ----- */
+
+.note-filter,
+.search-options label{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:6px 14px;
+  background:var(--box-sub);
+  color:var(--box-text);
+  border:1px solid var(--box-line);
+  border-radius:999px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.search-options label{
+  border-color:var(--table-line);
+}
+
+.search-options input{
+  cursor:pointer;
+}
+
+.filter-message{
+  color:var(--bg-text-strong);
+  font-size:15px;
+}
+
+/* ----- 期間 ----- */
+
+.filter-label{
+  padding:4px 8px;
+  background:var(--box-sub);
+  color:var(--box-text);
+  border-radius:8px;
+  font-size:16px;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+.startDate,
+.endDate{
+  box-sizing:border-box;
+  width:180px;
+  min-width:170px;
+  height:42px;
+  padding:0 12px;
+  line-height:42px;
+}
+
+.quick-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-left:6px;
+}
+
+.quick-buttons button{
+  padding:6px 10px;
+}
+
+
+/* =========================================================
+   5. 件数と並び替え
+   ========================================================= */
+
+.list-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 24px;
+  margin:20px 0 14px;
+}
+
+.stats,
+.summary{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 28px;
+}
+
+.stats{
+  padding:8px 22px;
+  background:var(--box);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  border-radius:12px;
+}
+
+.summary-row{
+  display:inline-flex;
+  align-items:baseline;
+  gap:10px;
+}
+
+.label{
+  font-size:16px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.value{
+  color:var(--main);
+  font-size:28px;
+  font-weight:700;
+  line-height:1.3;
+}
+
+.sort-group{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.sort-label{
+  font-weight:700;
+  white-space:nowrap;
+}
+
+
+/* =========================================================
+   6. 再生ボタンと日付
+   ========================================================= */
+
+.play-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:40px;
+  height:40px;
+  padding:0;
+  background:var(--play);
+  color:var(--play-text);
+  border:0;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* 視聴できない曲（限定公開、非公開、削除） */
+.play-btn:disabled{
+  background:var(--disabled);
+  color:var(--disabled-text);
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+/* プレイリストに追加する＋ボタン（曲カードでは右下に置く） */
+.playlist-add-btn{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  width:28px;
+  height:28px;
+  padding:0;
+  background:var(--box);
+  color:var(--box-text-date);
+  border:1px solid var(--box-line-soft);
+  border-radius:50%;
+  line-height:1;
+}
+
+.playlist-add-btn:hover{
+  color:var(--main);
+  border-color:var(--main);
+}
+
+
+/* =========================================================
+   7. 曲一覧
+   ========================================================= */
+
+/* ----- 表の基本（アーティスト別と共通） ----- */
+
+table{
+  width:100%;
+  background:var(--box);
+  color:var(--box-text);
+  border-collapse:collapse;
+}
+
+th,
+td{
+  padding:12px;
+  border:1px solid var(--table-line);
+  font-size:18px;
+}
+
+th{
+  white-space:nowrap;
+}
+
+thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:var(--table-head);
+}
+
+/* ----- 曲一覧の表 ----- */
+
+#songsTable{
+  table-layout:fixed;
+}
+
+#songsTable tbody td{
+  padding:16px 12px;
+  word-break:break-word;
+}
+
+#songsTable tbody tr:nth-child(odd){
+  background:var(--box-sub);
+}
+
+#songsTable tbody tr:nth-child(even){
+  background:var(--table-stripe);
+}
+
+/* 列の幅：曲名、アーティスト（残り全部）、回数、再生、備考 */
+#songsTable :is(th,td):nth-child(1){ width:32%; }
+#songsTable :is(th,td):nth-child(3){ width:44px; text-align:center; }
+#songsTable :is(th,td):nth-child(4){ width:216px; }
+#songsTable :is(th,td):nth-child(5){ width:130px; }
+
+/* ＋ボタンがあるときは、再生の列をその分広げる */
+#songsTable:has(.playlist-add-btn) :is(th,td):nth-child(4){ width:250px; }
+
+#songsTable tbody td:nth-child(1){
+  font-weight:700;
+}
+
+#songsTable tbody td:nth-child(2){
+  color:var(--box-text-artist);
+  font-size:17px;
+}
+
+/* ----- 再生の列：ボタン、日付、＋を横に並べる ----- */
+
+/* 音源と弾き語りの両方がある曲は .play-group が2段になる */
+.song-play-area{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.song-play-area:not(:has(.play-group)),
+.play-group{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+}
+
+#songsTable:has(.playlist-add-btn) :is(.song-play-area:not(:has(.play-group)),.play-group){
+  width:100%;
+}
+
+.song-play-area .play-btn{
+  flex:0 0 auto;
+}
+
+.song-play-area .playlist-add-btn{
+  position:static;
+  flex:0 0 auto;
+  margin-left:auto;
+}
+
+.song-date{
+  color:var(--box-text-date);
+  font-size:15px;
+  line-height:1.3;
+  text-align:left;
+}
+
+/* 「日付（音源）」を1行にする */
+.play-group .song-date br:first-child{
+  display:none;
+}
+
+
+/* =========================================================
+   8. アーティスト別
+   ========================================================= */
+
+.artist-header td{
+  padding:10px 12px;
+  background:var(--table-stripe);
+  border-top-color:var(--box-line);
+  font-weight:700;
+}
+
+.artist-header:first-child td{
+  border-top-color:var(--box-line-strong);
+}
+
+.artist-songs-row td{
+  padding:8px 12px 10px 32px;
+}
+
+.artist-songs{
+  display:grid;
+  gap:8px 20px;
+}
+
+.artist-songs div{
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================================
+   9. 配信一覧と配信ブックマーク
+   ========================================================= */
+
+/* 保存場所の案内（プレイリストと共通） */
+.storage-note{
+  margin:0 0 14px;
+  font-size:15px;
+  line-height:1.5;
+}
+
+/* ----- 配信カード ----- */
+
+.card{
+  margin-bottom:24px;
+  padding:20px;
+  background:var(--box-sub);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  border-radius:14px;
+}
+
+.stream-title-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+  font-size:22px;
+  font-weight:700;
+  line-height:1.4;
+}
+
+.stream-title-row a{
+  color:var(--main);
+}
+
+.stream-date{
+  margin-bottom:14px;
+  color:var(--box-text-date);
+  font-weight:500;
+}
+
+.stream-notes{
+  margin:8px 0 12px;
+  padding:8px 12px;
+  background:var(--note);
+  border-left:4px solid var(--note-line);
+  border-radius:4px;
+}
+
+.stream-notes ul{
+  margin:4px 0 0;
+  padding-left:20px;
+}
+
+.stream-notes li{
+  margin:2px 0;
+}
+
+.bookmark-btn{
+  flex-shrink:0;
+  padding:6px 12px;
+  background:var(--box);
+  color:var(--box-text-strong);
+  border-radius:999px;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.bookmark-btn:hover{
+  background:var(--box-hover);
+  border-color:var(--box-text-date);
+}
+
+.bookmark-btn.bookmarked{
+  background:var(--bookmarked);
+  color:var(--bookmarked-text);
+  border-color:var(--bookmarked-line);
+}
+
+/* ----- 曲カード ----- */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+
+.song-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:130px;
+  padding:14px;
+  background:var(--box);
+  border:2px solid var(--box-line);
+  border-radius:12px;
+}
+
+/* 検索に当てはまった曲 */
+.song-card.highlight{
+  background:var(--main-soft);
+  border-color:var(--main);
+}
+
+.song-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.num{
+  font-weight:700;
+}
+
+.song-card-title{
+  font-size:18px;
+  font-weight:600;
+  line-height:1.5;
+  word-break:break-all;
+}
+
+.song-card-artist{
+  color:var(--box-text-weak);
+  line-height:1.5;
+  word-break:break-all;
+}
+
+/* 右下の＋ボタンに文字が重ならないようにする */
+.song-card:has(.playlist-add-btn) .song-card-artist{
+  padding-right:30px;
+}
+
+
+/* =========================================================
+   10. プレイリスト
+   ========================================================= */
+
+/* 下の余白は、画面下に固定した操作バーの分 */
+#playlists{
+  padding-bottom:110px;
+  color:var(--panel-text);
+  line-height:1.5;
+}
+
+/* 暗い面の上のボタン */
+:where(#playlists,.playlist-menu) button{
+  background:var(--panel);
+  color:var(--panel-text);
+  border:1px solid var(--panel-line-strong);
+}
+
+.playlist-layout{
+  display:grid;
+  grid-template-columns:2fr 3fr;
+  align-items:start;
+  gap:16px;
+}
+
+/* ----- リストの一覧 ----- */
+
+.playlist-accordion-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.new-playlist-btn{
+  box-sizing:border-box;
+  width:100%;
+  padding:10px 14px;
+  background:transparent;
+  border-style:dashed;
+}
+
+.new-playlist-btn:hover{
+  background:var(--panel);
+  border-color:var(--panel-text-weak);
+}
+
+.playlist-accordion{
+  max-height:60vh;
+  overflow-y:auto;
+  background:var(--panel);
+  border-radius:16px;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+
+.playlist-accordion-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+  border-bottom:1px solid var(--panel-line);
+  cursor:pointer;
+  transition:background .15s;
+}
+
+.playlist-accordion-header:hover{
+  background:var(--panel-hover);
+}
+
+.playlist-accordion-header:last-child{
+  border-bottom:none;
+}
+
+.playlist-accordion-header.active{
+  background:var(--panel-head);
+}
+
+.playlist-accordion-name{
+  font-size:17px;
+  font-weight:700;
+}
+
+.playlist-count{
+  margin-left:6px;
+  color:var(--panel-text-weak);
+  font-size:14px;
+  font-weight:400;
+}
+
+.playlist-accordion-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.playlist-accordion-actions button{
+  padding:3px 8px;
+  font-size:12px;
+}
+
+.playlist-accordion-chevron{
+  margin-left:4px;
+  color:var(--panel-text-weak);
+  font-size:12px;
+}
+
+.playlist-accordion-body{
+  padding:4px 0;
+}
+
+.playlist-accordion-body-scroll{
+  max-height:420px;
+  overflow-y:scroll;
+}
+
+.playlist-empty-hint{
+  padding:8px 16px;
+  color:var(--panel-text-sub);
+}
+
+/* ----- リストの中の曲 ----- */
+
+/* 列：つまみ、▲▼、再生、曲名、配信日、長さ、削除 */
+.playlist-song-header,
+.playlist-song-row{
+  display:grid;
+  grid-template-columns:20px 26px 34px 1fr 80px 40px 48px;
+  align-items:center;
+  gap:8px;
+  border-bottom:1px solid var(--panel-line);
+}
+
+.playlist-song-header{
+  padding:6px 36px 6px 20px;
+  color:var(--panel-text-weak);
+  font-size:13px;
+}
+
+.playlist-song-header-date{
+  text-align:right;
+  white-space:nowrap;
+}
+
+.playlist-song-header-duration{
+  justify-self:end;
+}
+
+.playlist-song-header-remove{
+  width:52px;
+}
+
+.playlist-song-row{
+  padding:8px 20px;
+  cursor:pointer;
+  transition:background .15s;
+}
+
+.playlist-song-row:nth-child(even){
+  background:var(--panel-row-even);
+}
+
+.playlist-song-row:hover{
+  background:var(--panel-row-hover);
+}
+
+.playlist-song-row.now-playing{
+  background:var(--main);
+}
+
+.playlist-song-row.dragging{
+  position:relative;
+  z-index:10;
+  background:var(--panel-hover);
+  box-shadow:0 8px 16px rgba(0,0,0,.3);
+  opacity:.5;
+  transform:scale(1.02);
+}
+
+.playlist-song-row.drag-over-top{
+  box-shadow:inset 0 2px 0 0 var(--main);
+}
+
+.playlist-song-row.drag-over-bottom{
+  box-shadow:inset 0 -2px 0 0 var(--main);
+}
+
+.playlist-drag-handle{
+  padding:0 4px;
+  color:var(--panel-text-weak);
+  cursor:grab;
+  user-select:none;
+}
+
+.playlist-drag-handle:active{
+  cursor:grabbing;
+}
+
+.playlist-song-reorder{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.playlist-song-reorder button{
+  padding:2px 6px;
+  font-size:10px;
+  line-height:1;
+}
+
+.playlist-play-in-app-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  background:var(--play);
+  color:var(--play-text);
+  border:none;
+  border-radius:50%;
+}
+
+.playlist-play-in-app-btn:hover{
+  background:var(--play-hover);
+}
+
+.playlist-play-in-app-btn svg{
+  width:16px;
+  height:16px;
+  margin-left:2px;
+}
+
+.playlist-song-info{
+  min-width:0;
+}
+
+.playlist-song-title{
+  font-weight:700;
+  overflow-wrap:break-word;
+}
+
+.playlist-song-artist{
+  color:var(--panel-text-sub);
+  font-size:14px;
+}
+
+.playlist-song-date,
+.playlist-song-duration{
+  color:var(--panel-text-weak);
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+  white-space:nowrap;
+}
+
+.playlist-song-remove{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  margin-left:20px;
+  padding:0;
+  background:transparent;
+  color:var(--panel-text-weak);
+}
+
+.playlist-song-remove:hover{
+  background:var(--danger-soft);
+  color:var(--danger);
+  border-color:var(--danger);
+}
+
+/* ----- 再生中の動画 ----- */
+
+.playlist-now-playing{
+  padding:12px;
+  background:var(--panel);
+  border-radius:16px;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+
+#playlistPlayerVideoContainer{
+  position:relative;
+  aspect-ratio:16/9;
+  margin-bottom:10px;
+  overflow:hidden;
+  background:#000000;
+  border-radius:10px;
+}
+
+#playlistPlayerVideo{
+  width:100%;
+  height:100%;
+}
+
+/* 動画を直接押せないようにする透明な板 */
+.playlist-player-overlay{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  cursor:default;
+}
+
+.playlist-now-title{
+  font-size:18px;
+  font-weight:700;
+}
+
+.playlist-now-artist{
+  color:var(--panel-text-sub);
+}
+
+/* ----- 画面下の操作バー ----- */
+
+.playlist-controlbar{
+  position:fixed;
+  left:50%;
+  bottom:0;
+  z-index:100;
+  box-sizing:border-box;
+  width:100%;
+  max-width:1350px;
+  padding:12px 20px;
+  background:var(--player-bar);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--panel-line);
+  border-bottom:0;
+  border-radius:16px 16px 0 0;
+  transform:translateX(-50%);
+}
+
+.playlist-seek-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+.playlist-time-label{
+  flex-shrink:0;
+  min-width:38px;
+  color:var(--panel-text-sub);
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+
+.playlist-time-label:last-child{
+  text-align:right;
+}
+
+#playlistSeek{
+  -webkit-appearance:none;
+  appearance:none;
+  flex:1;
+  display:block;
+  box-sizing:border-box;
+  min-width:0;
+  height:6px;
+  margin:0;
+  padding:0;
+  background:var(--panel-line);
+  border:0;
+  border-radius:3px;
+}
+
+#playlistSeek::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:14px;
+  height:14px;
+  background:var(--main-light);
+  border-radius:50%;
+  cursor:pointer;
+}
+
+/* Firefox用 */
+#playlistSeek::-moz-range-thumb{
+  width:14px;
+  height:14px;
+  background:var(--main-light);
+  border:none;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+#playlistSeek::-moz-range-track{
+  height:6px;
+  background:var(--panel-line);
+  border-radius:3px;
+}
+
+.playlist-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+
+.playlist-ctrl-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  background:transparent;
+  color:var(--panel-text-weak);
+  border:none;
+  border-radius:50%;
+}
+
+.playlist-ctrl-btn:hover{
+  background:var(--panel);
+  color:var(--bg-text-strong);
+}
+
+.playlist-ctrl-btn.active{
+  color:var(--main-light);
+}
+
+.playlist-ctrl-btn svg{
+  width:22px;
+  height:22px;
+}
+
+/* 真ん中の再生ボタン */
+.playlist-ctrl-main{
+  width:56px;
+  height:56px;
+  background:var(--play);
+  color:var(--play-text);
+}
+
+.playlist-ctrl-main:hover{
+  background:var(--play-hover);
+  color:var(--play-text);
+}
+
+.playlist-ctrl-main svg{
+  width:26px;
+  height:26px;
+}
+
+.playlist-ctrl-btn:disabled:hover{
+  background:transparent;
+  color:var(--panel-text-weak);
+}
+
+/* ----- 操作できないとき ----- */
+
+.playlist-song-reorder button:disabled,
+#playlistSeek:disabled,
+.playlist-ctrl-btn:disabled{
+  opacity:.3;
+  cursor:not-allowed;
+}
+
+
+/* =========================================================
+   11. 画面に重なるもの
+   ========================================================= */
+
+/* ----- 動画 ----- */
+
+#modal{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(0,0,0,.82);
+}
+
+.modal-content{
+  width:min(1400px,96vw);
+}
+
+/* ----- ＋ボタンのメニュー（位置は app.js が決める） ----- */
+
+.playlist-menu{
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:180px;
+  padding:6px;
+  background:var(--panel);
+  color:var(--panel-text);
+  border:1px solid var(--panel-line);
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+
+.playlist-menu-title{
+  padding:4px 8px 6px;
+  color:var(--panel-text-weak);
+  font-size:14px;
+}
+
+.playlist-menu-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:7px 10px;
+  background:transparent;
+  border:none;
+  text-align:left;
+  white-space:nowrap;
+}
+
+.playlist-menu-item:hover{
+  background:var(--panel-hover);
+}
+
+.playlist-menu-check{
+  font-size:14px;
+}
+
+.playlist-menu-new{
+  margin-top:2px;
+  padding-top:9px;
+  color:var(--main-light);
+  border-top:1px solid var(--panel-line);
+  border-radius:0 0 8px 8px;
+}
+
+/* ----- お知らせ（「追加しました」など） ----- */
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  z-index:100;
+  padding:10px 20px;
+  background:var(--panel);
+  color:var(--panel-text);
+  border:1px solid var(--panel-line);
+  border-radius:999px;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+  opacity:0;
+  transform:translate(-50%,20px);
+  transition:.25s;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* ----- 上に戻る ----- */
+
+#toTop{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:12px 18px;
+  background:var(--main);
+  color:var(--main-text);
+  border-color:var(--bg-text-strong);
+  border-radius:999px;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);
+  font-size:15px;
+  font-weight:700;
+}
+
+/* プレイリストでは下の操作バーに重ならない位置にする */
+body:has(#playlists:not(.hidden)) #toTop{
+  bottom:140px;
+}
+
+
+/* =========================================================
+   12. 画面の幅に合わせた調整
+   ========================================================= */
+
+/* スマホやタブレット、または狭い画面：動画をリストの下に置く */
+@media (hover:none), (pointer:coarse), (max-device-width:1024px), (max-width:900px){
+  .playlist-layout{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:1200px){
   .grid{
     grid-template-columns:repeat(4,minmax(0,1fr));
   }
+
+  #songsTable:has(.playlist-add-btn) :is(th,td):nth-child(1){
+    width:27%;
+  }
 }
 
-@media (max-width: 900px){
+@media (max-width:900px){
   .grid{
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-
-  input{
-    min-width:220px;
-    width:100%;
-  }
-
-  .toolbar{
-    align-items:stretch;
-  }
-
-  .theme-switch{
-    margin-left:0;
-  }
 }
 
-@media (max-width: 600px){
+@media (max-width:600px){
   .grid{
     grid-template-columns:1fr;
   }
@@ -531,1257 +1355,43 @@ iframe{
   .tab-button{
     width:100%;
   }
-}
 
-.filter-label,
-.theme-label{
-  font-size:14px;
-  font-weight:600;
-  color:#e5e7eb;
-  opacity:0.9;
-  padding:4px 8px;
-  border-radius:8px;
-  background:rgba(255,255,255,0.05);
-}
-
-.slider{
-  width:46px;
-  height:24px;
-  background:#475569;
-  border-radius:999px;
-}
-
-.slider::before{
-  width:20px;
-  height:20px;
-  background:#ffffff;
-}
-
-.toggle input:checked + .slider{
-  background:#2563eb;
-}
-
-.toggle input:checked ~ .filter-label:first-of-type{
-  opacity:0.4;
-  color:#64748b;
-}
-
-.toggle input:not(:checked) ~ .filter-label:last-of-type{
-  opacity:0.4;
-  color:#64748b;
-}
-
-#songsTable{
-  table-layout: fixed;
-}
-
-#songsTable th:nth-child(1),
-#songsTable td:nth-child(1){
-  width:35%;
-}
-
-#songsTable th:nth-child(2),
-#songsTable td:nth-child(2){
-  width:40%;
-}
-
-#songsTable th:nth-child(3),
-#songsTable td:nth-child(3){
-  width:5%;
-  text-align:center;
-}
-
-#songsTable th:nth-child(4),
-#songsTable td:nth-child(4){
-  width:10%;
-  text-align:center;
-}
-
-#songsTable th:nth-child(5),
-#songsTable td:nth-child(5){
-  width:10%;
-}
-
-#songsTable td{
-  white-space:normal;
-  word-break:break-word;
-}
-
-#artistsTable tr.artist-header td{
-  background:#020617;
-  font-weight:700;
-  border-top:2px solid #3b82f6;
-  padding:12px;
-}
-
-#artistsTable tr.artist-song-row td{
-  background:transparent;
-  padding:8px 12px;
-}
-
-#artistsTable tr.artist-header{
-  border-top:14px solid transparent;
-}
-
-.quick-buttons{
-  margin-left:4.9em;
-}
-
-.clear-btn{
-  white-space:nowrap;
-}
-
-.toolbar input{
-  margin-right:-8px;
-}
-
-.toolbar .clear-btn{
-  margin-right:24px;
-}
-
-#sortSongsType,
-#sortArtistsType{
-  margin-right:-8px;
-}
-
-.startDate,
-.endDate{
-  width:170px;
-  min-width:170px;
-  max-width:170px;
-  box-sizing:border-box;
-  height:45px;
-  padding:0 12px;
-  line-height:45px;
-}
-
-@media (max-width: 900px){
-
-  .summary-row-wrap{
-    grid-template-columns:1fr !important;
-    display:flex;
-    flex-direction:column;
-  }
-  .quick-buttons{
-    margin-left:0;
-  }
-
-  input{
-    min-width:unset;
-    width:auto;
-  }
-
-  .toolbar{
-    justify-content:center;
-  }
-
-}
-
-#streamsCount{
-  font-size:16px;
-  font-weight:700;
-  margin-bottom:12px;
-}
-
-/* =========================
-   hjm専用テーマ
-========================= */
-
-/* 背景 */
-body.hjm-theme{
-  background:#0f172a;
-  color:#e5e7eb;
-}
-
-body.hjm-theme h1.page-title{
-  display:inline-block;
-  background:#ffffff;
-  color:#1f2937;
-  border:2px solid #6b7280;
-  border-radius:14px;
-  padding:14px 20px;
-  margin:0 0 24px 0;
-  box-sizing:border-box;
-  border-bottom:4px solid #1e40af;
-}
-
-/* 上部テキスト */
-body.hjm-theme h1,
-body.hjm-theme .filter-label,
-body.hjm-theme .theme-label{
-  color:#1f2937;
-}
-
-body.hjm-theme .filter-message{
-  color:#ffffff;
-}
-
-/* 上部ボックス */
-body.hjm-theme .global-filter,
-body.hjm-theme .summary{
-  background:#ffffff;
-  color:#1f2937;
-  border:2px solid #6b7280;
-}
-
-/* タブ */
-body.hjm-theme .tab-button{
-  background:#f8fafc;
-  color:#1f2937;
-  border:2px solid #6b7280;
-}
-
-body.hjm-theme .tab-button.active{
-  background:#1e3a8a;
-  color:#ffffff;
-  border:2px solid #111827;
-}
-
-/* 入力 */
-body.hjm-theme input,
-body.hjm-theme select{
-  background:#f8fafc;
-  color:#1f2937;
-  border:2px solid #6b7280;
-}
-
-/* テーブル */
-body.hjm-theme table{
-  background:#ffffff;
-  color:#1f2937;
-}
-
-body.hjm-theme #songsTable tbody tr:hover{
-  background:transparent;
-}
-
-body.hjm-theme thead th{
-  background:#cbd5e1;
-}
-
-body.hjm-theme #songsTable tbody tr:nth-child(even){
-  background:#e2e8f0;
-}
-
-body.hjm-theme #artistsTable tbody tr:nth-child(even){
-  background:transparent;
-}
-
-body.hjm-theme #artistsTable tr.artist-song-row{
-  background:#ffffff;
-}
-
-/* カード */
-body.hjm-theme .card{
-  background:#f8fafc;
-  color:#1f2937;
-  border:2px solid #6b7280;
-}
-
-/* ボタン */
-body.hjm-theme button{
-  background:#f8fafc;
-  color:#1f2937;
-  border:2px solid #6b7280;
-}
-
-/* クイックボタン active */
-body.hjm-theme .quick-buttons button.active{
-  background:#1e3a8a;
-  border:2px solid #111827;
-  color:#ffffff;
-}
-
-/* 配信タイトル */
-body.hjm-theme .stream-title-row a{
-  color:#1e3a8a;
-}
-
-/* 曲カード */
-body.hjm-theme .song-card{
-  background:#ffffff;
-  color:#1f2937;
-  border:2px solid #6b7280;
-}
-
-body.hjm-theme .song-card.highlight{
-  background:#dbeafe;
-  border-color:#1e3a8a;
-}
-
-body.hjm-theme .song-card-title{
-  color:#1f2937;
-}
-
-body.hjm-theme .song-card-artist{
-  color:#6b7280;
-}
-
-/* アーティストヘッダー */
-body.hjm-theme #artistsTable tr.artist-header td{
-  background:#cbd5e1;
-  color:#1f2937;
-}
-
-/* はみ出し防止 */
-body.hjm-theme #artistsTable tr.artist-header{
-  border-top:0;
-}
-
-/* 線の統一 */
-body.hjm-theme #artistsTable tr.artist-header td{
-  background:#e2e8f0;
-  color:#1f2937;
-  border-top:1px solid #6b7280;
-  padding:10px 12px;
-}
-
-/* テーブル背景 */
-body.hjm-theme #artistsTable{
-  background:#ffffff;
-}
-
-/* 最上部だけ上線 */
-body.hjm-theme #artistsTable tr.artist-header:first-child td{
-  border-top:1px solid #111827;
-}
-
-/* 配信日付 */
-body.hjm-theme .stream-date{
-  color:#374151;
-  font-weight:500;
-}
-
-/* 番号 */
-body.hjm-theme .num{
-  color:#1f2937;
-  font-weight:700;
-}
-
-/* 期間ラベル */
-body.hjm-theme .date-input .filter-label{
-  background:#f8fafc;
-  opacity:1;
-}
-
-/* チェックボックス */
-body.hjm-theme .search-options label{
-  background:#f8fafc;
-  color:#1f2937;
-}
-
-/* 曲一覧ページの奇数行 */
-body.hjm-theme #songsTable tbody tr:nth-child(odd){
-  background:#f8fafc;
-}
-
-.play-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:40px;
-  height:40px;
-  padding:0;
-  font-size:14px;
-  border-radius:8px;
-  text-decoration:none;
-  cursor:pointer;
-  box-sizing:border-box;
-}
-
-/* 再生ボタン */
-body.hjm-theme .play-btn{
-  background:#ef4444;
-  color:#ffffff;
-  border:0px solid #ef4444;
-}
-
-/* 再生不可ボタン(unlisted / gone) */
-.play-btn:disabled{
-  opacity:0.35;
-  cursor:not-allowed;
-  background:#334155;
-}
-
-body.hjm-theme .play-btn:disabled{
-  background:#cbd5e1;
-  color:#6b7280;
-  opacity:0.6;
-  border-color:#6b7280;
-}
-
-body.hjm-theme .status-note-inline{
-  color:#ffffff;
-}
-
-/* =========================
-   レイアウト改修
-========================= */
-body.hjm-theme,
-body.hjm-theme button,
-body.hjm-theme input,
-body.hjm-theme select{
-  font-family:"LINE Seed JP",sans-serif;
-}
-
-body.hjm-theme h1.page-title{ margin-bottom:16px; padding:10px 20px; }
-.tabs{ margin-bottom:16px; }
-
-.controls{ display:flex; flex-direction:column; gap:12px; }
-
-.search-row,.check-row,.date-row{
-  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-}
-
-.search-row > input{
-  flex:0 1 620px; min-width:0; width:auto; box-sizing:border-box;
-  height:50px; font-size:17px; padding:0 16px;
-}
-.search-row .clear-btn,
-.search-row select,
-.search-detail summary{ height:50px; box-sizing:border-box; }
-
-.sort-group{ display:flex; align-items:center; gap:8px; }
-.sort-label{ font-size:16px; font-weight:700; color:#e5e7eb; white-space:nowrap; }
-#sortSongsType,#sortArtistsType{ margin-right:0; }
-
-.search-detail{ position:relative; }
-.search-detail summary{
-  display:flex; align-items:center; list-style:none; cursor:pointer;
-  padding:0 16px; font-size:16px; border-radius:8px; white-space:nowrap;
-  background:#f8fafc; color:#1f2937; border:2px solid #6b7280;
-}
-.search-detail summary::-webkit-details-marker{ display:none; }
-.search-detail summary::after{ content:"▼"; font-size:10px; margin-left:6px; }
-.search-detail[open] summary::after{ content:"▲"; }
-/* 畳んでいても、チェックが入っていれば色で分かるようにする */
-.search-detail:has(input:checked) summary{
-  background:#1e3a8a; color:#ffffff; border-color:#93c5fd;
-}
-.search-detail .search-options{
-  position:absolute; top:calc(100% + 6px); left:0; z-index:10;
-  display:flex; flex-direction:column; align-items:stretch; gap:8px;
-  margin:0; padding:12px; border-radius:10px;
-  background:#ffffff; border:2px solid #6b7280;
-  box-shadow:0 8px 20px rgba(0,0,0,.3);
-}
-
-.check-row .note-filter,
-.search-detail .search-options label{ font-size:16px; padding:6px 14px; }
-.check-row .filter-message{ font-size:15px; }
-
-body.hjm-theme .date-row .filter-label{ background:#f8fafc; opacity:1; white-space:nowrap; }
-.startDate,.endDate{ height:42px; line-height:42px; width:180px; max-width:180px; }
-.quick-buttons{ margin-left:6px; }
-
-.list-head{
-  display:flex; align-items:center; justify-content:space-between;
-  gap:12px 24px; flex-wrap:wrap; margin:20px 0 14px;
-}
-.stats{
-  display:flex; flex-wrap:wrap; gap:4px 28px;
-  padding:8px 22px; border-radius:12px;
-  background:#ffffff; border:2px solid #6b7280; color:#1f2937;
-}
-body.hjm-theme .summary{
-  display:flex; gap:4px 28px; flex-wrap:wrap;
-  width:auto; min-width:0; max-width:none;
-  padding:0; background:none; border:0;
-}
-.stats .summary-row{ display:inline-flex; align-items:baseline; gap:10px; }
-.stats .label{ padding:0; font-size:16px; font-weight:700; }
-.stats .label::after{ content:none; }
-.stats .value{ font-size:28px; font-weight:700; line-height:1.3; color:#1e3a8a; }
-#streamsCount{ margin:0; }
-
-/* 文字の大きさ */
-td,th{ font-size:18px; }
-.song-date{ line-height:1.15; }
-body.hjm-theme button,
-body.hjm-theme select{ font-size:16px; }
-body.hjm-theme .play-btn{ font-size:14px; }
-.tab-button{ font-size:18px !important; }
-body.hjm-theme input[type="date"]{ font-size:16px; }
-.date-row .filter-label{ font-size:16px; }
-.stream-title-row{ font-size:22px; }
-.stream-date{ font-size:16px; }
-.song-card-title{ font-size:18px; }
-.song-card-artist{ font-size:16px; }
-.num{ font-size:16px; }
-
-/* 文字の強弱 */
-#songsTable tbody td:nth-child(1){ font-weight:700; }
-#songsTable tbody td:nth-child(2){ font-size:17px; color:#4b5563; }
-
-/* アーティスト別 */
-body.hjm-theme #artistsTable tr.artist-songs-row{ background:#ffffff; }
-#artistsTable tr.artist-songs-row td{ padding:8px 12px 10px 32px; }
-.artist-songs{ display:grid; gap:8px 20px; }
-.artist-songs div{ overflow-wrap:anywhere; }
-
-/* 曲一覧の行（再生ボタンの右に日付を並べる） */
-#songsTable th:nth-child(1),#songsTable td:nth-child(1){ width:32%; }
-#songsTable th:nth-child(2),#songsTable td:nth-child(2){ width:auto; }
-#songsTable th:nth-child(3),#songsTable td:nth-child(3){ width:44px; }
-#songsTable th:nth-child(4),#songsTable td:nth-child(4){ width:216px; }
-#songsTable th:nth-child(5),#songsTable td:nth-child(5){ width:130px; }
-#songsTable tbody td{ padding:16px 12px; }
-.song-play-area{ align-items:flex-start; gap:10px; }
-.song-play-area:not(:has(.play-group)),
-.play-group{ flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; }
-.play-group + .play-group{ margin-top:0; }
-.song-date{ text-align:left; line-height:1.3; }
-.play-group .song-date br:first-child{ display:none; }
-#songsTable .play-btn{ flex:0 0 auto; }
-
-/* 上に戻る */
-#toTop{
-  position:fixed; right:24px; bottom:24px; z-index:100;
-  display:flex; align-items:center; gap:6px;
-  padding:12px 18px; border-radius:999px; font-size:15px; font-weight:700;
-  box-shadow:0 4px 14px rgba(0,0,0,.4);
-}
-body.hjm-theme #toTop{ background:#1e3a8a; color:#ffffff; border:2px solid #ffffff; }
-
-/* =========================
-   ここから下は onlyfortest だけの機能
-   （配信ブックマーク・プレイリスト）
-   ここより上は hjm の style.css と同じ
-========================= */
-:root{
-  --chrome-surface:#1e293b;
-  --chrome-border:#334155;
-  --chrome-text:#e5e7eb;
-  --chrome-muted:#cbd5e1;
-  --chrome-subtle:#94a3b8;
-  --chrome-accent:#93c5fd;
-  --surface:#ffffff;
-  --surface-alt:#f1f5f9;
-  --surface-head:#e2e8f0;
-  --surface-hover:#e0e7ff;
-  --border:#e2e8f0;
-  --border-strong:#cbd5e1;
-  --text:#111827;
-  --text-muted:#374151;
-  --text-subtle:#6b7280;
-  --accent:#1e3a8a;
-  --accent-soft:#dbeafe;
-  --play:#ef4444;
-  --play-hover:#dc2626;
-  --link:#1e40af;
-  --link-hover:#1e3a8a;
-  --warm:#92400e;
-  --danger:#dc2626;
-  --radius:16px;
-  --shadow:0 2px 6px rgba(0,0,0,.25);
-}
-
-#playlists{ line-height:1.5; }
-/* プレイリスト内のボタンの基本形 */
-body.hjm-theme :where(#playlists,.playlist-menu) button{
-  background:var(--surface); color:var(--text); border:1px solid var(--border-strong);
-}
-
-body.hjm-theme .playlist-add-btn{
-  position:absolute;
-  right:8px;
-  bottom:8px;
-  width:28px;
-  height:28px;
-  padding:0;
-  border-radius:50%;
-  background:var(--surface);
-  border:1px solid var(--border-strong);
-  color:var(--text-muted);
-  font-size:16px;
-  line-height:1;
-}
-
-body.hjm-theme .playlist-add-btn:hover{
-  color:var(--accent);
-  border-color:var(--accent);
-}
-
-body.hjm-theme .song-play-area .playlist-add-btn{
-  position:static;
-  margin-top:4px;
-}
-
-body.hjm-theme .bookmark-btn{
-  flex-shrink:0;
-  font-size:13px;
-  font-weight:500;
-  padding:6px 12px;
-  border-radius:999px;
-  background:#ffffff;
-  border:2px solid #6b7280;
-  color:var(--text);
-  white-space:nowrap;
-}
-
-body.hjm-theme .bookmark-btn:hover{
-  background:var(--surface-alt);
-  border-color:#374151;
-}
-
-body.hjm-theme .bookmark-btn.bookmarked{
-  background:#fef3c7;
-  border-color:#d97706;
-  color:var(--warm);
-}
-
-body.hjm-theme .toast{
-  position:fixed;
-  left:50%;
-  bottom:24px;
-  transform:translate(-50%, 20px);
-  background:var(--chrome-surface);
-  color:var(--chrome-text);
-  border:1px solid var(--chrome-border);
-  box-shadow:var(--shadow);
-  padding:10px 20px;
-  border-radius:999px;
-  font-size:14px;
-  opacity:0;
-  transition:.25s;
-  z-index:100;
-}
-
-body.hjm-theme .toast.show{
-  opacity:1;
-  transform:translate(-50%, 0);
-}
-
-body.hjm-theme .playlist-menu{
-  background:var(--surface);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:12px;
-  box-shadow:0 8px 24px rgba(0,0,0,.35);
-  padding:6px;
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-  min-width:180px;
-  z-index:100;
-}
-
-body.hjm-theme .playlist-menu-title{
-  font-size:12px;
-  color:var(--text-subtle);
-  padding:4px 8px 6px;
-}
-
-body.hjm-theme .playlist-menu-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  text-align:left;
-  background:transparent;
-  border:none;
-  color:var(--text);
-  padding:7px 10px;
-  border-radius:8px;
-  font-size:13px;
-  white-space:nowrap;
-}
-
-body.hjm-theme .playlist-menu-item:hover{
-  background:var(--surface-alt);
-}
-
-body.hjm-theme .playlist-menu-check{
-  font-size:14px;
-}
-
-body.hjm-theme .playlist-menu-new{
-  border-top:1px solid var(--border);
-  border-radius:0 0 8px 8px;
-  margin-top:2px;
-  padding-top:9px;
-  color:var(--link);
-}
-
-body.hjm-theme #playlists,
-body.hjm-theme .playlist-menu{
-  --surface:#1e293b;
-  --surface-alt:#273449;
-  --surface-head:#334155;
-  --surface-hover:rgba(255,255,255,.06);
-  --border:#334155;
-  --border-strong:#475569;
-  --text:#e5e7eb;
-  --text-muted:#cbd5e1;
-  --text-subtle:#94a3b8;
-  --accent-soft:#1e3a8a;
-  --link:#93c5fd;
-  --link-hover:#bfdbfe;
-  color:var(--text);
-}
-
-body.hjm-theme #playlists{
-  padding-bottom:110px;
-}
-
-body.hjm-theme .playlist-layout{
-  display:grid;
-  grid-template-columns:2fr 3fr;
-  gap:16px;
-  align-items:start;
-}
-
-body.hjm-theme .playlist-accordion-wrap{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-body.hjm-theme .new-playlist-btn{
-  width:100%;
-  box-sizing:border-box;
-  padding:10px 14px;
-  background:transparent;
-  color:var(--chrome-text);
-  border:1px dashed #475569;
-}
-
-body.hjm-theme .new-playlist-btn:hover{
-  background:var(--chrome-surface);
-  border-color:var(--chrome-subtle);
-}
-
-body.hjm-theme .playlist-accordion{
-  background:var(--surface);
-  color:var(--text);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  max-height:60vh;
-  overflow-y:auto;
-}
-
-body.hjm-theme .playlist-accordion-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:12px 16px;
-  cursor:pointer;
-  border-bottom:1px solid var(--border);
-  transition:background .15s;
-}
-
-body.hjm-theme .playlist-accordion-header:hover{
-  background:var(--surface-alt);
-}
-
-body.hjm-theme .playlist-accordion-header:last-child{
-  border-bottom:none;
-}
-
-body.hjm-theme .playlist-accordion-header.active{
-  background:var(--surface-head);
-}
-
-body.hjm-theme .playlist-accordion-name{
-  font-size:14px;
-  font-weight:700;
-}
-
-body.hjm-theme .playlist-count{
-  font-size:12px;
-  font-weight:400;
-  color:var(--text-subtle);
-  margin-left:6px;
-}
-
-body.hjm-theme .playlist-accordion-actions{
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-
-body.hjm-theme .playlist-accordion-actions button{
-  padding:3px 8px;
-  font-size:12px;
-}
-
-body.hjm-theme .playlist-accordion-chevron{
-  font-size:12px;
-  color:var(--text-subtle);
-  margin-left:4px;
-}
-
-body.hjm-theme .playlist-accordion-body{
-  padding:4px 0;
-}
-
-body.hjm-theme .playlist-accordion-body.hidden{
-  display:none;
-}
-
-body.hjm-theme .playlist-accordion-body-scroll{
-  max-height:420px;
-  overflow-y:scroll;
-}
-
-body.hjm-theme .playlist-empty-hint{
-  color:var(--text-muted);
-  padding:8px 16px;
-}
-
-body.hjm-theme .playlist-song-header,
-body.hjm-theme .playlist-song-row{
-  display:grid;
-  grid-template-columns:20px 26px 34px 1fr 80px 40px 48px;
-  align-items:center;
-  gap:8px;
-}
-
-body.hjm-theme .playlist-song-header{
-  padding:6px 36px 6px 20px;
-  font-size:11px;
-  color:var(--text-subtle);
-  border-bottom:1px solid var(--border);
-}
-
-body.hjm-theme .playlist-song-header-info{
-  flex:1;
-}
-
-body.hjm-theme .playlist-song-header-date{
-  white-space:nowrap;
-  text-align:right;
-}
-
-body.hjm-theme .playlist-song-header-duration{
-  justify-self:end;
-}
-
-body.hjm-theme .playlist-song-header-remove{
-  width:52px;
-  flex-shrink:0;
-}
-
-body.hjm-theme .playlist-song-row{
-  padding:8px 20px;
-  border-bottom:1px solid var(--border);
-  cursor:pointer;
-  transition:background .15s;
-}
-
-body.hjm-theme .playlist-song-row:nth-child(even){
-  background:rgba(255,255,255,.03);
-}
-
-body.hjm-theme .playlist-song-row:hover{
-  background:var(--surface-hover);
-}
-
-body.hjm-theme .playlist-song-row.now-playing{
-  background:var(--accent-soft);
-}
-
-body.hjm-theme .playlist-song-row.dragging{
-  opacity:.5;
-  box-shadow:0 8px 16px rgba(0,0,0,.3);
-  transform:scale(1.02);
-  background:var(--surface-alt);
-  z-index:10;
-  position:relative;
-}
-
-body.hjm-theme .playlist-song-row.drag-over-top{
-  box-shadow:inset 0 2px 0 0 var(--accent);
-}
-
-body.hjm-theme .playlist-song-row.drag-over-bottom{
-  box-shadow:inset 0 -2px 0 0 var(--accent);
-}
-
-body.hjm-theme .playlist-drag-handle{
-  cursor:grab;
-  color:var(--text-subtle);
-  font-size:16px;
-  padding:0 4px;
-  user-select:none;
-}
-
-body.hjm-theme .playlist-drag-handle:active{
-  cursor:grabbing;
-}
-
-body.hjm-theme .playlist-song-reorder{
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-}
-
-body.hjm-theme .playlist-song-reorder button{
-  padding:2px 6px;
-  font-size:10px;
-  line-height:1;
-}
-
-body.hjm-theme .playlist-song-reorder button:disabled{
-  opacity:.3;
-  cursor:not-allowed;
-}
-
-body.hjm-theme .playlist-play-in-app-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:32px;
-  height:32px;
-  padding:0;
-  border:none;
-  border-radius:50%;
-  background:var(--play);
-  color:#ffffff;
-}
-
-body.hjm-theme .playlist-play-in-app-btn svg{
-  width:16px;
-  height:16px;
-  margin-left:2px;
-}
-
-body.hjm-theme .playlist-play-in-app-btn:hover{
-  background:var(--play-hover);
-  color:#ffffff;
-}
-
-body.hjm-theme .playlist-song-info{
-  flex:1;
-  min-width:0;
-}
-
-body.hjm-theme .playlist-song-title{
-  font-size:13px;
-  font-weight:700;
-  white-space:normal;
-  overflow-wrap:break-word;
-}
-
-body.hjm-theme .playlist-song-artist{
-  font-size:12px;
-  color:var(--text-muted);
-}
-
-body.hjm-theme .playlist-song-date,
-body.hjm-theme .playlist-song-duration{
-  font-size:11px;
-  color:var(--text-subtle);
-  white-space:nowrap;
-  text-align:right;
-  font-variant-numeric:tabular-nums;
-}
-
-body.hjm-theme .playlist-song-remove{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:32px;
-  height:32px;
-  padding:0;
-  margin-left:20px;
-  color:var(--text-subtle);
-  background:transparent;
-  border:1px solid var(--border-strong);
-  border-radius:8px;
-}
-
-body.hjm-theme .playlist-song-remove:hover{
-  background:rgba(248,113,113,.12);
-  color:var(--danger);
-  border-color:var(--danger);
-}
-
-body.hjm-theme .playlist-now-playing{
-  background:var(--surface);
-  color:var(--text);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:12px;
-}
-
-body.hjm-theme #playlistPlayerVideoContainer{
-  position:relative;
-  aspect-ratio:16/9;
-  background:#000;
-  border-radius:10px;
-  overflow:hidden;
-  margin-bottom:10px;
-}
-
-body.hjm-theme .playlist-player-overlay{
-  position:absolute;
-  inset:0;
-  background:transparent;
-  cursor:default;
-  z-index:5;
-}
-
-body.hjm-theme .playlist-player-overlay.hidden{
-  display:none;
-}
-
-body.hjm-theme #playlistPlayerVideo{
-  width:100%;
-  height:100%;
-}
-
-body.hjm-theme .playlist-now-title{
-  font-size:15px;
-  font-weight:700;
-}
-
-body.hjm-theme .playlist-now-artist{
-  font-size:13px;
-  color:var(--text-muted);
-}
-
-body.hjm-theme .playlist-controlbar{
-  position:fixed;
-  left:50%;
-  bottom:0;
-  transform:translateX(-50%);
-  width:100%;
-  max-width:1350px;
-  box-sizing:border-box;
-  background:rgba(15,23,42,.92);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  border:1px solid var(--chrome-border);
-  border-bottom:0;
-  border-radius:var(--radius) var(--radius) 0 0;
-  padding:12px 20px;
-  z-index:100;
-}
-
-body.hjm-theme .playlist-seek-row{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:8px;
-}
-
-body.hjm-theme .playlist-time-label{
-  font-size:13px;
-  color:var(--chrome-muted);
-  min-width:38px;
-  flex-shrink:0;
-  font-variant-numeric:tabular-nums;
-}
-
-body.hjm-theme .playlist-time-label:last-child{
-  text-align:right;
-}
-
-body.hjm-theme #playlistSeek{
-  -webkit-appearance:none;
-  appearance:none;
-  flex:1;
-  height:6px;
-  min-width:0;
-  background:var(--chrome-border);
-  border:0;
-  border-radius:3px;
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  display:block;
-}
-
-body.hjm-theme #playlistSeek::-webkit-slider-thumb{
-  -webkit-appearance:none;
-  appearance:none;
-  width:14px;
-  height:14px;
-  border-radius:50%;
-  background:var(--chrome-accent);
-  cursor:pointer;
-}
-
-body.hjm-theme #playlistSeek::-moz-range-thumb{
-  width:14px;
-  height:14px;
-  border-radius:50%;
-  background:var(--chrome-accent);
-  border:none;
-  cursor:pointer;
-}
-
-body.hjm-theme #playlistSeek::-moz-range-track{
-  height:6px;
-  background:var(--chrome-border);
-  border-radius:3px;
-}
-
-body.hjm-theme #playlistSeek:disabled{
-  opacity:.3;
-  cursor:not-allowed;
-}
-
-body.hjm-theme .playlist-controls{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:16px;
-}
-
-body.hjm-theme .playlist-ctrl-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:transparent;
-  border:none;
-  color:var(--chrome-subtle);
-  font-size:24px;
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  padding:0;
-  line-height:1;
-}
-
-body.hjm-theme .playlist-ctrl-btn:hover{
-  color:#ffffff;
-  background:var(--chrome-surface);
-}
-
-body.hjm-theme .playlist-ctrl-btn.active{
-  color:var(--chrome-accent);
-}
-
-body.hjm-theme .playlist-ctrl-btn:disabled{
-  opacity:.3;
-  cursor:not-allowed;
-}
-
-body.hjm-theme .playlist-ctrl-btn:disabled:hover{
-  color:var(--chrome-subtle);
-  background:transparent;
-}
-
-body.hjm-theme .playlist-ctrl-main{
-  width:56px;
-  height:56px;
-  background:var(--play);
-  color:#ffffff;
-}
-
-body.hjm-theme .playlist-ctrl-main:hover{
-  background:var(--play-hover);
-  color:#ffffff;
-}
-
-body.hjm-theme .playlist-ctrl-btn svg{
-  width:22px;
-  height:22px;
-}
-
-body.hjm-theme .playlist-ctrl-main svg{
-  width:26px;
-  height:26px;
-}
-
-@media (hover: none), (pointer: coarse), (max-device-width: 1024px){
-  body.hjm-theme .playlist-layout{
-    grid-template-columns:1fr;
-  }
-}
-
-@media (max-width: 900px){
-  body.hjm-theme .playlist-layout{
-    grid-template-columns:1fr;
-  }
-}
-
-@media (max-width: 600px){
-  body.hjm-theme .playlist-song-header{
+  /* プレイリストの曲を2段にする */
+  .playlist-song-header,
+  .playlist-drag-handle{
     display:none;
   }
 
-  body.hjm-theme .playlist-song-row{
+  .playlist-song-row{
     grid-template-columns:26px 34px auto minmax(0,1fr) 34px;
     grid-template-areas:
       "reorder play info info remove"
       "reorder play date dur  remove";
-    column-gap:8px;
-    row-gap:2px;
+    gap:2px 8px;
     padding:8px 12px;
   }
 
-  body.hjm-theme .playlist-drag-handle{
-    display:none;
-  }
+  .playlist-song-reorder{ grid-area:reorder; }
+  .playlist-song-row > .num{ grid-area:play; }
+  .playlist-song-info{ grid-area:info; }
 
-  body.hjm-theme .playlist-song-reorder{
-    grid-area:reorder;
-  }
-
-  body.hjm-theme .playlist-song-row > .num{
-    grid-area:play;
-  }
-
-  body.hjm-theme .playlist-song-info{
-    grid-area:info;
-  }
-
-  body.hjm-theme .playlist-song-date{
+  .playlist-song-date{
     grid-area:date;
     text-align:left;
   }
 
-  body.hjm-theme .playlist-song-duration{
-    grid-area:dur;
-    text-align:left;
-    padding-left:4px;
-  }
-
-  body.hjm-theme .playlist-song-date::after{
+  .playlist-song-date::after{
     content:" ・";
   }
 
-  body.hjm-theme .playlist-song-remove{
+  .playlist-song-duration{
+    grid-area:dur;
+    padding-left:4px;
+    text-align:left;
+  }
+
+  .playlist-song-remove{
     grid-area:remove;
     margin-left:0;
   }
 }
-
-/* 配信カード：タイトルの右に☆ブックマーク */
-.stream-title-row:has(.bookmark-btn){ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-#bookmarksCount{ margin:0; }
-/* ＋ボタン（曲カードでは右下、曲一覧では日付の右） */
-.song-card{ position:relative; }
-.song-card:has(.playlist-add-btn) .song-card-artist{ padding-right:30px; }
-body.hjm-theme .song-play-area .playlist-add-btn{ flex:0 0 auto; margin:0 0 0 auto; }
-#songsTable:has(.playlist-add-btn) .song-play-area:not(:has(.play-group)),
-#songsTable:has(.playlist-add-btn) .play-group{ width:100%; }
-#songsTable:has(.playlist-add-btn) th:nth-child(4),
-#songsTable:has(.playlist-add-btn) td:nth-child(4){ width:250px; }
-@media (max-width:1200px){
-  #songsTable:has(.playlist-add-btn) th:nth-child(1),
-  #songsTable:has(.playlist-add-btn) td:nth-child(1){ width:27%; }
-}
-
-/* 文字の大きさを他のページに合わせる */
-body.hjm-theme .bookmark-btn,
-body.hjm-theme .playlist-menu-item,
-body.hjm-theme .toast{ font-size:16px; }
-body.hjm-theme .playlist-menu-title{ font-size:14px; }
-body.hjm-theme .playlist-accordion-name{ font-size:17px; }
-body.hjm-theme .playlist-count,
-body.hjm-theme .playlist-song-artist{ font-size:14px; }
-body.hjm-theme .playlist-song-title{ font-size:16px; }
-body.hjm-theme .playlist-song-header,
-body.hjm-theme .playlist-song-date,
-body.hjm-theme .playlist-song-duration{ font-size:13px; }
-body.hjm-theme .playlist-now-title{ font-size:18px; }
-body.hjm-theme .playlist-now-artist{ font-size:16px; }
-/* プレイリストでは下の操作バーに重ならない位置にする */
-body:has(#playlists:not(.hidden)) #toTop{ bottom:140px; }
-
-/* 保存場所の案内 */
-.storage-note{ margin:0 0 14px; font-size:15px; line-height:1.5; color:#e5e7eb; }
