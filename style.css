@@ -219,7 +219,7 @@ input[type="checkbox"]{
 /* ----- 検索欄の行 ----- */
 
 .search-row > input{
-  flex:0 1 620px;
+  flex:0 1 660px;
   box-sizing:border-box;
   min-width:0;
   height:50px;
@@ -1343,7 +1343,8 @@ body:has(#playlists:not(.hidden)) #toTop{
 
 /* スマホの幅だけで使うボタン */
 .filter-toggle,
-.songs-toggle{
+.songs-toggle,
+.and-hint{
   display:none;
 }
 
@@ -1396,6 +1397,9 @@ body:has(#playlists:not(.hidden)) #toTop{
   .search-detail summary{ justify-content:center; width:118px; height:46px; padding:0; }
   .search-options{ right:0; left:auto; }
   .search-options label{ min-height:40px; box-sizing:border-box; }
+  .search-row > input{ padding-inline:12px; font-size:16px; }
+  .search-row > input:not(:placeholder-shown){ padding-right:44px; }
+  .and-hint{ display:block; order:1; flex:1 0 100%; margin:0; font-size:13px; line-height:1.4; }
   .controls:not(.filters-open) :is(.check-row,.date-row){ display:none; }
 
   .check-row,.date-row{ gap:8px; }

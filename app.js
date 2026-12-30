@@ -1785,6 +1785,18 @@ window.addEventListener("scroll", ()=>{
 });
 toTop.addEventListener("click", ()=>window.scrollTo({top:0}));
 
+// スマホの幅では検索欄が狭いので、案内を短くする
+const mobileWidth = window.matchMedia("(max-width:900px)");
+
+function updateSearchPlaceholder(){
+  document.querySelectorAll(".search-row > input").forEach(el => {
+    el.placeholder = mobileWidth.matches ? "曲名・アーティスト名" : "曲名・アーティスト名　&&でAND検索可（例：あなた&&宇多田ヒカル）";
+  });
+}
+
+mobileWidth.addEventListener("change", updateSearchPlaceholder);
+updateSearchPlaceholder();
+
 document.querySelectorAll(".filter-toggle").forEach(btn => {
   btn.addEventListener("click", () => {
     btn.closest(".controls").classList.toggle("filters-open");
