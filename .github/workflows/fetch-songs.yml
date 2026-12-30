@@ -1,0 +1,43 @@
+name: fetch setlists to songs.txt
+
+on:
+  push:
+    branches:
+      - sayomachi
+    paths:
+      - "fetch_songs.js"
+  workflow_dispatch: {}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sayomachi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: fetch setlists
+        run: node fetch_songs.js
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+
+      - name: run convert
+        run: node convert.js
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+
+      - name: commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add songs.txt data.json
+          git commit -m "add setlists" || echo "no changes"
+          git push
