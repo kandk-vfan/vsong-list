@@ -3,6 +3,7 @@
 <head>
 <base href="./">
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hajime Songs</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5/700.css">
@@ -24,8 +25,8 @@
 <div class="tabs">
   <button class="tab-button active" onclick="showTab('songs', this)">曲一覧</button>
   <button class="tab-button" onclick="showTab('streams', this)">配信一覧</button>
-  <button class="tab-button" onclick="showTab('artists', this)">アーティスト別</button>
-  <button class="tab-button" onclick="showTab('bookmarks', this)">配信ブックマーク</button>
+  <button class="tab-button" onclick="showTab('artists', this)">アーティスト<wbr>別</button>
+  <button class="tab-button" onclick="showTab('bookmarks', this)">配信<wbr>ブックマーク</button>
   <button class="tab-button" onclick="showTab('playlists', this)">プレイリスト</button>
 </div>
 
@@ -43,6 +44,7 @@
         </div>
       </details>
       <button id="clearSongs" class="clear-btn">クリア</button>
+      <button type="button" class="filter-toggle">絞り込み</button>
     </div>
 
     <div class="check-row">
@@ -110,6 +112,7 @@
         </div>
       </details>
       <button id="clearStreams" class="clear-btn">クリア</button>
+      <button type="button" class="filter-toggle">絞り込み</button>
     </div>
 
     <div class="check-row">
@@ -167,6 +170,7 @@
         </div>
       </details>
       <button id="clearArtists" class="clear-btn">クリア</button>
+      <button type="button" class="filter-toggle">絞り込み</button>
     </div>
 
     <div class="check-row">
@@ -235,6 +239,7 @@
         </div>
       </details>
       <button id="clearBookmarks" class="clear-btn">クリア</button>
+      <button type="button" class="filter-toggle">絞り込み</button>
     </div>
 
     <div class="check-row">

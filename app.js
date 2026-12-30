@@ -100,7 +100,7 @@ function openPlaylistMenu(btn, title, artist, videoId, time, note){
   const spaceBelow = window.innerHeight - rect.bottom;
 
   menu.style.position = "fixed";
-  menu.style.left = `${rect.left}px`;
+  menu.style.left = `${Math.max(8, Math.min(rect.left, document.documentElement.clientWidth - menu.offsetWidth - 8))}px`;
 
   if(spaceBelow < menuHeight + 8){
     menu.style.top = `${rect.top - menuHeight - 4}px`;
@@ -756,6 +756,21 @@ function renderArtists(){
   tbody.innerHTML=html;
 }
 
+// スマホの幅で、曲を開いている配信(PCの幅では常にすべて表示する)
+const openStreams = new Set();
+
+function toggleStreamSongs(videoId, btn){
+  const grid = btn.nextElementSibling;
+  const closed = grid.classList.toggle("closed");
+  btn.textContent = closed ? `▼ ${grid.dataset.count}曲を表示` : "▲ 曲を閉じる";
+
+  if(closed){
+    openStreams.delete(videoId);
+  }else{
+    openStreams.add(videoId);
+  }
+}
+
 function renderStreamList(config){
   let src = config.getSrc();
 
@@ -862,6 +877,7 @@ function renderStreamList(config){
     card.className="card";
 
     const bookmarked = bookmarkedIds.has(vid);
+    const isOpen = !!keyword || openStreams.has(vid);
 
     card.innerHTML=`
 <div class="stream-title-row">
@@ -888,7 +904,8 @@ ${v.streamNote || notes.length || videoStatus !== "public" ? `
 </div>
 ` : ""}
 
-<div class="grid">
+${filtered.length ? `<button type="button" class="songs-toggle" onclick="toggleStreamSongs('${vid}', this)">${isOpen ? "▲ 曲を閉じる" : `▼ ${filtered.length}曲を表示`}</button>` : ""}
+<div class="grid ${isOpen ? "" : "closed"}" data-count="${filtered.length}">
 ${filtered.map((s,i)=>`
 <div class="song-card ${isMatch(s) ? "highlight" : ""}">
 <div class="song-card-head">
@@ -961,6 +978,11 @@ function showTab(id,btn){
   document.querySelectorAll(".tab-button").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
   renderSummary();
+
+  // スマホの幅ではタブが画面の下にあるので、切り替えたら一番上から見せる
+  if(window.matchMedia("(max-width:900px)").matches){
+    window.scrollTo(0, 0);
+  }
 }
 
 function play(videoId,time){
@@ -1762,3 +1784,9 @@ window.addEventListener("scroll", ()=>{
   toTop.classList.toggle("hidden", window.scrollY < 600);
 });
 toTop.addEventListener("click", ()=>window.scrollTo({top:0}));
+
+document.querySelectorAll(".filter-toggle").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.closest(".controls").classList.toggle("filters-open");
+  });
+});
