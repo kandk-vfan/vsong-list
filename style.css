@@ -1228,6 +1228,8 @@ thead th{
   display:flex;
   flex-direction:column;
   gap:2px;
+  box-sizing:border-box;
+  overflow-y:auto;
   min-width:180px;
   padding:6px;
   background:var(--panel);
@@ -1244,6 +1246,7 @@ thead th{
 }
 
 .playlist-menu-item{
+  flex:0 0 auto;
   display:flex;
   align-items:center;
   justify-content:space-between;
