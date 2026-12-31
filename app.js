@@ -46,6 +46,50 @@ function escapeHtml(str){
     .replace(/'/g, "&#39;");
 }
 
+// 入力や確認の画面を出す。inputValueを渡すと入力欄つきになる
+// 戻り値: 決定なら入力した文字（入力欄なしのときはtrue）、キャンセルならnull
+function askDialog({ title, detail = "", okLabel, inputValue = null, danger = false }){
+  const hasInput = inputValue !== null;
+  const dialog = document.createElement("dialog");
+  dialog.className = "ask-dialog";
+  dialog.setAttribute("aria-labelledby", "askTitle");
+  dialog.innerHTML = `
+    <form method="dialog">
+      <p class="ask-title" id="askTitle">${escapeHtml(title)}</p>
+      ${detail ? `<p class="ask-detail">${escapeHtml(detail)}</p>` : ""}
+      ${hasInput ? `<input class="ask-input" type="text" autocomplete="off" aria-labelledby="askTitle" value="${escapeHtml(inputValue)}">` : ""}
+      <div class="ask-buttons">
+        <button type="button" class="ask-cancel">キャンセル</button>
+        <button type="submit" class="ask-ok ${danger ? "danger" : ""}" value="ok">${escapeHtml(okLabel)}</button>
+      </div>
+    </form>
+  `;
+  document.body.appendChild(dialog);
+
+  const input = dialog.querySelector(".ask-input");
+  const okBtn = dialog.querySelector(".ask-ok");
+
+  dialog.querySelector(".ask-cancel").addEventListener("click", () => dialog.close());
+  dialog.showModal();
+
+  if(hasInput){
+    // 名前が空のあいだは決定できないようにする
+    const updateOk = () => { okBtn.disabled = !input.value.trim(); };
+    input.addEventListener("input", updateOk);
+    updateOk();
+    input.focus();
+    input.select();
+  }
+
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      if(dialog.returnValue !== "ok") resolve(null);
+      else resolve(hasInput ? input.value.trim() : true);
+    });
+  });
+}
+
 let myPlaylists = window.vsongStore.getPlaylists();
 
 // 保存の処理を実行する。保存できなかったときは知らせてfalseを返す
@@ -111,13 +155,13 @@ function openPlaylistMenu(btn, title, artist, videoId, time, note){
   menu.style.visibility = "";
 
   menu.querySelectorAll(".playlist-menu-item").forEach(item => {
-    item.addEventListener("click", (e) => {
+    item.addEventListener("click", async (e) => {
       e.stopPropagation();
       const id = item.dataset.id;
 
       if(id === "__new__"){
         closePlaylistMenu();
-        const name = prompt("新しいリスト名を入力してください");
+        const name = await askDialog({ title: "新しいリストの名前", okLabel: "作成して追加", inputValue: "" });
         if(!name) return;
         const ok = trySave(() => {
           const newId = window.vsongStore.createPlaylist(name);
@@ -1152,10 +1196,10 @@ function renderPlaylistAccordion(){
   });
 
   el.querySelectorAll(".playlist-rename-btn").forEach(btn => {
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", async (e) => {
       e.stopPropagation();
       const playlist = myPlaylists.find(p => p.id === btn.dataset.id);
-      const newName = prompt("新しい名前を入力してください", playlist.name);
+      const newName = await askDialog({ title: "リストの名前を変更", okLabel: "変更", inputValue: playlist.name });
       if(!newName || newName === playlist.name) return;
 
       trySave(() => window.vsongStore.renamePlaylist(btn.dataset.id, newName));
@@ -1163,10 +1207,10 @@ function renderPlaylistAccordion(){
   });
 
   el.querySelectorAll(".playlist-delete-btn").forEach(btn => {
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", async (e) => {
       e.stopPropagation();
       const playlist = myPlaylists.find(p => p.id === btn.dataset.id);
-      if(!confirm(`「${playlist.name}」を削除しますか？中の曲もすべて削除されます。`)) return;
+      if(!await askDialog({ title: `「${playlist.name}」を削除しますか？`, detail: "中の曲もすべて削除されます。", okLabel: "削除", danger: true })) return;
 
       if(!trySave(() => window.vsongStore.deletePlaylist(btn.dataset.id))) return;
 
@@ -1299,8 +1343,8 @@ function renderPlaylistSongs(playlistId){
     });
 
     el.querySelectorAll(".playlist-song-remove").forEach(btn => {
-      btn.addEventListener("click", () => {
-        if(!confirm(`「${btn.dataset.title}」をリストから削除しますか？`)) return;
+      btn.addEventListener("click", async () => {
+        if(!await askDialog({ title: `「${btn.dataset.title}」をリストから削除しますか？`, okLabel: "削除", danger: true })) return;
 
         if(btn.dataset.key === nowPlayingKey){
           stopPlaylistPlayback();
@@ -1359,8 +1403,8 @@ function renderPlaylistSongs(playlistId){
   });
 }
 
-document.getElementById("newPlaylistBtn").addEventListener("click", () => {
-  const name = prompt("新しいリスト名を入力してください");
+document.getElementById("newPlaylistBtn").addEventListener("click", async () => {
+  const name = await askDialog({ title: "新しいリストの名前", okLabel: "作成", inputValue: "" });
   if(!name) return;
 
   trySave(() => {
