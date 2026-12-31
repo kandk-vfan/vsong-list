@@ -141,16 +141,21 @@ function openPlaylistMenu(btn, title, artist, videoId, time, note){
 
   const rect = btn.getBoundingClientRect();
   const menuHeight = menu.offsetHeight;
-  const spaceBelow = window.innerHeight - rect.bottom;
+
+  // スマホの幅ではタブが画面の下に固定されているので、その上までを使う
+  const tabs = document.querySelector(".tabs");
+  const bottomLimit = getComputedStyle(tabs).position === "fixed" ? tabs.getBoundingClientRect().top : window.innerHeight;
+  const spaceBelow = bottomLimit - rect.bottom - 12;
+  const spaceAbove = rect.top - 12;
 
   menu.style.position = "fixed";
   menu.style.left = `${Math.max(8, Math.min(rect.left, document.documentElement.clientWidth - menu.offsetWidth - 8))}px`;
 
-  if(spaceBelow < menuHeight + 8){
-    menu.style.top = `${rect.top - menuHeight - 4}px`;
-  }else{
-    menu.style.top = `${rect.bottom + 4}px`;
-  }
+  // 下に入りきらないときは上に出す。どちらにも入りきらないときは、広いほうに出して中をスクロールできるようにする
+  const openBelow = menuHeight <= spaceBelow || spaceBelow >= spaceAbove;
+  const height = Math.min(menuHeight, openBelow ? spaceBelow : spaceAbove);
+  menu.style.maxHeight = `${height}px`;
+  menu.style.top = openBelow ? `${rect.bottom + 4}px` : `${rect.top - height - 4}px`;
 
   menu.style.visibility = "";
 
