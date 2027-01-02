@@ -191,3 +191,9 @@ playlist: https://www.youtube.com/playlist?list=UUMOeKkP16XdaalU0Xn6il_mhw
 https://www.youtube.com/watch?v=Ujl1exdUBDk
 https://www.youtube.com/watch?v=sPs-W8lquB4
 https://www.youtube.com/watch?v=O8mWt46bHdI
+
+shorts:
+playlist: https://www.youtube.com/playlist?list=UUSHeKkP16XdaalU0Xn6il_mhw
+
+https://www.youtube.com/shorts/u4fdgdmdaMI
+https://www.youtube.com/shorts/5qOJDX86BeE
