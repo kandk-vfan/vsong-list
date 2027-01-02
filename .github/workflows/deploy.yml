@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - hjm
+      - hjm-portal
       - sayomachi
       - onlyfortest
   workflow_dispatch: {}
@@ -34,6 +35,24 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
 
+      # ======================
+      # hjm-portal
+      # ======================
+      - uses: actions/checkout@v4
+        with:
+          ref: hjm-portal
+          path: tmp-hjm-portal
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: |
+          cd tmp-hjm-portal
+          node convert.js
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      
       # ======================
       # sayomachi
       # ======================
@@ -96,6 +115,11 @@ jobs:
           mkdir -p public/hjm
           rsync -av --exclude='.git' --exclude='.github' tmp-hjm/ public/hjm/
 
+      # copy hjm-portal
+      - run: |
+          mkdir -p public/hjm-portal
+          rsync -av --exclude='.git' --exclude='.github' tmp-hjm-portal/ public/hjm-portal/
+      
       # copy sayomachi
       - run: |
           mkdir -p public/sayomachi
