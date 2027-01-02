@@ -2,22 +2,14 @@
 // 歌枠のデータは、歌リスト（hjm）のものをそのまま使う
 const SONG_DATA_URL = "../hjm/data.json";
 
-// 「ボカロ多め」で数えるアーティスト（名前に「P」が付く人は自動で数える）
-const VOCALOID_ARTISTS = new Set([
-  "164", "Ayase", "baker", "buzzG", "DECO*27", "doriko", "Easy Pop", "ELECTROCUTICA",
-  "emon(Tes.)", "Giga", "Guiano", "halyosy", "Junky", "Kanaria", "keeno", "KEI", "kemu",
-  "livetune", "millstones", "Mitchie M", "n-buna", "niki", "Orangestar", "OSTER project",
-  "R Sound Design", "ryo", "sasakure.UK", "takamatt", "wotaku", "じん", "すこっぷ", "すりぃ", "なぎ",
-  "のぼる↑", "はるまきごはん", "ひとしずく×やま△", "ゆこぴ", "ゆよゆっぺ", "カラスヤサボウ", "スズム", "ツミキ", "トーマ",
-  "ナユタン星人", "ハチ", "ピコン", "ピノキオピー", "ポリスピカデリー", "メル", "大柴広己(もじゃ)", "梅とら", "煮ル果実", "石風呂"
-]);
-
 const KINDS = {
   song: { icon: "🎤", label: "歌枠", className: "song" },
   game: { icon: "🎮", label: "ゲーム", className: "game" },
   talk: { icon: "💬", label: "雑談", className: "talk" },
   members: { icon: "🔒", label: "メン限", className: "members-only" }
 };
+// 今は見られない配信の表示（歌リストと同じ言い方）
+const LOCKED_LABELS = { unlisted: "限定公開", gone: "非公開/削除" };
 const WEEKDAYS = [..."日月火水木金土"];
 const ARTIST_CHIP_COUNT = 16;
 
@@ -71,12 +63,15 @@ function cleanTitle(title) {
   return cleaned || title;
 }
 
-const watchButton = stream => stream.members
+const isLocked = stream => stream.status in LOCKED_LABELS;
+const watchButton = stream => isLocked(stream)
+  ? `<span class="locked-label">🔒 ${LOCKED_LABELS[stream.status]}</span>`
+  : stream.members
   ? `<a class="btn members" href="${videoUrl(stream.videoId)}" ${NEW_TAB}>▶ YouTubeで見る<small>🔒 メンバー限定</small></a>`
   : `<a class="btn red" href="${videoUrl(stream.videoId)}" ${NEW_TAB}>▶ YouTubeで見る</a>`;
 
-const thumbnail = videoId =>
-  `<a href="${videoUrl(videoId)}" ${NEW_TAB} tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/${videoId}/mqdefault.jpg" alt="" loading="lazy"></a>`;
+const thumbnail = stream => isLocked(stream) ? "" :
+  `<a href="${videoUrl(stream.videoId)}" ${NEW_TAB} tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/${stream.videoId}/mqdefault.jpg" alt="" loading="lazy"></a>`;
 
 const songList = songs => `
   <details class="songs">
@@ -95,9 +90,8 @@ function markSelected(selector, isSelected) {
 
 // ===== データをまとめる =====
 const toSeconds = time => (time || "").split(":").reduce((total, part) => total * 60 + Number(part), 0);
-const isVocaloid = artist => VOCALOID_ARTISTS.has(artist) || /[^P]P(\)|$)/.test(artist);
 
-// 歌リストのデータを、配信ごとにまとめる（見られない配信は除く）
+// 歌リストのデータを、配信ごとにまとめる
 function buildSongStreams(data) {
   const songKey = song => `${song.title}\n${song.artist}`;
   const sung = data.filter(item => item.title && !item.noSongs);
@@ -106,7 +100,6 @@ function buildSongStreams(data) {
 
   const streams = new Map();
   data.forEach(item => {
-    if (item.status !== "public" && item.status !== "members") return;
     if (!streams.has(item.videoId)) {
       streams.set(item.videoId, {
         kind: "song",
@@ -114,6 +107,7 @@ function buildSongStreams(data) {
         title: cleanTitle(item.videoTitle).replace(/[\s🌙！!。]+$/u, ""),
         date: item.date,
         note: item.streamNote || "",
+        status: item.status,
         members: item.status === "members",
         seconds: 0,
         songs: []
@@ -127,7 +121,6 @@ function buildSongStreams(data) {
       title: item.title,
       artist: item.artist,
       count: counts[songKey(item)],
-      vocaloid: isVocaloid(item.artist),
       guitar: (item.note || "").includes("弾き語り")
     });
   });
@@ -139,23 +132,23 @@ function buildSongStreams(data) {
   };
 }
 
-// ゲームの配信に #番号 を付け、見られない配信を除く
+const portalStatus = stream => stream.gone ? "gone" : stream.members ? "members" : "public";
+
+// ゲームの配信に #番号 を付ける
 function buildGames(games) {
-  return games
-    .map(game => ({
-      ...game,
-      streams: game.streams
-        .map((stream, index) => ({ ...stream, kind: "game", number: index + 1, game }))
-        .filter(stream => !stream.gone)
+  return games.map(game => ({
+    ...game,
+    streams: game.streams.map((stream, index) => ({
+      ...stream, kind: "game", status: portalStatus(stream), number: index + 1, game
     }))
-    .filter(game => game.streams.length > 0);
+  }));
 }
 
 const buildTalk = group => ({
   playlist: group.playlist,
-  streams: group.streams
-    .filter(stream => !stream.gone)
-    .map(stream => ({ ...stream, kind: "talk", title: cleanTitle(stream.title) }))
+  streams: group.streams.map(stream => ({
+    ...stream, kind: "talk", status: portalStatus(stream), title: cleanTitle(stream.title)
+  }))
 });
 
 // ===== カレンダー =====
@@ -170,7 +163,8 @@ function setupCalendar(allStreams) {
     if (!days.has(key)) days.set(key, []);
     days.get(key).push(stream);
   });
-  days.forEach(streams => streams.sort((a, b) => new Date(a.date) - new Date(b.date)));
+  // 1日に複数あるときは、見られる配信を先にする
+  days.forEach(streams => streams.sort((a, b) => isLocked(a) - isLocked(b) || new Date(a.date) - new Date(b.date)));
 
   // 月は「年×12＋月」の通し番号で扱う
   const monthIndexes = allStreams.map(stream => {
@@ -185,7 +179,9 @@ function setupCalendar(allStreams) {
     if (stream.kind === "song" && !stream.members) return `${stream.songs.length}曲`;
     if (stream.kind !== "game") return "";
     const fullName = stream.game.title.split(/[：:]/)[0];
-    return `<span class="full-name">${softBreak(fullName)}</span><span class="short-name">${escapeHtml(stream.game.short || fullName)}</span>#${stream.number}`;
+    // short（略称）があれば、スマホではそちらを出す。なければ正式名を折り返して出す
+    const short = stream.game.short;
+    return `<span class="full-name${short ? " has-short" : ""}">${softBreak(fullName)}</span>${short ? `<span class="short-name">${escapeHtml(short)}</span>` : ""}#${stream.number}`;
   };
 
   function renderMonth() {
@@ -209,17 +205,18 @@ function setupCalendar(allStreams) {
 
       const kind = displayKind(streams[0]);
       const detail = streams.length > 1 ? `ほか${streams.length - 1}件` : cellDetail(streams[0]);
-      html += `<button class="day ${kind.className}" data-key="${key}">${day}<span class="icon">${kind.icon}</span><strong>${kind.label}</strong><small>${detail}</small></button>`;
+      html += `<button class="day ${kind.className}${isLocked(streams[0]) ? " locked" : ""}" data-key="${key}">${day}<span class="icon">${kind.icon}</span><strong>${kind.label}</strong><small>${detail}</small></button>`;
     }
 
+    $("#calendarGrid").innerHTML = html;
     $("#monthTitle").textContent = `${year}年${month}月`;
     $("#monthCount").textContent = Object.values(KINDS)
       .filter(kind => counts.has(kind))
       .map(kind => `${kind.icon}${kind.label} ${counts.get(kind)}`)
       .join("　") || "この月の配信はありません";
+    $("#lockedNote").classList.toggle("hidden", !$(".day.locked"));
     $("#prevMonth").disabled = currentMonth <= firstMonth;
     $("#nextMonth").disabled = currentMonth >= lastMonth;
-    $("#calendarGrid").innerHTML = html;
     showDay(lastKey);
   }
 
@@ -263,7 +260,7 @@ function songCard(stream, reason) {
   const names = stream.songs.slice(0, 3).map(song => escapeHtml(song.title)).join("／");
   return `
     <div class="card">
-      ${thumbnail(stream.videoId)}
+      ${thumbnail(stream)}
       <div>
         <span class="sub">${info}</span>
         <h3>${escapeHtml(stream.title)}</h3>
@@ -293,7 +290,6 @@ const LENGTH_RULES = {
 const MOOD_RULES = {
   often: { match: song => song.count >= 10, text: n => `よく歌う曲が${n}曲` },
   rare: { match: song => song.count <= 2, text: n => `歌った回数が2回以下の曲が${n}曲` },
-  vocaloid: { match: song => song.vocaloid, text: n => `ボカロが${n}曲` },
   guitar: { match: song => song.guitar, text: n => `弾き語り${n}曲` }
 };
 
@@ -340,7 +336,7 @@ function recommend(streams, { length, mood, artists }) {
 }
 
 function setupSongs({ streams, songCount, singCount }) {
-  const playable = streams.filter(stream => !stream.members && stream.songs.length > 0);
+  const playable = streams.filter(stream => stream.status === "public" && stream.songs.length > 0);
   $("#songTotal").textContent = `${songCount.toLocaleString()}曲・${singCount.toLocaleString()}歌唱`;
 
   // アーティストは、歌った枠が多い順にボタンへ。残りは選択ボックスへ
@@ -403,15 +399,20 @@ function setupGames(games) {
         </div></summary>
         <div class="fold-body">
           ${game.playlist ? `<p><a class="btn red" href="${escapeHtml(game.playlist)}" ${NEW_TAB}>▶ 再生リストで見る</a></p>` : ""}
-          ${game.streams.map(stream => `
-            <a class="episode" id="game-${stream.videoId}" href="${videoUrl(stream.videoId)}" ${NEW_TAB}>
+          ${game.streams.map(stream => {
+            const locked = isLocked(stream);
+            const tag = locked ? "div" : "a";
+            const action = locked ? `🔒 ${LOCKED_LABELS[stream.status]}` : stream.members ? "🔒 見る" : "▶ 見る";
+            return `
+            <${tag} class="episode${locked ? " locked" : ""}" id="game-${stream.videoId}"${locked ? "" : ` href="${videoUrl(stream.videoId)}" ${NEW_TAB}`}>
               <b>#${stream.number}</b>
               <span>
                 <span class="sub">${joinInfo([formatDate(stream.date), formatLength(stream)])}</span>
                 ${stream.note ? `<span class="note">${escapeHtml(stream.note)}</span>` : ""}
               </span>
-              <span class="play${stream.members ? " lock" : ""}">${stream.members ? "🔒 見る" : "▶ 見る"}</span>
-            </a>`).join("")}
+              <span class="play${stream.members ? " lock" : ""}">${action}</span>
+            </${tag}>`;
+          }).join("")}
         </div>
       </details>`;
   }).join("");
@@ -438,8 +439,8 @@ function setupTalk(talk) {
     $("#talkPlaylist").parentElement.classList.toggle("hidden", !playlist);
     $("#talkPlaylist").href = playlist;
     $("#talkList").innerHTML = sorted.map(stream => `
-      <div class="card">
-        ${thumbnail(stream.videoId)}
+      <div class="card${isLocked(stream) ? " no-image" : ""}">
+        ${thumbnail(stream)}
         <div>
           <span class="sub">${joinInfo([formatDate(stream.date), formatLength(stream)])}</span>
           <h3>${escapeHtml(stream.title)}</h3>
