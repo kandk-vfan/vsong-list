@@ -308,7 +308,8 @@ function renderSongs(){
       title:d.title,artist:d.artist,notes:new Set(),count:0,
       latest:d,latestPlayable:null,
       latestOngen:null,latestOngenPlayable:null,
-      latestHikigatari:null,latestHikigatariPlayable:null
+      latestHikigatari:null,latestHikigatariPlayable:null,
+      latestAcappella:null,latestAcappellaPlayable:null
     };
     const note = (d.note || "").replace(/^[\s　]+|[\s　]+$/g, "");
     const isPlayable = (d.status || "public") === "public";
@@ -327,6 +328,13 @@ function renderSongs(){
       if(isPlayable && (!map[k].latestHikigatariPlayable || new Date(d.date)>new Date(map[k].latestHikigatariPlayable.date))){
         map[k].latestHikigatariPlayable=d;
       }
+    }else if(note === "アカペラ"){
+      if(!map[k].latestAcappella || new Date(d.date)>new Date(map[k].latestAcappella.date)){
+        map[k].latestAcappella=d;
+      }
+      if(isPlayable && (!map[k].latestAcappellaPlayable || new Date(d.date)>new Date(map[k].latestAcappellaPlayable.date))){
+        map[k].latestAcappellaPlayable=d;
+      }
     }else{
       if(!map[k].latestOngen || new Date(d.date)>new Date(map[k].latestOngen.date)){
         map[k].latestOngen=d;
@@ -343,6 +351,14 @@ function renderSongs(){
     s.latest = s.latestPlayable || s.latest;
     s.latestOngen = s.latestOngenPlayable || s.latestOngen;
     s.latestHikigatari = s.latestHikigatariPlayable || s.latestHikigatari;
+    s.latestAcappella = s.latestAcappellaPlayable || s.latestAcappella;
+
+    // 歌い方が2種類以上ある曲は、再生ボタンを種類ごとに並べる
+    s.playGroups = [
+      {label:"音源", item:s.latestOngen},
+      {label:"弾き語り", item:s.latestHikigatari},
+      {label:"アカペラ", item:s.latestAcappella}
+    ].filter(g => g.item);
   });
 
   arr.forEach(s=>{
@@ -353,6 +369,7 @@ function renderSongs(){
   
     if(notes.has("")) labels.push("音源");
     if(notes.has("弾き語り")) labels.push("弾き語り");
+    if(notes.has("アカペラ")) labels.push("アカペラ");
     if(muteNote) labels.push(muteNote);
   
     if(labels.length === 1 && labels[0] === "音源"){
@@ -436,16 +453,11 @@ function renderSongs(){
 <td>${s.count}</td>
 <td>
   <div class="song-play-area">
-    ${s.displayNote.includes("・") ? `
+    ${s.playGroups.length > 1 ? s.playGroups.map(g => `
     <div class="play-group">
-      ${renderPlayButton(s.latestOngen)}
-      <div class="song-date">${formatDate(s.latestOngen.date)}<br>(音源)${s.latestOngen.status && s.latestOngen.status !== "public" ? `<br>${shortStatusLabel(s.latestOngen.status)}` : ""}</div>
-    </div>
-    <div class="play-group">
-      ${renderPlayButton(s.latestHikigatari)}
-      <div class="song-date">${formatDate(s.latestHikigatari.date)}<br>(弾き語り)${s.latestHikigatari.status && s.latestHikigatari.status !== "public" ? `<br>${shortStatusLabel(s.latestHikigatari.status)}` : ""}</div>
-    </div>
-    ` : `
+      ${renderPlayButton(g.item)}
+      <div class="song-date">${formatDate(g.item.date)}<br>(${g.label})${g.item.status && g.item.status !== "public" ? `<br>${shortStatusLabel(g.item.status)}` : ""}</div>
+    </div>`).join("") : `
     ${renderPlayButton(s.latest)}
     <div class="song-date">${formatDate(s.latest.date)}${s.latest.status && s.latest.status !== "public" ? `<br>${shortStatusLabel(s.latest.status)}` : ""}</div>
     `}

@@ -510,16 +510,13 @@ video: https://www.youtube.com/watch?v=gVAG8rc6cAc
 0:08:04 サンドリヨン / Dios(シグナルP)
 0:15:10 カンタレラ / 黒うさP
 0:19:48 初めての恋が終わる時 / ryo
-0:27:09 番凩 / 仕事してP | アカペラ
 0:29:50 ダブルラリアット / アゴアニキ
-0:35:07 トルコ行進曲 - オワタ＼(^o^)／ / オワタP | アカペラ
 0:36:09 ブラック★ロックシューター / ryo
 0:42:52 rain stops, good-bye / におP
 0:49:27 ぽっぴっぽー / ゴジマジP(ラマーズP)
 0:54:52 Just Be Friends / Dixie Flatline
 1:02:15 裏表ラバーズ / wowaka
 1:07:21 ロミオとシンデレラ / doriko
-1:13:27 みくみくにしてあげる♪ / ika | アカペラ
 1:14:05 みくみくにしてあげる♪ / ika
 1:16:31 1925 / T-POCKET
 1:20:19 二息歩行 / DECO*27
@@ -606,13 +603,13 @@ video: https://www.youtube.com/watch?v=t-kL0PRhFY0
 
 video: https://www.youtube.com/watch?v=cvx0DFDxC2s
 
-0:06:28 話がしたいよ / BUMP OF CHICKEN
-0:14:36 リボン / BUMP OF CHICKEN
-0:22:44 ゼロ / BUMP OF CHICKEN
-0:32:26 冀望 / PENGUIN RESEARCH
-0:38:37 隅田川 / amazarashi
-0:48:28 ウィアートル / rionos
-0:56:25 眼福 / 米津玄師
+0:06:28 話がしたいよ / BUMP OF CHICKEN | アカペラ
+0:14:36 リボン / BUMP OF CHICKEN | アカペラ
+0:22:44 ゼロ / BUMP OF CHICKEN | アカペラ
+0:32:26 冀望 / PENGUIN RESEARCH | アカペラ
+0:38:37 隅田川 / amazarashi | アカペラ
+0:48:28 ウィアートル / rionos | アカペラ
+0:56:25 眼福 / 米津玄師 | アカペラ
 
 video: https://www.youtube.com/watch?v=65sR25R94Xc
 
