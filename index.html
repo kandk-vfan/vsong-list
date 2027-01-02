@@ -30,17 +30,43 @@
 
     <!-- カレンダー -->
     <section id="calendar">
-      <div class="box">
+      <div class="switch">
+        <button data-view="month">月ごと</button>
+        <button data-view="year">1年のまとめ</button>
+      </div>
+
+      <div id="yearView" class="hidden">
+        <div class="box">
+          <div class="month">
+            <button id="prevYear" aria-label="前の年">◀</button>
+            <select id="yearSelect" aria-label="表示する年"></select>
+            <button id="nextYear" aria-label="次の年">▶</button>
+          </div>
+          <div id="yearSummary"></div>
+        </div>
+        <div id="yearRecords"></div>
+      </div>
+
+      <div class="box" id="monthView">
         <div class="month">
           <button id="prevMonth" aria-label="前の月">◀</button>
-          <h2 id="monthTitle" aria-live="polite"></h2>
+          <select id="monthSelect" aria-label="表示する月"></select>
           <button id="nextMonth" aria-label="次の月">▶</button>
         </div>
         <div class="sub" id="monthCount"></div>
         <div class="calendar-grid" id="calendarGrid"></div>
         <p class="sub hidden" id="lockedNote">色の薄い日は、今は見られない配信です</p>
       </div>
-      <div id="dayDetail" aria-live="polite"></div>
+
+      <!-- 日付を押したときに出る画面（スマホは下から、PCは中央） -->
+      <dialog id="dayDialog" aria-label="配信の詳細">
+        <div class="dialog-bar">
+          <button id="prevDay">◀ 前の配信</button>
+          <button id="nextDay">次の配信 ▶</button>
+          <button id="closeDialog" aria-label="閉じる">✕</button>
+        </div>
+        <div id="dayDetail"></div>
+      </dialog>
     </section>
 
     <!-- 歌枠 -->

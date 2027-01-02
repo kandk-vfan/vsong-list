@@ -1,6 +1,7 @@
 // ===== 設定 =====
 // 歌枠のデータは、歌リスト（hjm）のものをそのまま使う
 const SONG_DATA_URL = "../hjm/data.json";
+const YOMI_URL = "../common/yomi.json";
 
 const KINDS = {
   song: { icon: "🎤", label: "歌枠", className: "song" },
@@ -26,6 +27,17 @@ const joinInfo = items => items.filter(Boolean)
 const softBreak = text => escapeHtml(text)
   .replace(/([^ァ-ヶー])(?=[ァ-ヶ])|([ぁ-んァ-ヶー])(?=[一-龠])/g, "$&<wbr>");
 const videoUrl = videoId => `https://www.youtube.com/watch?v=${videoId}`;
+
+// 読みの順に並べる（歌リストと同じ決め方）
+let yomiMap = {};
+function normalize(str){
+  return str.replace(/^[\s　]+|[\s　]+$/g, "");
+}
+function getYomi(text, artist) {
+  const key = normalize(text);
+  return yomiMap[`${key}||${normalize(artist || "")}`] || yomiMap[key] || key;
+}
+const compareYomi = (a, b) => a.localeCompare(b, "ja");
 
 // 日本時間での年月日
 function toJst(date) {
@@ -156,6 +168,7 @@ const buildTalk = group => ({
 const displayKind = stream => KINDS[stream.members && stream.kind !== "game" ? "members" : stream.kind];
 
 function setupCalendar(allStreams) {
+  const dialog = $("#dayDialog");
   const days = new Map();
   allStreams.forEach(stream => {
     const { year, month, day } = toJst(stream.date);
@@ -164,16 +177,29 @@ function setupCalendar(allStreams) {
     days.get(key).push(stream);
   });
   // 1日に複数あるときは、見られる配信を先にする
+  const dayKeys = [...days.keys()].sort((a, b) => new Date(days.get(a)[0].date) - new Date(days.get(b)[0].date));
   days.forEach(streams => streams.sort((a, b) => isLocked(a) - isLocked(b) || new Date(a.date) - new Date(b.date)));
 
   // 月は「年×12＋月」の通し番号で扱う
-  const monthIndexes = allStreams.map(stream => {
-    const { year, month } = toJst(stream.date);
+  const monthOf = key => {
+    const [year, month] = key.split("-").map(Number);
     return year * 12 + month - 1;
-  });
+  };
+  const monthIndexes = dayKeys.map(monthOf);
   const firstMonth = Math.min(...monthIndexes);
   const lastMonth = Math.max(...monthIndexes);
   let currentMonth = lastMonth;
+  let currentDay = "";
+
+  // 年月の選択ボックス（新しい月が上。年ごとに区切る）
+  let options = "";
+  for (let index = lastMonth; index >= firstMonth; index--) {
+    const year = Math.floor(index / 12);
+    if (index === lastMonth || index % 12 === 11) options += `<optgroup label="${year}年">`;
+    options += `<option value="${index}">${year}年${index % 12 + 1}月</option>`;
+    if (index === firstMonth || index % 12 === 0) options += "</optgroup>";
+  }
+  $("#monthSelect").innerHTML = options;
 
   const cellDetail = stream => {
     if (stream.kind === "song" && !stream.members) return `${stream.songs.length}曲`;
@@ -190,7 +216,6 @@ function setupCalendar(allStreams) {
     const firstWeekday = new Date(year, month - 1, 1).getDay();
     const dayCount = new Date(year, month, 0).getDate();
     const counts = new Map();
-    let lastKey = "";
     let html = WEEKDAYS.map(name => `<div class="weekday">${name}</div>`).join("") + "<i></i>".repeat(firstWeekday);
 
     for (let day = 1; day <= dayCount; day++) {
@@ -200,7 +225,6 @@ function setupCalendar(allStreams) {
         html += `<div class="day empty">${day}</div>`;
         continue;
       }
-      lastKey = key;
       streams.forEach(stream => counts.set(displayKind(stream), (counts.get(displayKind(stream)) || 0) + 1));
 
       const kind = displayKind(streams[0]);
@@ -209,7 +233,7 @@ function setupCalendar(allStreams) {
     }
 
     $("#calendarGrid").innerHTML = html;
-    $("#monthTitle").textContent = `${year}年${month}月`;
+    $("#monthSelect").value = currentMonth;
     $("#monthCount").textContent = Object.values(KINDS)
       .filter(kind => counts.has(kind))
       .map(kind => `${kind.icon}${kind.label} ${counts.get(kind)}`)
@@ -217,18 +241,25 @@ function setupCalendar(allStreams) {
     $("#lockedNote").classList.toggle("hidden", !$(".day.locked"));
     $("#prevMonth").disabled = currentMonth <= firstMonth;
     $("#nextMonth").disabled = currentMonth >= lastMonth;
-    showDay(lastKey);
+    markDay();
   }
 
+  const moveTo = month => { currentMonth = month; renderMonth(); };
+  const markDay = () => $$("button.day").forEach(cell => cell.classList.toggle("on", cell.dataset.key === currentDay));
+
   function showDay(key) {
-    $$(".day").forEach(cell => cell.classList.toggle("on", Boolean(key) && cell.dataset.key === key));
-    $("#dayDetail").innerHTML = (days.get(key) || []).map(stream => {
+    currentDay = key;
+    if (monthOf(key) !== currentMonth) moveTo(monthOf(key));
+    markDay();
+    $("#prevDay").disabled = key === dayKeys[0];
+    $("#nextDay").disabled = key === dayKeys[dayKeys.length - 1];
+    $("#dayDetail").innerHTML = days.get(key).map(stream => {
       const kind = displayKind(stream);
-      const { month, day, weekday } = toJst(stream.date);
+      const { year, month, day, weekday } = toJst(stream.date);
       const title = stream.kind === "game" ? `${stream.game.title} #${stream.number}` : stream.title;
-      const info = joinInfo([`${month}月${day}日（${weekday}）`, formatLength(stream)]);
+      const info = joinInfo([`${year}年${month}月${day}日（${weekday}）`, formatLength(stream)]);
       return `
-        <div class="box">
+        <div class="day-item">
           <span class="tag ${kind.className}">${kind.icon} ${kind.label}</span> <span class="sub">${info}</span>
           <h3>${escapeHtml(title)}</h3>
           ${stream.note ? `<p>${escapeHtml(stream.note)}</p>` : ""}
@@ -239,7 +270,10 @@ function setupCalendar(allStreams) {
           </div>
         </div>`;
     }).join("");
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
   }
+  const moveDay = step => showDay(dayKeys[dayKeys.indexOf(currentDay) + step]);
 
   $("#calendarGrid").addEventListener("click", event => {
     const cell = event.target.closest("button.day");
@@ -247,11 +281,108 @@ function setupCalendar(allStreams) {
   });
   $("#dayDetail").addEventListener("click", event => {
     const button = event.target.closest("[data-open-game]");
-    if (button) openGame(button.dataset.openGame);
+    if (!button) return;
+    dialog.close();
+    openGame(button.dataset.openGame);
   });
-  $("#prevMonth").addEventListener("click", () => { currentMonth--; renderMonth(); });
-  $("#nextMonth").addEventListener("click", () => { currentMonth++; renderMonth(); });
+  $("#prevDay").addEventListener("click", () => moveDay(-1));
+  $("#nextDay").addEventListener("click", () => moveDay(1));
+  $("#closeDialog").addEventListener("click", () => dialog.close());
+  // 画面の外側を押しても閉じる
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  $("#prevMonth").addEventListener("click", () => moveTo(currentMonth - 1));
+  $("#nextMonth").addEventListener("click", () => moveTo(currentMonth + 1));
+  $("#monthSelect").addEventListener("change", event => moveTo(Number(event.target.value)));
   renderMonth();
+
+  setupYear(allStreams, month => { moveTo(month); showView("month"); });
+}
+
+// ===== 1年のまとめ =====
+function showView(view) {
+  markSelected("[data-view]", button => button.dataset.view === view);
+  $("#monthView").classList.toggle("hidden", view !== "month");
+  $("#yearView").classList.toggle("hidden", view !== "year");
+}
+
+// 同じ名前のものを数えて、多い順に並べる。yomiOf を渡すと、同じ回数のものは読みの順にする
+function ranking(names, yomiOf) {
+  const counts = new Map();
+  names.forEach(name => counts.set(name, (counts.get(name) || 0) + 1));
+  return [...counts].sort((a, b) => b[1] - a[1] || (yomiOf ? compareYomi(yomiOf(a[0]), yomiOf(b[0])) : 0));
+}
+
+function setupYear(allStreams, openMonth) {
+  const kinds = Object.values(KINDS);
+  const years = [...new Set(allStreams.map(stream => toJst(stream.date).year))].sort((a, b) => b - a);
+  let index = 0;
+
+  $("#yearSelect").innerHTML = years.map((year, i) => `<option value="${i}">${year}年</option>`).join("");
+
+  // 同じ回数なら同じ順位にする。5位と同じ回数のものは、6件目以降も出す
+  const rankingList = (rows, unit) => `<ol class="ranking">${rows.filter(row => row[1] >= rows[Math.min(4, rows.length - 1)][1]).map(([name, count]) => {
+    const rank = rows.findIndex(row => row[1] === count) + 1;
+    const [main, side] = name.split("\n");
+    return `<li><b>${rank}</b><span>${escapeHtml(main)}${side ? `<small>${escapeHtml(side)}</small>` : ""}</span><em>${count}${unit}</em></li>`;
+  }).join("")}</ol>`;
+
+  function render() {
+    const year = years[index];
+    const streams = allStreams.filter(stream => toJst(stream.date).year === year);
+    const countOf = (list, kind) => list.filter(stream => displayKind(stream) === kind).length;
+    const hours = Math.round(streams.reduce((total, stream) => total + stream.seconds, 0) / 3600);
+    const months = Array.from({ length: 12 }, (_, i) => streams.filter(stream => toJst(stream.date).month === i + 1));
+    const max = Math.max(...months.map(list => list.length));
+
+    $("#yearSelect").value = index;
+    $("#prevYear").disabled = index === years.length - 1;
+    $("#nextYear").disabled = index === 0;
+    $("#yearSummary").innerHTML = `
+      <p class="year-total"><strong>${streams.length}</strong>配信<span>合計 約${hours.toLocaleString()}時間</span></p>
+      <ul class="year-kinds">${kinds.map(kind => `
+        <li><i class="bar-${kind.className}"></i>${kind.icon} ${kind.label}<b>${countOf(streams, kind)}</b></li>`).join("")}</ul>
+      <div class="year-months">${months.map((list, i) => `
+        <button data-month="${year * 12 + i}" ${list.length ? "" : "disabled"} aria-label="${i + 1}月 ${list.length}配信">
+          <span>${i + 1}月</span>
+          <span class="bar" style="width:${list.length / max * 100}%">${kinds.map(kind => {
+            const count = countOf(list, kind);
+            return count ? `<i class="bar-${kind.className}" style="flex:${count}"></i>` : "";
+          }).join("")}</span>
+          <b>${list.length || ""}</b>
+        </button>`).join("")}</div>
+      <p class="sub">月を押すと、その月のカレンダーが開きます。非公開/削除になった配信も数えています。</p>`;
+
+    const songs = streams.flatMap(stream => stream.songs || []);
+    const songRanking = ranking(songs.map(song => `${song.title}\n${song.artist}`), name => getYomi(...name.split("\n")));
+    const artistRanking = ranking(songs.map(song => song.artist).filter(Boolean), name => getYomi(name));
+    const games = ranking(streams.filter(stream => stream.kind === "game").map(stream => stream.game.title));
+    $("#yearRecords").innerHTML = `
+      ${songs.length ? `<div class="box">
+        <h2>🎤 歌の記録</h2>
+        <p class="record-total">${songRanking.length.toLocaleString()}曲・${songs.length.toLocaleString()}歌唱</p>
+        <div class="record-columns">
+          <div><h3>よく歌った曲</h3>${rankingList(songRanking, "回")}</div>
+          <div><h3>よく歌ったアーティスト</h3>${rankingList(artistRanking, "回")}</div>
+        </div>
+      </div>` : ""}
+      ${games.length ? `<div class="box">
+        <h2>🎮 遊んだゲーム</h2>
+        <p class="record-total">${games.length}本</p>
+        <ul class="played">${games.map(([title, count]) => `<li><span>${escapeHtml(title)}</span><em>${count}回</em></li>`).join("")}</ul>
+      </div>` : ""}`;
+  }
+
+  const moveTo = i => { index = i; render(); };
+  $$("[data-view]").forEach(button => button.addEventListener("click", () => showView(button.dataset.view)));
+  $("#yearSelect").addEventListener("change", event => moveTo(Number(event.target.value)));
+  $("#prevYear").addEventListener("click", () => moveTo(index + 1));
+  $("#nextYear").addEventListener("click", () => moveTo(index - 1));
+  $("#yearSummary").addEventListener("click", event => {
+    const button = event.target.closest("[data-month]");
+    if (button) { openMonth(Number(button.dataset.month)); window.scrollTo(0, 0); }
+  });
+  showView("month");
+  render();
 }
 
 // ===== 歌枠 =====
@@ -353,7 +484,7 @@ function setupSongs({ streams, songCount, singCount }) {
   $("#artistChips").innerHTML = artists.slice(0, ARTIST_CHIP_COUNT).map(artist => chip(artist, false)).join("");
   $("#moreArtists").insertAdjacentHTML("beforeend", artists
     .slice(ARTIST_CHIP_COUNT)
-    .sort((a, b) => a.localeCompare(b, "ja"))
+    .sort((a, b) => compareYomi(getYomi(a), getYomi(b)))
     .map(artist => `<option value="${escapeHtml(artist)}">${escapeHtml(artist)}</option>`).join(""));
   $("#moreArtists").addEventListener("change", event => {
     const select = event.target;
@@ -479,7 +610,12 @@ async function loadJson(url) {
   return response.json();
 }
 
-Promise.all([loadJson("portal.json"), loadJson(SONG_DATA_URL)]).then(([portal, songData]) => {
+Promise.all([
+  loadJson("portal.json"),
+  loadJson(SONG_DATA_URL),
+  loadJson(YOMI_URL).catch(() => ({})) // 読みがなくても、ほかの表示は続ける
+]).then(([portal, songData, yomi]) => {
+  yomiMap = yomi;
   const songs = buildSongStreams(songData);
   const games = buildGames(portal.games);
   const talk = { public: buildTalk(portal.talk.public), members: buildTalk(portal.talk.members) };
