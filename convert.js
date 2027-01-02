@@ -1,57 +1,16 @@
+// streams.txt を読み、YouTubeからタイトル・日付・長さを取って portal.json を作る
 const fs = require("fs");
 const https = require("https");
 
 const API_KEY = process.env.YOUTUBE_API_KEY;
-const text = fs.readFileSync("songs.txt", "utf-8");
-const lines = text.split(/\r?\n/);
-
-let videoId = "";
-let videoInfo = null;
-const results = [];
-const streamNotes = {};
-const manualStatuses = {};
-const registeredVideos = {};
-
-// songs.txtに手動で書く status: の日本語表記 -> 内部コード
-const STATUS_MAP = {
-  "メンバー限定": "members",
-  "限定公開": "unlisted",
-  "非公開": "gone",
-  "削除": "gone"
-};
-
-// check_status.js が生成した自動判定結果(public/unlisted/gone)
-let autoStatus = {};
-try {
-  autoStatus = JSON.parse(fs.readFileSync("status.json", "utf-8")).videos || {};
-} catch (e) {
-  autoStatus = {};
-}
-
-let existing = [];
-try {
-  existing = JSON.parse(fs.readFileSync("data.json", "utf-8"));
-} catch (e) {
-  existing = [];
-}
-
-const videoCache = {};
-
-for (const item of existing) {
-  if (!videoCache[item.videoId]) {
-    videoCache[item.videoId] = {
-      title: item.videoTitle,
-      date: item.date
-    };
-  }
-}
+const BATCH_SIZE = 50;
+const MEMBERS_MARK = "メン限";
 
 function extractVideoId(url) {
   const patterns = [
-    /[?&]v=([^&]+)/,
-    /youtu\.be\/([^?&/]+)/,
-    /youtube\.com\/live\/([^?&/]+)/,
-    /youtube\.com\/embed\/([^?&/]+)/
+    /[?&]v=([^&\s]+)/,
+    /youtu\.be\/([^?&/\s]+)/,
+    /youtube\.com\/live\/([^?&/\s]+)/
   ];
 
   for (const pattern of patterns) {
@@ -62,40 +21,94 @@ function extractVideoId(url) {
   return "";
 }
 
-function fetchVideoInfo(videoId) {
-  return new Promise((resolve, reject) => {
-    if (!API_KEY) {
-      reject(new Error("Missing YOUTUBE_API_KEY"));
+// streams.txt を読み取る
+function parseStreams(text) {
+  const games = [];
+  const talk = {
+    public: { playlist: "", streams: [] },
+    members: { playlist: "", streams: [] }
+  };
+  const seen = new Set();
+  let current = null;
+  let isMembersTalk = false;
+
+  text.split(/\r?\n/).forEach((rawLine, index) => {
+    const line = rawLine.replace(/^\uFEFF/, "").trim();
+    if (!line) return;
+
+    const warn = message => console.warn(`streams.txt ${index + 1}行目: ${message} -> ${line}`);
+    const header = line.match(/^(game|talk|short|label|playlist)\s*[:：]\s*(.*)$/);
+
+    if (header) {
+      const [, key, value] = header;
+
+      if (key === "game") {
+        current = { title: value, short: "", label: "", playlist: "", streams: [] };
+        isMembersTalk = false;
+        games.push(current);
+      } else if (key === "talk") {
+        isMembersTalk = value === MEMBERS_MARK;
+        current = isMembersTalk ? talk.members : talk.public;
+      } else if (current) {
+        current[key] = value;
+      } else {
+        warn("game: か talk: より前に書かれています");
+      }
       return;
     }
 
-    const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,liveStreamingDetails&id=${videoId}&key=${API_KEY}`;
+    const parts = line.split(/[|｜]/).map(part => part.trim());
+    const videoId = /^https?:\/\//.test(parts[0]) ? extractVideoId(parts[0]) : "";
 
-    https.get(url, (res) => {
-      let data = "";
+    if (!videoId || !current) {
+      warn("読み取れませんでした");
+      return;
+    }
+    if (seen.has(videoId)) {
+      warn("同じ配信が2回書かれています");
+      return;
+    }
+    seen.add(videoId);
 
-      res.on("data", (chunk) => {
-        data += chunk;
-      });
+    const notes = parts.slice(1).filter(Boolean);
+    current.streams.push({
+      videoId,
+      note: notes.filter(note => note !== MEMBERS_MARK).join(" | "),
+      members: isMembersTalk || notes.includes(MEMBERS_MARK)
+    });
+  });
 
+  return { games, talk };
+}
+
+// "PT2H4M4S" のような長さの表記を秒数にする
+function toSeconds(duration) {
+  const match = (duration || "").match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/);
+  if (!match) return 0;
+  const [d, h, m, s] = match.slice(1).map(value => Number(value || 0));
+  return d * 86400 + h * 3600 + m * 60 + s;
+}
+
+function fetchBatch(ids) {
+  return new Promise((resolve, reject) => {
+    const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,liveStreamingDetails&id=${ids.join(",")}&key=${API_KEY}`;
+
+    https.get(url, res => {
+      let raw = "";
+      res.setEncoding("utf8");
+      res.on("data", chunk => { raw += chunk; });
       res.on("end", () => {
         try {
-          const json = JSON.parse(data);
-
-          if (!json.items || json.items.length === 0) {
-            console.warn(`skip videoId: ${videoId}`);
-            resolve(null);
+          const json = JSON.parse(raw);
+          if (json.error) {
+            reject(new Error(json.error.message));
             return;
           }
-
-          const item = json.items[0];
-
-          resolve({
-            title: item.snippet.title,
-            date:
-              item.liveStreamingDetails?.actualStartTime
-              || item.snippet.publishedAt
-          });
+          if (!Array.isArray(json.items)) {
+            reject(new Error("YouTubeの応答が想定と違います"));
+            return;
+          }
+          resolve(json.items);
         } catch (error) {
           reject(error);
         }
@@ -104,126 +117,78 @@ function fetchVideoInfo(videoId) {
   });
 }
 
-function parseSongLine(line) {
-  const timeMatch = line.match(/^(\d{1,2}:\d{2}:\d{2})(?:-(\d{1,2}:\d{2}:\d{2}))?\s+(.*)$/);
-  if (!timeMatch) return null;
-
-  const time = timeMatch[1];
-  const endTime = timeMatch[2] || "";
-  let rest = timeMatch[3];
-
-  let note = "";
-
-  const pipeIndex = rest.lastIndexOf("|");
-  if (pipeIndex !== -1) {
-    note = rest.slice(pipeIndex + 1).trim();
-    rest = rest.slice(0, pipeIndex).trim();
+// 前回の portal.json から、取得済みの情報を読む
+function loadPrevious() {
+  const known = {};
+  try {
+    const data = JSON.parse(fs.readFileSync("portal.json", "utf-8"));
+    const groups = [...data.games, data.talk.public, data.talk.members];
+    groups.forEach(group => group.streams.forEach(stream => {
+      known[stream.videoId] = {
+        title: stream.title,
+        date: stream.date,
+        seconds: stream.seconds
+      };
+    }));
+  } catch (e) {
+    // 初回はファイルがないので何もしない
   }
-
-  const separator = " / ";
-  const idx = rest.lastIndexOf(separator);
-
-  if (idx === -1) {
-    return {
-      time,
-      endTime,
-      title: rest.trim(),
-      artist: "",
-      note
-    };
-  }
-
-  return {
-    time,
-    endTime,
-    title: rest.slice(0, idx).trim(),
-    artist: rest.slice(idx + separator.length).trim(),
-    note
-  };
+  return known;
 }
 
 (async () => {
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
-    if (!line) continue;
+  if (!API_KEY) throw new Error("Missing YOUTUBE_API_KEY");
 
-    if (line.startsWith("video:")) {
-      const url = line.replace(/^video:\s*/, "");
-      videoId = extractVideoId(url);
-      if (videoCache[videoId]) {
-        videoInfo = videoCache[videoId];
-      } else {
-        videoInfo = await fetchVideoInfo(videoId);
-    
-        if (!videoInfo) {
-          videoId = "";
-          continue;
+  const { games, talk } = parseStreams(fs.readFileSync("streams.txt", "utf-8"));
+  const groups = [...games, talk.public, talk.members];
+  const ids = groups.flatMap(group => group.streams.map(stream => stream.videoId));
+
+  const previous = loadPrevious();
+  const fetched = {};
+
+  for (let i = 0; i < ids.length; i += BATCH_SIZE) {
+    for (const item of await fetchBatch(ids.slice(i, i + BATCH_SIZE))) {
+      fetched[item.id] = {
+        title: item.snippet.title,
+        date: item.liveStreamingDetails?.actualStartTime || item.snippet.publishedAt,
+        seconds: toSeconds(item.contentDetails?.duration)
+      };
+    }
+  }
+
+  groups.forEach(group => {
+    group.streams = group.streams
+      .map(stream => {
+        const info = fetched[stream.videoId] || previous[stream.videoId];
+        if (!info) {
+          console.warn(`YouTubeから情報を取れませんでした: ${stream.videoId}`);
+          return null;
         }
-    
-        videoCache[videoId] = videoInfo;
-      }
-      registeredVideos[videoId] = videoInfo;
-      continue;
-    }
-    
-    if (line.startsWith("note:")) {
-      if (videoId) {
-        streamNotes[videoId] = line.replace(/^note:\s*/, "").trim();
-      }
-      continue;
-    }
-    
-    if (line.startsWith("status:")) {
-      if (videoId) {
-        const raw = line.replace(/^status:\s*/, "").trim();
-        manualStatuses[videoId] = STATUS_MAP[raw] || raw;
-      }
-      continue;
-    }
-    
-    const parsed = parseSongLine(line);
-    if (!parsed || !videoId || !videoInfo) continue;
-
-    results.push({
-      title: parsed.title,
-      artist: parsed.artist,
-      note: parsed.note || "",
-      streamNote: "",
-      status: "",
-      videoId,
-      videoTitle: videoInfo.title,
-      date: videoInfo.date,
-      time: parsed.time,
-      endTime: parsed.endTime || ""
-    });
-  }
-
-  // 曲が1曲も登録されていない配信は、配信一覧に表示するためのデータだけ出力する
-  const videosWithSongs = new Set(results.map(item => item.videoId));
-
-  for (const [id, info] of Object.entries(registeredVideos)) {
-    if (videosWithSongs.has(id)) continue;
-
-    results.push({
-      title: "",
-      artist: "",
-      note: "",
-      streamNote: "",
-      status: "",
-      videoId: id,
-      videoTitle: info.title,
-      date: info.date,
-      time: "",
-      noSongs: true
-    });
-  }
-
-  results.forEach(item => {
-    item.streamNote = streamNotes[item.videoId] || "";
-    item.status = manualStatuses[item.videoId]
-      || autoStatus[item.videoId]
-      || "public";
+        // 非公開や削除になった配信は gone にして、#の番号がずれないように残す
+        return {
+          videoId: stream.videoId,
+          title: info.title,
+          date: info.date,
+          seconds: info.seconds,
+          note: stream.note,
+          members: stream.members,
+          gone: !fetched[stream.videoId]
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => new Date(a.date) - new Date(b.date));
   });
-  
-  fs.writeFileSync("data.json", JSON.stringify(results, null, 2));
-})();
+
+  // ゲームは、最後に配信した日が新しい順
+  const lastDate = game => new Date(game.streams[game.streams.length - 1].date);
+  const sortedGames = games
+    .filter(game => game.streams.length > 0)
+    .sort((a, b) => lastDate(b) - lastDate(a));
+
+  fs.writeFileSync("portal.json", JSON.stringify({ games: sortedGames, talk }, null, 2) + "\n");
+  console.log(`portal.json を更新しました: ゲーム${sortedGames.length}本 / 配信${ids.length}件（うち取得${Object.keys(fetched).length}件）`);
+})().catch(error => {
+  // 失敗したときは、前回の portal.json を書き換えずに終わる
+  console.error("portal.json を作れませんでした:", error.message);
+  process.exit(1);
+});
