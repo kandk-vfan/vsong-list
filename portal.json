@@ -2,7 +2,7 @@
   "games": [
     {
       "title": "都市伝説解体センター",
-      "short": "都市伝説",
+      "short": "都市伝説解体センター",
       "label": "プレイ中",
       "playlist": "https://www.youtube.com/playlist?list=PLAWWXoa1VQVc",
       "streams": [
@@ -109,7 +109,7 @@
     },
     {
       "title": "LOST JUDGMENT：裁かれざる記憶",
-      "short": "ロスジャ",
+      "short": "LOST JUDGMENT",
       "label": "",
       "playlist": "https://www.youtube.com/playlist?list=PLW-IWCf4M6_g",
       "streams": [
@@ -279,7 +279,7 @@
     },
     {
       "title": "パラノマサイト FILE23 本所七不思議",
-      "short": "パラノマ",
+      "short": "パラノマサイト FILE23",
       "label": "",
       "playlist": "https://www.youtube.com/playlist?list=PLS4l2t5HNjQA",
       "streams": [
@@ -395,7 +395,7 @@
     },
     {
       "title": "コーヒートーク",
-      "short": "コーヒー",
+      "short": "コーヒートーク",
       "label": "",
       "playlist": "https://www.youtube.com/playlist?list=PLpPKQZXTxnpOuE5nv9uF4SUBd2dGBEJop",
       "streams": [
@@ -448,7 +448,7 @@
     },
     {
       "title": "南国バカンス島",
-      "short": "南国",
+      "short": "南国バカンス島",
       "label": "",
       "playlist": "",
       "streams": [
@@ -474,7 +474,7 @@
     },
     {
       "title": "ムーンレスムーン",
-      "short": "ムーン",
+      "short": "ムーンレスムーン",
       "label": "",
       "playlist": "https://www.youtube.com/playlist?list=PLpPKQZXTxnpNvqzBTIsoQkcEtAl3QQtib",
       "streams": [
@@ -500,7 +500,7 @@
     },
     {
       "title": "Pokémon LEGENDS Z-A",
-      "short": "Z-A",
+      "short": "Pokémon LEGENDS Z-A",
       "label": "",
       "playlist": "https://www.youtube.com/playlist?list=PLpPKQZXTxnpP6nVmfS25C7DOIFjkAUmni",
       "streams": [
@@ -706,7 +706,7 @@
     },
     {
       "title": "ぽこあポケモン",
-      "short": "ぽこあ",
+      "short": "ぽこあポケモン",
       "label": "",
       "playlist": "https://www.youtube.com/playlist?list=PLpPKQZXTxnpONjfbWDDEVFkfYfoL-PXjN",
       "streams": [
@@ -723,7 +723,7 @@
     },
     {
       "title": "ガールズメイドプディング",
-      "short": "ガールズ",
+      "short": "ガールズメイドプディング",
       "label": "",
       "playlist": "https://www.youtube.com/playlist?list=PLpPKQZXTxnpOFb7Dsjh7wWMDNcl74YtUI",
       "streams": [
@@ -784,7 +784,7 @@
     },
     {
       "title": "リトルナイトメア",
-      "short": "リトナイ",
+      "short": "リトルナイトメア",
       "label": "",
       "playlist": "https://www.youtube.com/playlist?list=PLpPKQZXTxnpNx1GjKlFPEww6lbvgedZVe",
       "streams": [
@@ -828,7 +828,7 @@
     },
     {
       "title": "牧場物語 Let's！風のグランドバザール",
-      "short": "牧場物語",
+      "short": "牧場物語 Let's！風のグランドバザール",
       "label": "",
       "playlist": "",
       "streams": [
@@ -944,7 +944,7 @@
     },
     {
       "title": "未解決事件は終わらせないといけないから",
-      "short": "未解決",
+      "short": "未解決事件は終わらせないといけないから",
       "label": "",
       "playlist": "",
       "streams": [
@@ -970,7 +970,7 @@
     },
     {
       "title": "アクアリウムは踊らない",
-      "short": "アクおど",
+      "short": "アクアリウムは踊らない",
       "label": "",
       "playlist": "",
       "streams": [
