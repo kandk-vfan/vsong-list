@@ -33,7 +33,7 @@ video: https://www.youtube.com/watch?v=t409moNEO5s
 0:18:49 君の神話 ～アクエリオン第二章 / AKINO with bless4
 0:27:05 パラドキシカルZOO / AKINO with bless4
 0:33:19 創聖のアクエリオン / AKINO from bless4
-0:39:04 海色(みいろ) / AKINO from bless4
+0:39:04 海色 / AKINO from bless4
 0:45:00 射手座☆午後九時Don’t be late / シェリル・ノーム starring May'n
 0:52:22 ノーザンクロス / シェリル・ノーム starring May'n
 1:01:37 インフィニティ #7 / シェリル・ノーム starring May'n・ランカ・リー＝中島愛
@@ -124,7 +124,7 @@ video: https://www.youtube.com/watch?v=KYMrhBaFFO0
 1:21:53 シルエット / KANA-BOON
 1:27:03 シュガーソングとビターステップ / UNISON SQUARE GARDEN
 1:32:51 オリオンをなぞる / UNISON SQUARE GARDEN
-1:37:54 桜のあと(all quartets lead to the?) / UNISON SQUARE GARDEN
+1:37:54 桜のあと (all quartets lead to the?) / UNISON SQUARE GARDEN
 1:44:02 ツキヨミ / phatmans after school
 1:52:33 Fire and Fear / PENGUIN RESEARCH
 1:58:48 バラライカ / 月島きらり starring 久住小春 (モーニング娘。)
@@ -274,7 +274,7 @@ video: https://www.youtube.com/watch?v=Y_VwSGIFnOk
 2:35:15 キメラ / DECO*27
 2:40:34 ファンサ / HoneyWorks feat. mona(夏川椎菜)
 2:45:26 可愛くてごめん / HoneyWorks feat. ちゅーたん(早見沙織)
-2:50:08 君がいない未来 ～Do As × 犬夜叉 SPECIAL SINGLE～ / Do As Infinity
+2:50:08 君がいない未来 / Do As Infinity
 2:55:13 花の塔 / さユり
 3:00:47 アノニマス / さユり
 3:06:03 ワルキューレがとまらない / ワルキューレ
@@ -311,7 +311,7 @@ video: https://www.youtube.com/watch?v=71xpakVUykk
 2:22:54 aLIEz / SawanoHiroyuki[nZk]:mizuki
 2:28:13 &Z / SawanoHiroyuki[nZk]:mizuki
 2:33:42 A/Z / SawanoHiroyuki[nZk]:mizuki
-2:40:15 Sha la la / アヤカシNIGHT / 宇浦冴香
+2:40:15 Sha la la -アヤカシNIGHT- / 宇浦冴香
 2:43:38 マイミライ / 宇浦冴香
 2:47:25 世界中どこを探しても / 北原愛子
 2:55:59 asphyxia / Cö shu Nie
@@ -390,9 +390,9 @@ video: https://www.youtube.com/watch?v=QVoSIAUIsTA
 0:27:49 ムーンライト伝説 / DALI
 0:31:40 オリオンをなぞる / UNISON SQUARE GARDEN
 0:36:53 シュガーソングとビターステップ / UNISON SQUARE GARDEN
-0:42:47 桜のあと(all quartets lead to the?) / UNISON SQUARE GARDEN
+0:42:47 桜のあと (all quartets lead to the?) / UNISON SQUARE GARDEN
 0:48:36 Snow halation / μ's
-0:53:34 海色(みいろ) / AKINO from bless4
+0:53:34 海色 / AKINO from bless4
 0:59:14 名前のない怪物 / EGOIST
 1:06:19 英雄 運命の詩 / EGOIST
 1:12:11 daze / じん
@@ -466,7 +466,7 @@ video: https://www.youtube.com/watch?v=Nng-CpCNGOI
 1:04:17 ピエロ / KEI
 1:10:12 Hello, Worker / KEI
 1:14:49 走れ / KEI
-1:19:41 心拍数#0822 / 蝶々P
+1:19:41 心拍数♯0822 / 蝶々P
 1:27:23 Black Board / 蝶々P
 1:31:49 え？あぁ、そう。 / 蝶々P
 1:36:12 リンネ / ハチ
@@ -547,7 +547,7 @@ video: https://www.youtube.com/watch?v=6zP6C89ooO4
 0:31:50 恋はきっと急上昇☆ / のぼる↑
 0:38:50 ロミオとシンデレラ / doriko
 0:46:00 SPiCa / とくP
-0:51:51 ハッピーシンセサイザ / Easy Pop
+0:51:51 ハッピーシンセサイザ / EasyPop
 0:57:55 メランコリック / Junky
 1:02:41 トゥインクル / Junky
 1:07:58 白い雪のプリンセスは / のぼる↑
@@ -700,7 +700,7 @@ video: https://www.youtube.com/watch?v=IjeZbnw9oOY
 0:23:49 創聖のアクエリオン / AKINO from bless4
 0:30:01 君の神話 ～アクエリオン第二章 / AKINO with bless4
 0:37:10 パラドキシカルZOO / AKINO with bless4
-0:42:46 海色(みいろ) / AKINO from bless4
+0:42:46 海色 / AKINO from bless4
 0:48:50 君じゃなきゃダメみたい / オーイシマサヨシ
 0:54:22 ようこそジャパリパークへ / どうぶつビスケッツ×PPP
 0:59:43 冒険彗星 / 榎本くるみ
@@ -745,7 +745,7 @@ video: https://www.youtube.com/watch?v=b9WoOa1ldSI
 0:02:40 アノマリー / ナツノセ
 0:07:24 感傷幽霊 / ナツノセ
 0:14:14 Fiesta / +Plus
-0:21:08 海色(みいろ) / AKINO from bless4
+0:21:08 海色 / AKINO from bless4
 0:27:45 heavenly blue / Kalafina
 0:34:42 &Z / SawanoHiroyuki[nZk]:mizuki
 0:42:07 創聖のアクエリオン / AKINO from bless4
@@ -771,7 +771,7 @@ video: https://www.youtube.com/watch?v=13_tbLaDt8o
 0:14:57 Hello, Worker / KEI
 0:24:51 from Y to Y / ジミーサムP
 0:37:56 心做し / 蝶々P
-0:45:20 心拍数#0822 / 蝶々P
+0:45:20 心拍数♯0822 / 蝶々P
 0:55:33 夜明けと蛍 / n-buna
 
 video: https://www.youtube.com/watch?v=Cyr_yKfCx1A
@@ -984,7 +984,7 @@ video: https://www.youtube.com/watch?v=BIhe1Vw4P-o
 0:36:05 Snow fairy / FUNKIST
 0:42:12 Fiesta / +Plus
 0:49:09 創聖のアクエリオン / AKINO from bless4
-0:55:39 海色(みいろ) / AKINO from bless4
+0:55:39 海色 / AKINO from bless4
 1:02:53 ようこそジャパリパークへ / どうぶつビスケッツ×PPP
 1:08:57 冒険彗星 / 榎本くるみ
 1:16:16 花の唄 / Aimer
@@ -1173,7 +1173,7 @@ video: https://www.youtube.com/watch?v=AZ9urt2cX8k
 1:52:22 ロミオとシンデレラ / doriko
 2:00:06 嘘の火花 / 96猫
 2:05:59 オリオンをなぞる / UNISON SQUARE GARDEN
-2:11:32 桜のあと(all quartets lead to the?) / UNISON SQUARE GARDEN
+2:11:32 桜のあと (all quartets lead to the?) / UNISON SQUARE GARDEN
 
 video: https://www.youtube.com/watch?v=oX-aeKPaVZc
 
@@ -1214,7 +1214,7 @@ video: https://www.youtube.com/watch?v=9N7uZYCl2XE
 1:43:25 Stellar Stellar / 星街すいせい
 1:50:53 花になって / 緑黄色社会
 1:57:00 創聖のアクエリオン / AKINO from bless4
-2:05:06 海色(みいろ) / AKINO from bless4
+2:05:06 海色 / AKINO from bless4
 2:11:37 冒険彗星 / 榎本くるみ
 
 video: https://www.youtube.com/watch?v=LFR3msGsrGI
@@ -1390,7 +1390,7 @@ video: https://www.youtube.com/watch?v=E0jn6-9mlxo
 
 video: https://www.youtube.com/watch?v=JOrnM__sYmg
 
-0:05:19 心拍数#0822 / 蝶々P
+0:05:19 心拍数♯0822 / 蝶々P
 0:15:43 アイロニ / すこっぷ
 0:22:57 からくりピエロ / 40mP
 0:31:44 from Y to Y / ジミーサムP
