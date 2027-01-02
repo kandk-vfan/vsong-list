@@ -636,13 +636,13 @@ thead th{
   font-size:18px;
   font-weight:600;
   line-height:1.5;
-  word-break:break-all;
+  overflow-wrap:anywhere;
 }
 
 .song-card-artist{
   color:var(--box-text-weak);
   line-height:1.5;
-  word-break:break-all;
+  overflow-wrap:anywhere;
 }
 
 
