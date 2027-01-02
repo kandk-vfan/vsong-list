@@ -1,0 +1,855 @@
+/* =========================================================
+   サイトの色とフォント
+   別の配信者のサイトを作るときは、ここだけ変える
+   ========================================================= */
+:root{
+
+  /* ----- 1. まず変えるところ（印象がほぼ決まる） ----- */
+  --font:"LINE Seed JP",sans-serif;
+
+  --bg:#2b2b4f;               /* ページの背景 */
+  --bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%23474778' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M60 52v22M49 63h22M330 28v14M323 35h14M210 150v26M197 163h26M372 214v18M363 223h18M96 258v14M89 265h14M286 330v22M275 341h22M34 384v12M28 390h12M168 392v10M163 397h10'/%3E%3Cpath d='M150 40a15 15 0 1 0 14 21 12 12 0 1 1-14-21zM318 110a11 11 0 1 0 10 15 9 9 0 1 1-10-15zM52 170a11 11 0 1 0 10 15 9 9 0 1 1-10-15zM392 366a13 13 0 1 0 12 18 10 10 0 1 1-12-18z' fill='%23474778' stroke='none'/%3E%3C/svg%3E");  /* 背景の月と星。なしにするときは none */
+  --main:#55549a;             /* メインカラー：選択中のタブ、件数の数字、配信タイトル */
+  --main-text:#ffffff;        /* メインカラーの上の文字 */
+  --main-light:#d0ccf0;       /* メインカラーの明るい版：暗い面の上のリンクやつまみ */
+  --main-soft:#e6e4f8;        /* メインカラーの淡い版：検索に当てはまった曲カード */
+  --title-line:#f0dc8c;       /* サイト名の下線 */
+  --play:#f0dc8c;             /* 再生ボタン */
+  --play-text:#33325c;        /* 再生ボタンの▶ */
+
+  /* ----- 2. 背景の上に直接のる文字 ----- */
+  --bg-text:#eeecfa;
+  --bg-text-strong:#ffffff;
+
+  /* ----- 3. 白い箱（検索欄、ボタン、カード、表） ----- */
+  --box:#ffffff;
+  --box-sub:#fdfbf8;          /* ほんの少し色のついた白：ボタン、入力欄、配信カード、表の奇数行 */
+  --box-line:#8a8ebe;         /* 枠線 */
+  --box-line-soft:#d0ccf0;    /* 薄い枠線：スマホの曲の区切り */
+  --box-line-strong:#d0ccf0;  /* 濃い枠線：選択中のタブ */
+  --box-text:#33325c;
+  --box-text-date:#4a4975;    /* 日付 */
+  --box-text-artist:#575683;  /* アーティスト名（曲一覧の表） */
+  --box-text-weak:#68678f;    /* アーティスト名（曲カード） */
+
+  --table-line:#8a8ebe;
+  --table-head:#d0ccf0;
+  --table-stripe:#ecebf8;     /* 曲一覧の偶数行、アーティスト別の見出し行 */
+
+  /* ----- 4. スマホの下に固定したタブ ----- */
+  --tab-line:#7a7ab4;          /* タブの上の線 */
+
+  /* ----- 5. 意味のある色（基本はそのままでよい） ----- */
+  --disabled:#dcdaea;         /* 押せない再生ボタン */
+  --disabled-text:#7f7da0;
+  --note:rgba(108,108,171,.08);
+  --note-line:#bca99e;        /* 備考の左の線 */
+}
+
+
+/* 目次
+   1. 全体の基本
+   2. ボタンと入力欄
+   3. サイト名とタブ
+   4. 検索と絞り込み
+   5. 件数と並び替え
+   6. 再生ボタンと日付
+   7. 曲一覧
+   8. アーティスト別
+   9. 配信一覧
+  10. 画面に重なるもの（動画、上に戻る）
+  11. 画面の幅に合わせた調整
+*/
+
+
+/* =========================================================
+   1. 全体の基本
+   ========================================================= */
+
+/* タブを切り替えても横にずれないよう、スクロールバーを常に出す */
+html{
+  overflow-y:scroll;
+}
+
+body{
+  max-width:1350px;
+  margin:0 auto;
+  padding:24px 16px;
+  background:var(--bg) var(--bg-pattern);
+  color:var(--bg-text);
+  font-family:var(--font);
+}
+
+a{
+  color:var(--main-light);
+  text-decoration:none;
+}
+
+a:hover{
+  text-decoration:underline;
+}
+
+.section{
+  margin-top:8px;
+}
+
+.hidden{
+  display:none !important;
+}
+
+iframe{
+  width:100%;
+  height:min(78vh,900px);
+  border:0;
+  border-radius:12px;
+}
+
+
+/* =========================================================
+   2. ボタンと入力欄
+   ========================================================= */
+
+button,
+input,
+select{
+  background:var(--box-sub);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  font-family:var(--font);
+  font-size:16px;
+}
+
+button{
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+input,
+select{
+  padding:10px 12px;
+  border-radius:10px;
+}
+
+input[type="checkbox"]{
+  flex:0 0 auto;
+  width:16px;
+  height:16px;
+  margin:0;
+  padding:0;
+}
+
+
+/* =========================================================
+   3. サイト名とタブ
+   ========================================================= */
+
+.page-title{
+  display:inline-block;
+  box-sizing:border-box;
+  margin:0 0 16px;
+  padding:10px 20px;
+  background:var(--box);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  border-bottom:4px solid var(--title-line);
+  border-radius:14px;
+  font-size:32px;
+}
+
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.tab-button{
+  padding:14px 24px;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:700;
+}
+
+.tab-button.active,
+.quick-buttons button.active{
+  background:var(--main);
+  color:var(--main-text);
+  border-color:var(--box-line-strong);
+}
+
+
+/* =========================================================
+   4. 検索と絞り込み
+   ========================================================= */
+
+.controls{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.search-row,
+.date-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+
+/* ----- 検索欄の行 ----- */
+
+.search-row > input{
+  flex:0 1 660px;
+  box-sizing:border-box;
+  min-width:0;
+  height:50px;
+  padding:0 16px;
+  font-size:17px;
+}
+
+.clear-btn{
+  box-sizing:border-box;
+  height:50px;
+  white-space:nowrap;
+}
+
+/* ----- 詳細検索 ----- */
+
+.search-detail{
+  position:relative;
+}
+
+.search-detail summary{
+  display:flex;
+  align-items:center;
+  box-sizing:border-box;
+  height:50px;
+  padding:0 16px;
+  background:var(--box-sub);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  border-radius:8px;
+  font-size:16px;
+  white-space:nowrap;
+  list-style:none;
+  cursor:pointer;
+}
+
+.search-detail summary::-webkit-details-marker{
+  display:none;
+}
+
+.search-detail summary::after{
+  content:"▼";
+  margin-left:6px;
+  font-size:10px;
+}
+
+.search-detail[open] summary::after{
+  content:"▲";
+}
+
+/* 畳んでいても、チェックが入っていれば色で分かるようにする */
+.search-detail:has(input:checked) summary{
+  background:var(--main);
+  color:var(--main-text);
+  border-color:var(--main-light);
+}
+
+.search-options{
+  position:absolute;
+  top:calc(100% + 6px);
+  left:0;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px;
+  background:var(--box);
+  border:2px solid var(--box-line);
+  border-radius:10px;
+  box-shadow:0 8px 20px rgba(0,0,0,.3);
+  white-space:nowrap;
+}
+
+/* ----- チェックボックス ----- */
+
+.search-options label{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:6px 14px;
+  background:var(--box-sub);
+  color:var(--box-text);
+  border:1px solid var(--table-line);
+  border-radius:999px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.search-options input{
+  cursor:pointer;
+}
+
+/* ----- 期間 ----- */
+
+.filter-label{
+  padding:4px 8px;
+  background:var(--box-sub);
+  color:var(--box-text);
+  border-radius:8px;
+  font-size:16px;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+.startDate,
+.endDate{
+  box-sizing:border-box;
+  width:180px;
+  min-width:170px;
+  height:42px;
+  padding:0 12px;
+  line-height:42px;
+}
+
+.quick-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-left:6px;
+}
+
+.quick-buttons button{
+  padding:6px 10px;
+}
+
+
+/* =========================================================
+   5. 件数と並び替え
+   ========================================================= */
+
+.list-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 24px;
+  margin:20px 0 14px;
+}
+
+.stats,
+.summary{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 28px;
+}
+
+.stats{
+  padding:8px 22px;
+  background:var(--box);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  border-radius:12px;
+}
+
+.summary-row{
+  display:inline-flex;
+  align-items:baseline;
+  gap:10px;
+}
+
+.label{
+  font-size:16px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.value{
+  color:var(--main);
+  font-size:28px;
+  font-weight:700;
+  line-height:1.3;
+}
+
+.sort-group{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.sort-label{
+  font-weight:700;
+  white-space:nowrap;
+}
+
+
+/* =========================================================
+   6. 再生ボタンと日付
+   ========================================================= */
+
+.play-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:40px;
+  height:40px;
+  padding:0;
+  background:var(--play);
+  color:var(--play-text);
+  border:0;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* 視聴できない曲（限定公開、非公開、削除） */
+.play-btn:disabled{
+  background:var(--disabled);
+  color:var(--disabled-text);
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+
+/* =========================================================
+   7. 曲一覧
+   ========================================================= */
+
+/* ----- 表の基本（アーティスト別と共通） ----- */
+
+table{
+  width:100%;
+  background:var(--box);
+  color:var(--box-text);
+  border-collapse:collapse;
+}
+
+th,
+td{
+  padding:12px;
+  border:1px solid var(--table-line);
+  font-size:18px;
+}
+
+th{
+  white-space:nowrap;
+}
+
+thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:var(--table-head);
+}
+
+/* ----- 曲一覧の表 ----- */
+
+#songsTable{
+  table-layout:fixed;
+}
+
+#songsTable tbody td{
+  padding:16px 12px;
+  word-break:break-word;
+}
+
+#songsTable tbody tr:nth-child(odd){
+  background:var(--box-sub);
+}
+
+#songsTable tbody tr:nth-child(even){
+  background:var(--table-stripe);
+}
+
+/* 列の幅：曲名、アーティスト（残り全部）、回数、再生、備考 */
+#songsTable :is(th,td):nth-child(1){ width:32%; }
+#songsTable :is(th,td):nth-child(3){ width:44px; text-align:center; }
+#songsTable :is(th,td):nth-child(4){ width:216px; }
+#songsTable :is(th,td):nth-child(5){ width:130px; }
+
+#songsTable tbody td:nth-child(1){
+  font-weight:700;
+}
+
+#songsTable tbody td:nth-child(2){
+  color:var(--box-text-artist);
+  font-size:17px;
+}
+
+/* ----- 再生の列：ボタン、日付、＋を横に並べる ----- */
+
+/* 音源と弾き語りの両方がある曲は .play-group が2段になる */
+.song-play-area{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.song-play-area:not(:has(.play-group)),
+.play-group{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+}
+
+.song-play-area .play-btn{
+  flex:0 0 auto;
+}
+
+.song-date{
+  color:var(--box-text-date);
+  font-size:15px;
+  line-height:1.3;
+  text-align:left;
+}
+
+/* 「日付（音源）」を1行にする */
+.play-group .song-date br:first-child{
+  display:none;
+}
+
+
+/* =========================================================
+   8. アーティスト別
+   ========================================================= */
+
+.artist-header td{
+  padding:10px 12px;
+  background:var(--table-stripe);
+  border-top-color:var(--box-line);
+  font-weight:700;
+}
+
+.artist-header:first-child td{
+  border-top-color:var(--box-line-strong);
+}
+
+.artist-songs-row td{
+  padding:8px 12px 10px 32px;
+}
+
+.artist-songs{
+  display:grid;
+  gap:8px 20px;
+}
+
+.artist-songs div{
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================================
+   9. 配信一覧
+   ========================================================= */
+
+/* ----- 配信カード ----- */
+
+.card{
+  margin-bottom:24px;
+  padding:20px;
+  background:var(--box-sub);
+  color:var(--box-text);
+  border:2px solid var(--box-line);
+  border-radius:14px;
+}
+
+.stream-title-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+  font-size:22px;
+  font-weight:700;
+  line-height:1.4;
+}
+
+.stream-title-row a{
+  color:var(--main);
+}
+
+.stream-date{
+  margin-bottom:14px;
+  color:var(--box-text-date);
+  font-weight:500;
+}
+
+.stream-notes{
+  margin:8px 0 12px;
+  padding:8px 12px;
+  background:var(--note);
+  border-left:4px solid var(--note-line);
+  border-radius:4px;
+}
+
+.stream-notes ul{
+  margin:4px 0 0;
+  padding-left:20px;
+}
+
+.stream-notes li{
+  margin:2px 0;
+}
+
+/* ----- 曲カード ----- */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+
+.song-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:130px;
+  padding:14px;
+  background:var(--box);
+  border:2px solid var(--box-line);
+  border-radius:12px;
+}
+
+/* 検索に当てはまった曲 */
+.song-card.highlight{
+  background:var(--main-soft);
+  border-color:var(--main);
+}
+
+.song-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.num{
+  font-weight:700;
+}
+
+.song-card-title{
+  font-size:18px;
+  font-weight:600;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.song-card-artist{
+  color:var(--box-text-weak);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================================
+   10. 画面に重なるもの
+   ========================================================= */
+
+/* ----- 動画 ----- */
+
+#modal{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(0,0,0,.82);
+}
+
+.modal-content{
+  width:min(1400px,96vw);
+}
+
+/* ----- 上に戻る ----- */
+
+#toTop{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:12px 18px;
+  background:var(--main);
+  color:var(--main-text);
+  border-color:var(--bg-text-strong);
+  border-radius:999px;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);
+  font-size:15px;
+  font-weight:700;
+}
+
+
+/* =========================================================
+   11. 画面の幅に合わせた調整
+   ========================================================= */
+
+@media (max-width:1200px){
+  .grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+/* スマホの幅だけで使うボタン */
+.filter-toggle,
+.songs-toggle,
+.and-hint{
+  display:none;
+}
+
+@media (max-width:900px){
+  body{ padding:12px 12px 140px; }
+
+  .page-title{ display:block; padding:8px 14px; margin-bottom:12px; font-size:clamp(15px,4.6vw,24px); text-align:center; white-space:nowrap; }
+
+  /* ----- タブ：画面の下に固定する（高さ58px） ----- */
+
+
+  .tabs{
+    position:fixed;
+    inset:auto 0 0;
+    z-index:101;
+    flex-wrap:nowrap;
+    gap:4px;
+    box-sizing:border-box;
+    height:58px;
+    margin:0;
+    padding:5px 4px;
+    background:var(--bg);
+    border-top:1px solid var(--tab-line);
+  }
+  .tab-button{
+    flex:1 1 auto;
+    padding:2px 1px;
+    border-radius:8px;
+    font-size:15px;
+    line-height:1.3;
+    word-break:keep-all;
+  }
+  .tab-button.active{ border-color:var(--main-light); }
+
+  /* ----- 検索と絞り込み ----- */
+  .search-row{ position:relative; gap:8px; }
+  .search-row > input{ flex:1 1 0; height:46px; padding-right:44px; text-overflow:ellipsis; }
+
+  .filter-toggle{ display:block; order:1; flex:1 0 100%; height:44px; padding:0 14px; }
+  .filter-toggle::after{ content:"▼"; margin-left:6px; font-size:10px; }
+  .filters-open .filter-toggle::after{ content:"▲"; }
+  .controls:not(.filters-open):has(.quick-buttons button.active) .filter-toggle{ background:var(--main); color:var(--main-text); border-color:var(--main-light); }
+
+  /* クリアは、入力したときだけ検索欄の右端に×で出す */
+  .search-row .clear-btn{ position:absolute; right:126px; top:1px; width:44px; height:44px; padding:0; background:none; border:0; font-size:0; }
+  .search-row .clear-btn::after{ content:"×"; font-size:24px; }
+  .search-row > input:placeholder-shown ~ .clear-btn{ display:none; }
+
+  .search-detail summary{ justify-content:center; width:118px; height:46px; padding:0; }
+  .search-options{ right:0; left:auto; }
+  .search-options label{ min-height:40px; box-sizing:border-box; }
+  .search-row > input{ padding-inline:12px; font-size:16px; }
+  .search-row > input:not(:placeholder-shown){ padding-right:44px; }
+  .and-hint{ display:block; order:1; flex:1 0 100%; margin:0; font-size:13px; line-height:1.4; }
+  .controls:not(.filters-open) .date-row{ display:none; }
+
+  .date-row{ gap:8px; }
+  .date-row .filter-label{ flex-basis:100%; background:none; color:var(--bg-text); padding:0; }
+  .startDate,.endDate{ flex:1 1 0; width:auto; min-width:0; height:44px; padding:0 8px; }
+  .quick-buttons{ gap:6px; margin-left:0; }
+  .quick-buttons button{ min-height:40px; padding:6px 12px; font-size:15px; }
+
+  /* ----- 件数と並び替え ----- */
+  .list-head{ gap:10px; margin:12px 0 10px; }
+  .stats{ flex:1 1 100%; box-sizing:border-box; padding:5px 10px; }
+  .stats,.summary{ gap:2px 9px; }
+  .summary-row{ gap:4px; }
+  .label{ font-size:11px; }
+  .value{ font-size:17px; }
+  .sort-group{ flex:1 1 100%; }
+  .sort-label{ font-size:14px; }
+  .sort-group select{ flex:1 1 0; min-width:0; height:44px; }
+
+  /* ----- 曲一覧：表をやめて、1曲1段のリストにする ----- */
+  #songsTable,#songsTable tbody{ display:block; }
+  #songsTable{ overflow:hidden; border-radius:12px; }
+  #songsTable thead{ display:none; }
+
+  #songsTable tbody tr{
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr) 44px;
+    align-items:center;
+    column-gap:10px;
+    padding:9px 10px;
+    border-bottom:1px solid var(--box-line-soft);
+  }
+  #songsTable tbody td{ display:block; width:auto !important; padding:0; border:0; text-align:left; }
+  #songsTable tbody td[colspan]{ grid-column:1 / -1; padding:10px 0; }
+  #songsTable tbody td:nth-child(1){ grid-area:1 / 2 / 2 / 4; font-size:17px; line-height:1.35; }
+  #songsTable tbody td:nth-child(2){ grid-area:2 / 2 / 3 / 4; font-size:14px; line-height:1.4; }
+  #songsTable tbody td:nth-child(3){ grid-area:3 / 3; align-self:start; text-align:right; white-space:nowrap; color:var(--box-text-weak); font-size:13px; }
+  #songsTable tbody td:nth-child(3)::after{ content:"回"; }
+  #songsTable tbody td:nth-child(4),
+  .song-play-area:not(:has(.play-group)){ display:contents !important; }
+  #songsTable tbody td:nth-child(5){ grid-area:4 / 2 / 5 / 4; color:var(--box-text-weak); font-size:13px; }
+  #songsTable tbody tr:has(.play-group) td:nth-child(5),
+  #songsTable tbody td:nth-child(5):empty{ display:none; }
+
+  .song-play-area > .play-btn{ grid-area:1 / 1 / 5 / 2; width:44px; height:44px; }
+  .song-play-area > .song-date{ grid-area:3 / 2; line-height:1.4; color:var(--box-text-weak); font-size:13px; }
+  .song-date::before{ content:"最新："; }
+
+  /* 音源と弾き語りの両方がある曲：曲名の下に再生ボタンを2段並べる */
+  #songsTable tbody tr:has(.play-group) td:nth-child(1){ grid-area:1 / 2 / 2 / 4; }
+  #songsTable tbody tr:has(.play-group) td:nth-child(2){ grid-area:2 / 2 / 3 / 3; }
+  #songsTable tbody tr:has(.play-group) td:nth-child(3){ grid-area:2 / 3; }
+  #songsTable tbody tr:has(.play-group) td:nth-child(4){ display:block !important; grid-area:3 / 1 / 4 / 4; padding-top:8px; }
+  .play-group{ width:100%; }
+  .play-group .play-btn{ width:44px; height:44px; }
+
+
+  /* ----- アーティスト別 ----- */
+  #artistsTable :is(th,td){ font-size:16px; }
+  .artist-songs-row td{ padding-left:20px; }
+
+  /* ----- 配信一覧 ----- */
+  .card{ margin-bottom:14px; padding:14px 12px; }
+  .stream-title-row{ flex-direction:column; gap:8px; margin-bottom:6px; font-size:17px; }
+  .stream-date{ margin-bottom:10px; font-size:14px; }
+
+  .songs-toggle{ display:block; width:100%; min-height:44px; background:var(--box); }
+  .grid{ grid-template-columns:1fr; gap:0; margin-top:10px; border-top:1px solid var(--box-line-soft); }
+  .grid.closed{ display:none; }
+  .grid:empty{ display:none; }
+
+  .song-card{
+    display:grid;
+    grid-template-columns:24px 44px minmax(0,1fr);
+    align-items:center;
+    gap:0 10px;
+    min-height:0;
+    padding:8px 0;
+    background:none;
+    border:0;
+    border-bottom:1px solid var(--box-line-soft);
+    border-radius:0;
+  }
+  .song-card.highlight{ background:var(--main-soft); }
+  .song-card-head{ display:contents; }
+  .song-card .num{ grid-area:1 / 1 / 3 / 2; font-size:14px; text-align:center; }
+  .song-card .play-btn{ grid-area:1 / 2 / 3 / 3; width:44px; height:44px; }
+  .song-card-title{ grid-area:1 / 3; font-size:16px; line-height:1.35; word-break:normal; overflow-wrap:anywhere; }
+  .song-card-artist{ grid-area:2 / 3; font-size:13px; line-height:1.4; word-break:normal; overflow-wrap:anywhere; }
+
+  /* ----- 重なるもの ----- */
+  #modal{ padding:12px; }
+  .modal-content iframe{ height:auto; aspect-ratio:16/9; }
+  .modal-content button{ width:100%; min-height:44px; margin-top:8px; }
+  #toTop{ right:14px; bottom:74px; justify-content:center; width:48px; height:48px; padding:0; font-size:20px; }
+  #toTop span{ display:none; }
+}

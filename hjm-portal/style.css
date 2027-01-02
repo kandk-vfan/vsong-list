@@ -1,0 +1,226 @@
+/* ===== 色 ===== */
+:root {
+  --bg: #0f172a;
+  --main: #1e3a8a;
+  --main-light: #93c5fd;
+  --title-line: #1e40af;
+  --red: #dc2626;
+  --box: #f8fafc;
+  --line: #cbd5e1;
+  --line-strong: #94a3b8;
+  --text: #1f2937;
+  --sub: #5b6472;
+
+  /* カレンダーの種類ごとの色 */
+  --song: #dbeafe;
+  --game: #dcfce7;
+  --talk: #fef3c7;
+  --members: #e2e8f0;
+}
+
+/* ===== 全体 ===== */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: #e5e7eb; font: 16px/1.6 "LINE Seed JP", sans-serif; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 16px 12px 60px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1 {
+  display: inline-block; margin-bottom: 14px; padding: 8px 18px;
+  background: #fff; color: var(--text);
+  border: 2px solid #6b7280; border-bottom: 4px solid var(--title-line); border-radius: 14px;
+  font-size: clamp(20px, 5.2vw, 30px);
+}
+h2 { font-size: 21px; line-height: 1.4; }
+h3 { margin: 2px 0 4px; font-size: 18px; line-height: 1.45; overflow-wrap: anywhere; }
+.sub { font-size: 14px; color: var(--sub); }
+.info { display: inline-block; }
+.hidden { display: none !important; }
+.box { margin-bottom: 16px; padding: 16px; background: var(--box); color: var(--text); border-radius: 14px; }
+:is(button, a, summary, select):focus-visible { outline: 3px solid var(--main-light); outline-offset: 2px; }
+
+/* ===== タブ ===== */
+/* 1段目はカレンダーだけ、2段目に残りを並べる */
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+.tabs button:nth-child(2) { grid-column-start: 1; }
+.tabs button { min-height: 46px; padding: 8px 20px; background: var(--box); color: var(--text); border: 2px solid #6b7280; border-radius: 12px; font-weight: 700; }
+.tabs .on { background: var(--main); color: #fff; border-color: var(--main-light); }
+
+/* ===== ボタン ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 16px;
+  background: #fff; color: var(--main); border: 2px solid var(--main); border-radius: 10px;
+  font-weight: 700; text-decoration: none;
+}
+.btn.main { background: var(--main); color: #fff; }
+.btn.red { background: var(--red); color: #fff; border-color: var(--red); }
+.btn.members { flex-direction: column; padding: 7px 18px; background: var(--main); color: #fff; line-height: 1.35; }
+.btn.members small { font-size: 13px; font-weight: 400; }
+.locked-label { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: #e2e8f0; color: #475569; border-radius: 10px; font-weight: 700; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* ===== カレンダー ===== */
+.month { display: flex; align-items: center; justify-content: center; gap: 14px; }
+#monthSelect, #yearSelect {
+  min-height: 44px; padding: 4px 38px 4px 16px; appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231e3a8a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center / 12px;
+  color: var(--text); border: 2px solid var(--main); border-radius: 10px;
+  font: inherit; font-size: 20px; font-weight: 700; cursor: pointer;
+}
+.month button { width: 48px; height: 44px; background: #fff; color: var(--main); border: 2px solid var(--main); border-radius: 10px; }
+.month button:disabled { opacity: .25; cursor: default; }
+#monthCount { margin: 6px 0 10px; text-align: center; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.weekday { text-align: center; font-size: 13px; color: var(--sub); }
+.day {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  min-height: 92px; padding: 5px 1px;
+  background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+  font-size: 14px; line-height: 1.35; text-align: center;
+}
+.day .icon { font-size: 21px; line-height: 1.25; }
+.day strong { font-size: 13px; }
+.day small { max-width: 100%; font-size: 12px; line-height: 1.3; color: #374151; }
+.day .full-name, .day .short-name { display: block; padding: 0 4px; word-break: keep-all; overflow-wrap: anywhere; }
+.day .short-name { display: none; }
+.day.locked { background: color-mix(in srgb, var(--kind) 35%, #fff); border-style: dashed; color: #5b6472; }
+.day.locked .icon { opacity: .45; }
+.day.locked small { color: inherit; }
+#monthCount span { display: inline-block; }
+#lockedNote { margin-top: 10px; }
+.day.empty { background: none; color: #64748b; border-color: #e2e8f0; }
+.day.on { outline: 3px solid var(--main); outline-offset: -1px; }
+.song { --kind: var(--song); background: var(--kind); }
+.game { --kind: var(--game); background: var(--kind); }
+.talk { --kind: var(--talk); background: var(--kind); }
+.members-only { --kind: var(--members); background: var(--kind); }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 14px; font-weight: 700; }
+
+/* ===== 日付を押したときの画面 ===== */
+#dayDialog { width: calc(100% - 32px); max-width: 640px; max-height: 85vh; padding: 0; background: var(--box); color: var(--text); border: 0; border-radius: 16px; overflow-y: auto; overscroll-behavior: contain; }
+#dayDialog::backdrop { background: rgb(2 6 23 / .7); }
+body:has(#dayDialog[open]) { overflow: hidden; }
+.dialog-bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; padding: 10px 12px; background: var(--box); border-bottom: 1px solid var(--line); }
+.dialog-bar button { min-height: 44px; padding: 6px 14px; background: #fff; color: var(--main); border: 2px solid var(--line-strong); border-radius: 10px; font-weight: 700; }
+.dialog-bar button:disabled { opacity: .35; cursor: default; }
+#closeDialog { width: 48px; margin-left: auto; padding: 0; }
+.day-item { padding: 16px; }
+.day-item + .day-item { border-top: 1px solid var(--line); }
+
+/* ===== 1年のまとめ ===== */
+.bar-song { background: #3b82f6; }
+.bar-game { background: #22a559; }
+.bar-talk { background: #eab308; }
+.bar-short { background: #ec4899; }
+.bar-members-only { background: #64748b; }
+.year-total { margin: 14px 0 10px; text-align: center; font-weight: 700; }
+.year-total strong { margin-right: 4px; font-size: 44px; line-height: 1.1; }
+.year-total span { margin-left: 14px; color: var(--sub); font-weight: 400; }
+.year-kinds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.year-kinds li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.year-kinds i { width: 12px; height: 12px; border-radius: 3px; }
+.year-kinds b { margin-left: auto; font-size: 20px; }
+.year-months { margin-bottom: 10px; }
+.year-months button { display: grid; grid-template-columns: 42px minmax(0, 1fr) 34px; align-items: center; gap: 8px; width: 100%; min-height: 38px; padding: 0 4px; background: none; border: 0; border-radius: 8px; text-align: left; }
+.year-months button:disabled { color: #94a3b8; cursor: default; }
+.year-months .bar { display: flex; gap: 2px; height: 20px; border-radius: 4px; overflow: hidden; }
+.year-months b { text-align: right; }
+.record-total { margin: 2px 0 12px; color: var(--sub); }
+.record-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+.ranking, .played { margin: 0; padding: 0; list-style: none; }
+.ranking li, .played li { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.ranking b { width: 1.4em; font-size: 18px; color: var(--main); text-align: center; }
+.ranking span, .played span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ranking small { display: block; font-size: 13px; color: var(--sub); }
+.ranking em, .played em { font-style: normal; font-weight: 700; white-space: nowrap; }
+
+/* ===== 歌った曲 ===== */
+.songs { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+summary { min-height: 44px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+.songs ol { margin: 0; padding: 0 14px 12px 42px; columns: 2; column-gap: 42px; font-size: 15px; }
+.songs li { break-inside: avoid; padding: 4px 0; line-height: 1.45; overflow-wrap: anywhere; }
+.songs li::marker { font-size: 13px; color: var(--sub); }
+.songs small { display: block; font-size: 13px; color: var(--sub); }
+
+/* ===== 折りたたみの箱（歌枠・ゲーム） ===== */
+.fold { margin-bottom: 12px; background: var(--box); color: var(--text); border-radius: 14px; }
+.fold > summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "▼"; margin-left: auto; font-size: 11px; color: var(--sub); }
+.fold[open] > summary::after { content: "▲"; }
+.fold h2 { font-size: 18px; overflow-wrap: anywhere; }
+.fold > summary .sub { display: block; font-weight: 400; }
+.fold > summary .tag { margin-right: 6px; font-size: 13px; }
+.fold-body { padding: 0 16px 16px; }
+
+/* ===== ゲームの配信一覧 ===== */
+.episode {
+  display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  min-height: 56px; padding: 7px 4px; border-bottom: 1px solid var(--line); text-decoration: none;
+}
+.episode b { font-size: 17px; }
+.episode .note { display: block; line-height: 1.45; }
+.episode .play { justify-self: end; color: #b91c1c; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.episode.locked .play { color: var(--sub); }
+.episode .play.lock { color: var(--main); }
+
+/* ===== 配信のカード ===== */
+.list { display: grid; gap: 12px; }
+.list-head { margin-bottom: 14px; }
+.card { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: start; gap: 4px 16px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+/* ショートは縦長なので、サムネイルも縦長に切り取る */
+.card.short-card { grid-template-columns: 120px minmax(0, 1fr); }
+.card.short-card img { aspect-ratio: 9 / 16; }
+.card.no-image { grid-template-columns: 1fr; }
+.card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+.card .wide { grid-column: 1 / -1; }
+.reason { margin-top: 4px; font-size: 14px; font-weight: 700; color: #14532d; }
+
+/* ===== 歌枠 ===== */
+.song-list-box { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+fieldset { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
+legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; }
+.chips input { position: absolute; inset: 0; opacity: 0; }
+.chips span { display: flex; align-items: center; min-height: 42px; padding: 6px 14px; background: #fff; border: 2px solid var(--line-strong); border-radius: 99px; font-size: 15px; cursor: pointer; }
+.chips input:checked + span { background: var(--main); color: #fff; border-color: var(--main); font-weight: 700; }
+.chips input:focus-visible + span { outline: 3px solid var(--main-light); }
+#moreArtists { width: 100%; max-width: 340px; min-height: 44px; margin-top: 10px; padding: 6px 10px; background: #fff; color: var(--text); border: 2px solid var(--line-strong); border-radius: 10px; font: inherit; }
+#quizResult { margin-top: 16px; }
+
+/* ===== 雑談 ===== */
+.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: calc(50% - 4px); margin-bottom: 14px; padding: 4px; background: #334155; border-radius: 12px; }
+.switch button { min-height: 46px; background: none; color: #e5e7eb; border: 0; border-radius: 9px; }
+.switch .on { background: #fff; color: var(--text); font-weight: 700; }
+.sort { display: flex; gap: 6px; margin-bottom: 12px; }
+.sort button { min-height: 42px; padding: 6px 16px; background: #fff; border: 2px solid var(--line-strong); border-radius: 10px; }
+.sort .on { background: var(--main); color: #fff; border-color: var(--main); font-weight: 700; }
+
+/* ===== スマホ ===== */
+@media (max-width: 600px) {
+  .switch { width: auto; }
+  .tabs { gap: 6px; }
+  .tabs button { padding: 6px 4px; font-size: 15px; white-space: nowrap; }
+  .box { padding: 14px 10px; }
+  .calendar-grid { gap: 2px; }
+  .day { min-height: 86px; }
+  .day strong { font-size: clamp(10.5px, 3vw, 13px); }
+  .day small { font-size: clamp(10px, 2.8vw, 12px);}
+  .day .full-name, .day .short-name { padding: 0; }
+  .day .full-name.has-short { display: none; }
+  .day .short-name { display: block; }
+  .day .long-word { font-size: .84em; letter-spacing: -.03em; }
+  #dayDialog { width: 100%; max-width: none; max-height: 80vh; margin: auto 0 0; padding-bottom: env(safe-area-inset-bottom); border-radius: 18px 18px 0 0; }
+  .year-kinds { grid-template-columns: 1fr 1fr; }
+  .year-kinds li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .record-columns { grid-template-columns: 1fr; }
+  .songs ol { columns: 1; }
+  .card { grid-template-columns: 116px minmax(0, 1fr); gap: 4px 10px; padding: 10px; }
+  .card.short-card { grid-template-columns: 96px minmax(0, 1fr); }
+  .card.no-image { grid-template-columns: 1fr; }
+  .card h3 { font-size: 16px; }
+  .fold-body { padding: 0 10px 14px; }
+  .episode { grid-template-columns: 56px minmax(0, 1fr) auto; }
+}

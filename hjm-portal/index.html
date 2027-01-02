@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hajime 配信ポータル</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5/700.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="drink.svg">
+<meta property="og:title" content="🦊 hajime 配信ポータル 🍺">
+<meta property="og:description" content="歌枠・ゲーム・雑談の配信をまとめたページ">
+<meta property="og:url" content="https://list.kandk-vsongs.work/hjm-portal/">
+<meta property="og:type" content="website">
+</head>
+<body>
+<div class="wrap">
+  <h1>🦊 hajime 配信ポータル 🍺</h1>
+
+  <nav class="tabs">
+    <button data-tab="calendar" class="on">カレンダー</button>
+    <button data-tab="song">歌枠</button>
+    <button data-tab="game">ゲーム</button>
+    <button data-tab="talk">雑談</button>
+    <button data-tab="short">ショート</button>
+  </nav>
+
+  <p id="message" class="box">読み込み中…</p>
+
+  <main id="main" class="hidden">
+
+    <!-- カレンダー -->
+    <section id="calendar">
+      <div class="switch">
+        <button data-view="month">月ごと</button>
+        <button data-view="year">1年のまとめ</button>
+      </div>
+
+      <div id="yearView" class="hidden">
+        <div class="box">
+          <div class="month">
+            <button id="prevYear" aria-label="前の年">◀</button>
+            <select id="yearSelect" aria-label="表示する年"></select>
+            <button id="nextYear" aria-label="次の年">▶</button>
+          </div>
+          <div id="yearSummary"></div>
+        </div>
+        <div id="yearRecords"></div>
+      </div>
+
+      <div class="box" id="monthView">
+        <div class="month">
+          <button id="prevMonth" aria-label="前の月">◀</button>
+          <select id="monthSelect" aria-label="表示する月"></select>
+          <button id="nextMonth" aria-label="次の月">▶</button>
+        </div>
+        <div class="sub" id="monthCount"></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <p class="sub hidden" id="lockedNote">色の薄い日は、今は見られない配信です</p>
+      </div>
+
+      <!-- 日付を押したときに出る画面（スマホは下から、PCは中央） -->
+      <dialog id="dayDialog" aria-label="配信の詳細">
+        <div class="dialog-bar">
+          <button id="prevDay">◀ 前の配信</button>
+          <button id="nextDay">次の配信 ▶</button>
+          <button id="closeDialog" aria-label="閉じる">✕</button>
+        </div>
+        <div id="dayDetail"></div>
+      </dialog>
+    </section>
+
+    <!-- 歌枠 -->
+    <section id="song" class="hidden">
+      <div class="box song-list-box">
+        <div>
+          <h2>歌リスト</h2>
+          <span class="sub" id="songTotal"></span>
+        </div>
+        <a class="btn main" href="../hjm/" target="_blank" rel="noopener">曲名やアーティストで探す ↗</a>
+      </div>
+
+      <details class="fold">
+        <summary><div><h2>おすすめの歌枠を探す</h2><span class="sub">質問に答えると3枠選びます</span></div></summary>
+        <div class="fold-body">
+          <form id="quiz">
+            <fieldset>
+              <legend>1. どのくらい見る？</legend>
+              <div class="chips">
+                <label><input type="radio" name="length" value="short"><span>1時間半くらいまで</span></label>
+                <label><input type="radio" name="length" value="middle"><span>2時間くらい</span></label>
+                <label><input type="radio" name="length" value="long"><span>もっと長く</span></label>
+                <label><input type="radio" name="length" value="" checked><span>おまかせ</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. どんな曲が聴きたい？</legend>
+              <div class="chips">
+                <label><input type="radio" name="mood" value="often"><span>よく歌う曲</span></label>
+                <label><input type="radio" name="mood" value="rare"><span>たまに歌う曲</span></label>
+                <label><input type="radio" name="mood" value="guitar"><span>弾き語り</span></label>
+                <label><input type="radio" name="mood" value="" checked><span>おまかせ</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>3. 好きなアーティストは？（いくつでも）</legend>
+              <div class="chips" id="artistChips"></div>
+              <select id="moreArtists" aria-label="その他のアーティスト">
+                <option value="">その他のアーティストから選ぶ</option>
+              </select>
+            </fieldset>
+            <button class="btn main">おすすめを見る</button>
+          </form>
+          <div id="quizResult" aria-live="polite"></div>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary><div><h2>ランダムで3枠</h2><span class="sub">過去の歌枠から選びます</span></div></summary>
+        <div class="fold-body">
+          <p class="list-head"><button class="btn" id="reroll">選び直す</button></p>
+          <div class="list" id="randomList"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ゲーム -->
+    <section id="game" class="hidden"></section>
+
+    <!-- 雑談 -->
+    <section id="talk" class="hidden">
+      <div class="switch">
+        <button data-talk="public">公開</button>
+        <button data-talk="members">🔒 メンバー限定</button>
+      </div>
+      <div class="box">
+        <p class="list-head"><a class="btn red" id="talkPlaylist" target="_blank" rel="noopener">▶ 再生リストで見る</a></p>
+        <div class="sort">
+          <button data-sort="new">新しい順</button>
+          <button data-sort="old">古い順</button>
+        </div>
+        <div class="list" id="talkList"></div>
+      </div>
+    </section>
+
+    <!-- ショート動画 -->
+    <section id="short" class="hidden">
+      <div class="box">
+        <p class="list-head"><a class="btn red" id="shortPlaylist" target="_blank" rel="noopener">▶ 再生リストで見る</a></p>
+        <div class="sort">
+          <button data-short-sort="new">新しい順</button>
+          <button data-short-sort="old">古い順</button>
+        </div>
+        <div class="list" id="shortList"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
