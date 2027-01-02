@@ -2050,7 +2050,7 @@ video: https://www.youtube.com/watch?v=Sua1soXqEps
 1:53:38 燈 / 崎山蒼志
 2:01:14 アポリア / ヨルシカ
 2:08:26 泡沫花火 / 神はサイコロを振らない
-2:17:40 心拍数#0822 / 蝶々P
+2:17:40 心拍数♯0822 / 蝶々P
 
 video: https://www.youtube.com/watch?v=EVbQXOExHDA
 
@@ -4872,7 +4872,7 @@ video: https://www.youtube.com/watch?v=A5_0-TJcwx8
 
 video: https://www.youtube.com/watch?v=uwPohqny1tM
 
-0:08:47 心拍数#0822 / 蝶々P
+0:08:47 心拍数♯0822 / 蝶々P
 0:24:28 Happy Birthday to you you / YUI
 0:34:30 LIFE / YUI
 0:54:13 祝日天国 / 35.7
