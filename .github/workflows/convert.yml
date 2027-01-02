@@ -2,8 +2,11 @@ name: convert txt to json
 
 on:
   push:
+    branches:
+      - hjm-portal
     paths:
-      - "songs.txt"
+      - "streams.txt"
+      - "convert.js"
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -32,6 +35,6 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add data.json
+          git add portal.json
           git commit -m "auto update json" || echo "no changes"
           git push
