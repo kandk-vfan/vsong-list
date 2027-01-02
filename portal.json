@@ -1071,7 +1071,26 @@
     }
   },
   "shorts": {
-    "playlist": "",
-    "streams": []
+    "playlist": "https://www.youtube.com/playlist?list=UUSHeKkP16XdaalU0Xn6il_mhw",
+    "streams": [
+      {
+        "videoId": "u4fdgdmdaMI",
+        "title": "スーパーステッカーのお礼をしたかったのに直接的な言葉でお礼をしてしまうVtuber🦊 #vtuber #切り抜き #shorts",
+        "date": "2026-03-12T14:37:08Z",
+        "seconds": 33,
+        "note": "",
+        "members": false,
+        "gone": false
+      },
+      {
+        "videoId": "5qOJDX86BeE",
+        "title": "【#ポケモンレジェンズza】 どうしてもカラスバさんの靡く服が気になるVtuber🦊 #vtuber #切り抜き #shorts",
+        "date": "2026-04-17T12:51:30Z",
+        "seconds": 59,
+        "note": "",
+        "members": false,
+        "gone": false
+      }
+    ]
   }
 }
