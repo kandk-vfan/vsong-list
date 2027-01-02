@@ -358,7 +358,7 @@ video: https://www.youtube.com/watch?v=ZOe5YzqyId4
 
 video: https://www.youtube.com/watch?v=FXKo3_o6vrI
 
-0:06:43-0:12:16 ray -livetune cover- (Presented by BUMP OF CHICKEN） / livetune
+0:06:43-0:12:16 ray -livetune cover- (Presented by BUMP OF CHICKEN) / livetune
 0:14:37-0:19:55 C.h.a.o.s.m.y.t.h. / ONE OK ROCK
 0:21:33-0:25:13 CHE.R.RY / YUI
 0:28:40-0:33:24 少女レイ / みきとP
@@ -436,7 +436,7 @@ video: https://www.youtube.com/watch?v=_TuFKQGkTNk
 0:03:09-0:06:25 だいじょばない / Perfume
 0:09:04-0:12:58 あぶく / ヨルシカ
 0:14:52-0:19:31 あなた / 宇多田ヒカル
-0:21:31-0:25:26 ミスター･ブルースカイ / マカロニえんぴつ
+0:21:31-0:25:26 ミスター・ブルースカイ / マカロニえんぴつ
 0:29:11-0:32:51 ミッドナイト・リフレクション / NOMELON NOLEMON
 0:35:38-0:38:43 MONOCHROME / 水槽
 0:41:22-0:44:47 Night Diver / 三浦春馬
@@ -773,7 +773,7 @@ video: https://www.youtube.com/watch?v=iY7KqbbeLJM
 
 video: https://www.youtube.com/watch?v=YALcGP44EV8
 
-0:03:58-0:07:54 ミスター･ブルースカイ / マカロニえんぴつ
+0:03:58-0:07:54 ミスター・ブルースカイ / マカロニえんぴつ
 0:09:34-0:12:52 インドア系ならトラックメイカー / Yunomi & nicamoq
 0:14:07-0:16:34 ダーリン / 須田景凪
 0:18:58-0:23:49 手をつなごう / 絢香
@@ -1229,7 +1229,7 @@ video: https://www.youtube.com/watch?v=6-uWdmliiY0
 0:48:47-0:53:03 私が明日死ぬなら / キタニタツヤ
 0:56:58-1:00:24 夜行 / ヨルシカ
 1:03:17-1:06:29 いらないもの / キタニタツヤ✕なとり
-1:08:40-1:12:36 ミスター･ブルースカイ / マカロニえんぴつ
+1:08:40-1:12:36 ミスター・ブルースカイ / マカロニえんぴつ
 1:13:51-1:17:16 Night Diver / 三浦春馬
 1:19:16-1:21:40 チョコレートミルク / あぷえら
 1:23:17-1:27:06 おしゃかしゃま / RADWIMPS
@@ -1295,7 +1295,7 @@ video: https://www.youtube.com/watch?v=SLbq1l3xv5A
 0:22:14 Caffeine / 秋山黄色
 0:29:55 人間みたいね / キタニタツヤ
 0:35:49 ナイトルール / 煮ル果実
-0:42:50 ミスター･ブルースカイ / マカロニえんぴつ
+0:42:50 ミスター・ブルースカイ / マカロニえんぴつ
 0:48:32 CH4NGE / Giga
 0:53:32 Ghost of a smile / EGOIST
 1:02:20 JANE DOE / 米津玄師・宇多田ヒカル
@@ -1965,7 +1965,7 @@ video: https://www.youtube.com/watch?v=OUHxc46DDcg
 0:13:17 ソラニン / ASIAN KUNG-FU GENERATION
 0:20:01 LADY / 米津玄師
 0:25:10 RPG / School Food Punishment
-0:31:06 ミスター･ブルースカイ / マカロニえんぴつ
+0:31:06 ミスター・ブルースカイ / マカロニえんぴつ
 0:37:05 神様はじめました / ハナエ
 0:42:30 旅の途中 / 清浦夏実
 0:48:55 舞風 / 吉岡亜衣加
@@ -2362,7 +2362,7 @@ video: https://www.youtube.com/watch?v=w62MuzXcLDs
 
 0:04:22 彗星ハネムーン / ナユタン星人
 0:10:23 惑星ループ / Eve
-0:16:58 ミスター･ブルースカイ / マカロニえんぴつ
+0:16:58 ミスター・ブルースカイ / マカロニえんぴつ
 0:23:17 キタカゼ / SIX LOUNGE
 0:28:39 デジタルラブ / WurtS feat. 星街すいせい
 0:33:21 「僕は...」 / あたらよ
@@ -2706,7 +2706,7 @@ video: https://www.youtube.com/watch?v=b95aczWSvgE
 0:52:03-0:55:00 水流のロック / 日食なつこ
 0:56:58-1:02:15 スノースマイル / BUMP OF CHICKEN
 1:04:50-1:08:47 ズルい幻 / めいちゃん
-1:16:45-1:20:41 ミスター･ブルースカイ / マカロニえんぴつ
+1:16:45-1:20:41 ミスター・ブルースカイ / マカロニえんぴつ
 1:24:52-1:28:21 ポケッターリ モンスターリ / 太田衣美
 1:30:40-1:32:54 ます。 / RADWIMPS
 1:35:30-1:39:13 雪唄 - yukiuta / Myuk
@@ -2746,7 +2746,7 @@ video: https://www.youtube.com/watch?v=dOtxvrd_c3A
 0:05:20-0:10:05 長い間 / Kiroro
 0:12:15-0:16:07 あの娘シークレット / Eve
 0:18:47-0:22:58 Little Bouquet / Aimer
-0:25:03-0:28:59 ミスター･ブルースカイ / マカロニえんぴつ
+0:25:03-0:28:59 ミスター・ブルースカイ / マカロニえんぴつ
 0:30:43-0:35:41 Feel so good / supercell
 0:37:12-0:40:27 HACK / Shuta Sueyoshi
 0:42:18-0:46:34 秒針を噛む / ずっと真夜中でいいのに。
@@ -2911,7 +2911,7 @@ video: https://www.youtube.com/watch?v=p5alPha_F-s
 0:04:21-0:07:44 Ｗ●ＲＫ / MILLENNIUM PARADE × 椎名林檎
 0:10:46-0:14:48 Caffeine / 秋山黄色
 0:17:06-0:21:32 悲しみがとまらない / 杏里
-0:24:07-0:28:02 ミスター･ブルースカイ / マカロニえんぴつ
+0:24:07-0:28:02 ミスター・ブルースカイ / マカロニえんぴつ
 0:29:46-0:36:31 いきのこり●ぼくら / 青葉市子
 0:39:35-0:43:03 LADY / 米津玄師
 0:48:01-0:53:33 灰色と青 / 米津玄師(+菅田将暉)
@@ -3532,7 +3532,7 @@ video: https://www.youtube.com/watch?v=ScOq0olKsgA
 video: https://www.youtube.com/watch?v=28p-CP3clNA
 
 0:04:45 名前のない怪物 / EGOIST
-0:14:59 ミスター･ブルースカイ / マカロニえんぴつ
+0:14:59 ミスター・ブルースカイ / マカロニえんぴつ
 0:20:44 普通 / Conton Candy
 0:26:33 フレンジャー / 大塚愛
 0:32:45 フューチャー・イヴ / sasakure.UK
@@ -3689,7 +3689,7 @@ video: https://www.youtube.com/watch?v=g7QTql1I0G8
 
 0:06:05 キタカゼ / SIX LOUNGE
 0:13:46 ray / BUMP OF CHICKEN
-0:23:51 ミスター･ブルースカイ / マカロニえんぴつ
+0:23:51 ミスター・ブルースカイ / マカロニえんぴつ
 0:30:47 浴槽とネオンテトラ / REISAI
 0:43:46 6/11 / におP
 0:49:44 女狐 / ロス
@@ -4049,7 +4049,7 @@ video: https://www.youtube.com/watch?v=Q14V7HOpdVs
 video: https://www.youtube.com/watch?v=tRDd_8q33YM
 
 0:06:43 神様はじめました / ハナエ
-0:13:52 ミスター･ブルースカイ / マカロニえんぴつ
+0:13:52 ミスター・ブルースカイ / マカロニえんぴつ
 0:22:16 愛を教えてくれた君へ / Qaijff
 0:30:56 アタシのドレス / ねぐせ。
 0:37:06 LADY / 米津玄師
@@ -4092,7 +4092,7 @@ video: https://www.youtube.com/watch?v=y_Zw01DQShE
 
 video: https://www.youtube.com/watch?v=lYBPVl8FIw4
 
-0:07:08 ミスター･ブルースカイ / マカロニえんぴつ
+0:07:08 ミスター・ブルースカイ / マカロニえんぴつ
 0:14:45 more than words / 羊文学
 0:22:14 永遠のブルー / 羊文学
 0:30:41 アイデンティティ / サカナクション
@@ -4242,7 +4242,7 @@ video: https://www.youtube.com/watch?v=KAT0zGOLXaM
 video: https://www.youtube.com/watch?v=7q4K4RthGRg
 
 0:10:04 強火 / 女王蜂
-0:17:43 ミスター･ブルースカイ / マカロニえんぴつ
+0:17:43 ミスター・ブルースカイ / マカロニえんぴつ
 0:25:26 RPG / School Food Punishment
 0:32:39 LOVE & TRUTH / YUI
 0:41:23 Umbrella / YUI
@@ -4284,7 +4284,7 @@ video: https://www.youtube.com/watch?v=ie4LTKtbJ_E
 
 video: https://www.youtube.com/watch?v=CMfbHd1AUt8
 
-0:07:37 ミスター･ブルースカイ / マカロニえんぴつ
+0:07:37 ミスター・ブルースカイ / マカロニえんぴつ
 0:17:14 Little Bouquet / Aimer
 0:25:47 彗星になれたなら / はるまきごはん
 0:31:20 浴槽とネオンテトラ / REISAI
