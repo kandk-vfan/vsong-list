@@ -1,5 +1,5 @@
 game: 都市伝説解体センター
-short: 都市伝説
+short: 都市伝説解体センター
 playlist: https://www.youtube.com/playlist?list=PLAWWXoa1VQVc
 label: プレイ中
 
@@ -17,7 +17,7 @@ https://www.youtube.com/watch?v=ZVBQ-uHjp0g
 
 
 game: LOST JUDGMENT：裁かれざる記憶
-short: ロスジャ
+short: LOST JUDGMENT
 playlist: https://www.youtube.com/playlist?list=PLW-IWCf4M6_g
 
 https://www.youtube.com/watch?v=i6KBIq7kqLg
@@ -41,7 +41,7 @@ https://www.youtube.com/watch?v=UI8L5L8jEXs
 
 
 game: パラノマサイト FILE23 本所七不思議
-short: パラノマ
+short: パラノマサイト FILE23
 playlist: https://www.youtube.com/playlist?list=PLS4l2t5HNjQA
 
 https://www.youtube.com/watch?v=sk5FGalqT98
@@ -59,7 +59,7 @@ https://www.youtube.com/watch?v=5XJWoQlbxqk
 
 
 game: コーヒートーク
-short: コーヒー
+short: コーヒートーク
 playlist: https://www.youtube.com/playlist?list=PLpPKQZXTxnpOuE5nv9uF4SUBd2dGBEJop
 
 https://www.youtube.com/watch?v=rCjtV_91QXI
@@ -70,14 +70,14 @@ https://www.youtube.com/watch?v=se9v4bsq0No
 
 
 game: ぽこあポケモン
-short: ぽこあ
+short: ぽこあポケモン
 playlist: https://www.youtube.com/playlist?list=PLpPKQZXTxnpONjfbWDDEVFkfYfoL-PXjN
 
 https://www.youtube.com/watch?v=pv1tQa1QfRg
 
 
 game: ムーンレスムーン
-short: ムーン
+short: ムーンレスムーン
 playlist: https://www.youtube.com/playlist?list=PLpPKQZXTxnpNvqzBTIsoQkcEtAl3QQtib
 
 https://www.youtube.com/watch?v=dCiJQG_t23Y
@@ -85,14 +85,14 @@ https://www.youtube.com/watch?v=NxUZJtNPnSI
 
 
 game: 南国バカンス島
-short: 南国
+short: 南国バカンス島
 
 https://www.youtube.com/watch?v=bpIjWLsak8E
 https://www.youtube.com/watch?v=vWMptsp2FwE
 
 
 game: Pokémon LEGENDS Z-A
-short: Z-A
+short: Pokémon LEGENDS Z-A
 playlist: https://www.youtube.com/playlist?list=PLpPKQZXTxnpP6nVmfS25C7DOIFjkAUmni
 
 https://www.youtube.com/watch?v=ix4LJIi9RTY
@@ -120,7 +120,7 @@ https://www.youtube.com/watch?v=ttlnWVTivfU
 
 
 game: ガールズメイドプディング
-short: ガールズ
+short: ガールズメイドプディング
 playlist: https://www.youtube.com/playlist?list=PLpPKQZXTxnpOFb7Dsjh7wWMDNcl74YtUI
 
 https://www.youtube.com/watch?v=W6cHTchelj8
@@ -136,7 +136,7 @@ https://www.youtube.com/watch?v=jCRvjhQbVmc
 
 
 game: リトルナイトメア
-short: リトナイ
+short: リトルナイトメア
 playlist: https://www.youtube.com/playlist?list=PLpPKQZXTxnpNx1GjKlFPEww6lbvgedZVe
 
 https://www.youtube.com/watch?v=XTsLZxbrZLw
@@ -146,7 +146,7 @@ https://www.youtube.com/watch?v=OkiN100a0FA
 
 
 game: 牧場物語 Let's！風のグランドバザール
-short: 牧場物語
+short: 牧場物語 Let's！風のグランドバザール
 
 https://www.youtube.com/watch?v=lwl5UpkNh1I
 https://www.youtube.com/watch?v=46KrujermaM
@@ -163,14 +163,14 @@ https://www.youtube.com/watch?v=7FMaHDiOgU0
 
 
 game: 未解決事件は終わらせないといけないから
-short: 未解決
+short: 未解決事件は終わらせないといけないから
 
 https://www.youtube.com/watch?v=luEfMd42luM
 https://www.youtube.com/watch?v=sg1L1c7XhnQ
 
 
 game: アクアリウムは踊らない
-short: アクおど
+short: アクアリウムは踊らない
 
 https://www.youtube.com/watch?v=nDke4QTwcko
 https://www.youtube.com/watch?v=k-NspG3zm84
