@@ -7,6 +7,7 @@ const KINDS = {
   song: { icon: "🎤", label: "歌枠", className: "song" },
   game: { icon: "🎮", label: "ゲーム", className: "game" },
   talk: { icon: "💬", label: "雑談", className: "talk" },
+  short: { icon: "📱", label: "ショート", className: "short" },
   members: { icon: "🔒", label: "メン限", className: "members-only" }
 };
 // 今は見られない配信の表示（歌リストと同じ言い方）
@@ -23,10 +24,16 @@ const escapeHtml = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCode
 // 「・」でつなぐ。途中で改行されるときは、項目の切れ目で折り返す
 const joinInfo = items => items.filter(Boolean)
   .map((item, index, all) => `<span class="info">${item}${index < all.length - 1 ? "・" : ""}</span>`).join("");
-// 漢字・ひらがな・カタカナの切れ目で折り返せるようにする
-const softBreak = text => escapeHtml(text)
-  .replace(/([^ァ-ヶー])(?=[ァ-ヶ])|([ぁ-んァ-ヶー])(?=[一-龠])/g, "$&<wbr>");
+// 漢字・ひらがな・カタカナの切れ目と「（」の前で折り返せるようにする。
+// 長い英単語は途中で切れないので、スマホで少し小さくするための印を付ける
+const softBreak = text => text
+  .split(/([A-Za-zÀ-ÿ]{7,})/)
+  .map((part, index) => index % 2
+    ? `<span class="long-word">${escapeHtml(part)}</span>`
+    : escapeHtml(part).replace(/([^ァ-ヶー])(?=[ァ-ヶ])|([ぁ-んァ-ヶー])(?=[一-龠])|.(?=（)/g, "$&<wbr>"))
+  .join("");
 const videoUrl = videoId => `https://www.youtube.com/watch?v=${videoId}`;
+const shortUrl = videoId => `https://www.youtube.com/shorts/${videoId}`;
 
 // 読みの順に並べる（歌リストと同じ決め方）
 let yomiMap = {};
@@ -59,6 +66,7 @@ function formatMinutes(minutes) {
 function formatLength(stream) {
   if (!stream.seconds) return "";
   const minutes = Math.floor(stream.seconds / 60);
+  if (stream.kind === "short") return minutes ? `${minutes}分${stream.seconds % 60}秒` : `${stream.seconds}秒`;
   return stream.kind === "song" ? `約${formatMinutes(Math.round(minutes / 10) * 10)}` : formatMinutes(minutes);
 }
 
@@ -80,10 +88,10 @@ const watchButton = stream => isLocked(stream)
   ? `<span class="locked-label">🔒 ${LOCKED_LABELS[stream.status]}</span>`
   : stream.members
   ? `<a class="btn members" href="${videoUrl(stream.videoId)}" ${NEW_TAB}>▶ YouTubeで見る<small>🔒 メンバー限定</small></a>`
-  : `<a class="btn red" href="${videoUrl(stream.videoId)}" ${NEW_TAB}>▶ YouTubeで見る</a>`;
+  : `<a class="btn red" href="${stream.kind === "short" ? shortUrl(stream.videoId) : videoUrl(stream.videoId)}" ${NEW_TAB}>▶ YouTubeで見る</a>`;
 
 const thumbnail = stream => isLocked(stream) ? "" :
-  `<a href="${videoUrl(stream.videoId)}" ${NEW_TAB} tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/${stream.videoId}/mqdefault.jpg" alt="" loading="lazy"></a>`;
+  `<a href="${stream.kind === "short" ? shortUrl(stream.videoId) : videoUrl(stream.videoId)}" ${NEW_TAB} tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/${stream.videoId}/mqdefault.jpg" alt="" loading="lazy"></a>`;
 
 const songList = songs => `
   <details class="songs">
@@ -156,10 +164,10 @@ function buildGames(games) {
   }));
 }
 
-const buildTalk = group => ({
+const buildVideos = (group, kind) => ({
   playlist: group.playlist,
   streams: group.streams.map(stream => ({
-    ...stream, kind: "talk", status: portalStatus(stream), title: cleanTitle(stream.title)
+    ...stream, kind, status: portalStatus(stream), title: cleanTitle(stream.title)
   }))
 });
 
@@ -167,7 +175,8 @@ const buildTalk = group => ({
 // ゲーム以外のメン限は「メン限」として見せる
 const displayKind = stream => KINDS[stream.members && stream.kind !== "game" ? "members" : stream.kind];
 
-function setupCalendar(allStreams) {
+// ショートはカレンダーには出さず、「1年のまとめ」にだけ入れる
+function setupCalendar(allStreams, shortStreams) {
   const dialog = $("#dayDialog");
   const days = new Map();
   allStreams.forEach(stream => {
@@ -207,7 +216,7 @@ function setupCalendar(allStreams) {
     const fullName = stream.game.title.split(/[：:]/)[0];
     // short（略称）があれば、スマホではそちらを出す。なければ正式名を折り返して出す
     const short = stream.game.short;
-    return `<span class="full-name${short ? " has-short" : ""}">${softBreak(fullName)}</span>${short ? `<span class="short-name">${escapeHtml(short)}</span>` : ""}#${stream.number}`;
+    return `<span class="full-name${short ? " has-short" : ""}">${softBreak(fullName)}</span>${short ? `<span class="short-name">${softBreak(short)}</span>` : ""}#${stream.number}`;
   };
 
   function renderMonth() {
@@ -234,9 +243,9 @@ function setupCalendar(allStreams) {
 
     $("#calendarGrid").innerHTML = html;
     $("#monthSelect").value = currentMonth;
-    $("#monthCount").textContent = Object.values(KINDS)
+    $("#monthCount").innerHTML = Object.values(KINDS)
       .filter(kind => counts.has(kind))
-      .map(kind => `${kind.icon}${kind.label} ${counts.get(kind)}`)
+      .map(kind => `<span>${kind.icon}${kind.label} ${counts.get(kind)}</span>`)
       .join("　") || "この月の配信はありません";
     $("#lockedNote").classList.toggle("hidden", !$(".day.locked"));
     $("#prevMonth").disabled = currentMonth <= firstMonth;
@@ -295,7 +304,7 @@ function setupCalendar(allStreams) {
   $("#monthSelect").addEventListener("change", event => moveTo(Number(event.target.value)));
   renderMonth();
 
-  setupYear(allStreams, month => { moveTo(month); showView("month"); });
+  setupYear([...allStreams, ...shortStreams], month => { moveTo(Math.min(Math.max(month, firstMonth), lastMonth)); showView("month"); });
 }
 
 // ===== 1年のまとめ =====
@@ -338,11 +347,11 @@ function setupYear(allStreams, openMonth) {
     $("#prevYear").disabled = index === years.length - 1;
     $("#nextYear").disabled = index === 0;
     $("#yearSummary").innerHTML = `
-      <p class="year-total"><strong>${streams.length}</strong>配信<span>合計 約${hours.toLocaleString()}時間</span></p>
+      <p class="year-total"><strong>${streams.length}</strong>本<span>合計 約${hours.toLocaleString()}時間</span></p>
       <ul class="year-kinds">${kinds.map(kind => `
         <li><i class="bar-${kind.className}"></i>${kind.icon} ${kind.label}<b>${countOf(streams, kind)}</b></li>`).join("")}</ul>
       <div class="year-months">${months.map((list, i) => `
-        <button data-month="${year * 12 + i}" ${list.length ? "" : "disabled"} aria-label="${i + 1}月 ${list.length}配信">
+        <button data-month="${year * 12 + i}" ${list.length ? "" : "disabled"} aria-label="${i + 1}月 ${list.length}本">
           <span>${i + 1}月</span>
           <span class="bar" style="width:${list.length / max * 100}%">${kinds.map(kind => {
             const count = countOf(list, kind);
@@ -350,7 +359,7 @@ function setupYear(allStreams, openMonth) {
           }).join("")}</span>
           <b>${list.length || ""}</b>
         </button>`).join("")}</div>
-      <p class="sub">月を押すと、その月のカレンダーが開きます。非公開/削除になった配信も数えています。</p>`;
+      <p class="sub">月を押すと、その月のカレンダーが開きます（ショートはカレンダーには出ません）。非公開/削除になった配信も数えています。</p>`;
 
     const songs = streams.flatMap(stream => stream.songs || []);
     const songRanking = ranking(songs.map(song => `${song.title}\n${song.artist}`), name => getYomi(...name.split("\n")));
@@ -557,35 +566,47 @@ function openGame(videoId) {
   target.scrollIntoView();
 }
 
-// ===== 雑談 =====
+// ===== 雑談・ショート =====
+// 再生リストのボタンと、日付順のカードを出す
+function renderVideoList(name, { playlist, streams }, sort) {
+  const sorted = [...streams].sort((a, b) => new Date(b.date) - new Date(a.date));
+  if (sort === "old") sorted.reverse();
+
+  $(`#${name}Playlist`).parentElement.classList.toggle("hidden", !playlist);
+  $(`#${name}Playlist`).href = playlist;
+  $(`#${name}List`).innerHTML = sorted.map(stream => `
+    <div class="card${stream.kind === "short" ? " short-card" : ""}${isLocked(stream) ? " no-image" : ""}">
+      ${thumbnail(stream)}
+      <div>
+        <span class="sub">${joinInfo([formatDate(stream.date), formatLength(stream)])}</span>
+        <h3>${escapeHtml(stream.title)}</h3>
+        ${stream.note ? `<p>${escapeHtml(stream.note)}</p>` : ""}
+        <div class="buttons">${watchButton(stream)}</div>
+      </div>
+    </div>`).join("") || "<p>まだありません</p>";
+}
+
 function setupTalk(talk) {
   let group = "public";
   let sort = "new";
 
   function render() {
-    const { playlist, streams } = talk[group];
-    const sorted = [...streams].sort((a, b) => new Date(b.date) - new Date(a.date));
-    if (sort === "old") sorted.reverse();
-
-    $("#talkPlaylist").parentElement.classList.toggle("hidden", !playlist);
-    $("#talkPlaylist").href = playlist;
-    $("#talkList").innerHTML = sorted.map(stream => `
-      <div class="card${isLocked(stream) ? " no-image" : ""}">
-        ${thumbnail(stream)}
-        <div>
-          <span class="sub">${joinInfo([formatDate(stream.date), formatLength(stream)])}</span>
-          <h3>${escapeHtml(stream.title)}</h3>
-          ${stream.note ? `<p>${escapeHtml(stream.note)}</p>` : ""}
-          <div class="buttons">${watchButton(stream)}</div>
-        </div>
-      </div>`).join("") || "<p>まだ配信がありません</p>";
+    renderVideoList("talk", talk[group], sort);
     markSelected("[data-talk]", button => button.dataset.talk === group);
     markSelected("[data-sort]", button => button.dataset.sort === sort);
   }
-
   $$("[data-talk]").forEach(button => button.addEventListener("click", () => { group = button.dataset.talk; render(); }));
   $$("[data-sort]").forEach(button => button.addEventListener("click", () => { sort = button.dataset.sort; render(); }));
   render();
+}
+
+function setupShorts(shorts) {
+  function render(sort) {
+    renderVideoList("short", shorts, sort);
+    markSelected("[data-short-sort]", button => button.dataset.shortSort === sort);
+  }
+  $$("[data-short-sort]").forEach(button => button.addEventListener("click", () => render(button.dataset.shortSort)));
+  render("new");
 }
 
 // ===== タブ =====
@@ -618,17 +639,19 @@ Promise.all([
   yomiMap = yomi;
   const songs = buildSongStreams(songData);
   const games = buildGames(portal.games);
-  const talk = { public: buildTalk(portal.talk.public), members: buildTalk(portal.talk.members) };
+  const talk = { public: buildVideos(portal.talk.public, "talk"), members: buildVideos(portal.talk.members, "talk") };
+  const shorts = buildVideos(portal.shorts || { playlist: "", streams: [] }, "short");
 
   // 歌リストとポータルの両方にある配信（メン限の雑談など）は、ポータル側だけを使う
   const portalStreams = [...games.flatMap(game => game.streams), ...talk.public.streams, ...talk.members.streams];
   const portalIds = new Set(portalStreams.map(stream => stream.videoId));
   songs.streams = songs.streams.filter(stream => !portalIds.has(stream.videoId));
 
-  setupCalendar([...songs.streams, ...portalStreams]);
+  setupCalendar([...songs.streams, ...portalStreams], shorts.streams);
   setupSongs(songs);
   setupGames(games);
   setupTalk(talk);
+  setupShorts(shorts);
   $("#message").remove();
   $("#main").classList.remove("hidden");
 }).catch(error => {

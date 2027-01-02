@@ -40,7 +40,9 @@ h3 { margin: 2px 0 4px; font-size: 18px; line-height: 1.45; overflow-wrap: anywh
 :is(button, a, summary, select):focus-visible { outline: 3px solid var(--main-light); outline-offset: 2px; }
 
 /* ===== タブ ===== */
-.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+/* 1段目はカレンダーだけ、2段目に残りを並べる */
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+.tabs button:nth-child(2) { grid-column-start: 1; }
 .tabs button { min-height: 46px; padding: 8px 20px; background: var(--box); color: var(--text); border: 2px solid #6b7280; border-radius: 12px; font-weight: 700; }
 .tabs .on { background: var(--main); color: #fff; border-color: var(--main-light); }
 
@@ -80,11 +82,12 @@ h3 { margin: 2px 0 4px; font-size: 18px; line-height: 1.45; overflow-wrap: anywh
 .day .icon { font-size: 21px; line-height: 1.25; }
 .day strong { font-size: 13px; }
 .day small { max-width: 100%; font-size: 12px; line-height: 1.3; color: #374151; }
-.day .full-name { display: block; padding: 0 4px; word-break: keep-all; overflow-wrap: anywhere; }
+.day .full-name, .day .short-name { display: block; padding: 0 4px; word-break: keep-all; overflow-wrap: anywhere; }
 .day .short-name { display: none; }
 .day.locked { background: color-mix(in srgb, var(--kind) 35%, #fff); border-style: dashed; color: #5b6472; }
 .day.locked .icon { opacity: .45; }
 .day.locked small { color: inherit; }
+#monthCount span { display: inline-block; }
 #lockedNote { margin-top: 10px; }
 .day.empty { background: none; color: #64748b; border-color: #e2e8f0; }
 .day.on { outline: 3px solid var(--main); outline-offset: -1px; }
@@ -109,11 +112,12 @@ body:has(#dayDialog[open]) { overflow: hidden; }
 .bar-song { background: #3b82f6; }
 .bar-game { background: #22a559; }
 .bar-talk { background: #eab308; }
+.bar-short { background: #ec4899; }
 .bar-members-only { background: #64748b; }
 .year-total { margin: 14px 0 10px; text-align: center; font-weight: 700; }
 .year-total strong { margin-right: 4px; font-size: 44px; line-height: 1.1; }
 .year-total span { margin-left: 14px; color: var(--sub); font-weight: 400; }
-.year-kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.year-kinds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
 .year-kinds li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
 .year-kinds i { width: 12px; height: 12px; border-radius: 3px; }
 .year-kinds b { margin-left: auto; font-size: 20px; }
@@ -165,6 +169,9 @@ summary { min-height: 44px; padding: 9px 14px; font-weight: 700; cursor: pointer
 .list { display: grid; gap: 12px; }
 .list-head { margin-bottom: 14px; }
 .card { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: start; gap: 4px 16px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+/* ショートは縦長なので、サムネイルも縦長に切り取る */
+.card.short-card { grid-template-columns: 120px minmax(0, 1fr); }
+.card.short-card img { aspect-ratio: 9 / 16; }
 .card.no-image { grid-template-columns: 1fr; }
 .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
 .card .wide { grid-column: 1 / -1; }
@@ -184,7 +191,7 @@ legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
 #quizResult { margin-top: 16px; }
 
 /* ===== 雑談 ===== */
-.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 460px; margin-bottom: 14px; padding: 4px; background: #334155; border-radius: 12px; }
+.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: calc(50% - 4px); margin-bottom: 14px; padding: 4px; background: #334155; border-radius: 12px; }
 .switch button { min-height: 46px; background: none; color: #e5e7eb; border: 0; border-radius: 9px; }
 .switch .on { background: #fff; color: var(--text); font-weight: 700; }
 .sort { display: flex; gap: 6px; margin-bottom: 12px; }
@@ -193,21 +200,26 @@ legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
 
 /* ===== スマホ ===== */
 @media (max-width: 600px) {
+  .switch { width: auto; }
   .tabs { gap: 6px; }
-  .tabs button { flex: 1 1 auto; padding: 6px 4px; font-size: 14px; white-space: nowrap; }
+  .tabs button { padding: 6px 4px; font-size: 15px; white-space: nowrap; }
   .box { padding: 14px 10px; }
   .calendar-grid { gap: 2px; }
   .day { min-height: 86px; }
   .day strong { font-size: clamp(10.5px, 3vw, 13px); }
   .day small { font-size: clamp(10px, 2.8vw, 12px);}
-  .day .full-name { padding: 0; }
+  .day .full-name, .day .short-name { padding: 0; }
   .day .full-name.has-short { display: none; }
   .day .short-name { display: block; }
+  .day .long-word { font-size: .84em; letter-spacing: -.03em; }
   #dayDialog { width: 100%; max-width: none; max-height: 80vh; margin: auto 0 0; padding-bottom: env(safe-area-inset-bottom); border-radius: 18px 18px 0 0; }
   .year-kinds { grid-template-columns: 1fr 1fr; }
+  .year-kinds li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .record-columns { grid-template-columns: 1fr; }
   .songs ol { columns: 1; }
   .card { grid-template-columns: 116px minmax(0, 1fr); gap: 4px 10px; padding: 10px; }
+  .card.short-card { grid-template-columns: 96px minmax(0, 1fr); }
+  .card.no-image { grid-template-columns: 1fr; }
   .card h3 { font-size: 16px; }
   .fold-body { padding: 0 10px 14px; }
   .episode { grid-template-columns: 56px minmax(0, 1fr) auto; }

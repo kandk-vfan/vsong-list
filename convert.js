@@ -10,7 +10,8 @@ function extractVideoId(url) {
   const patterns = [
     /[?&]v=([^&\s]+)/,
     /youtu\.be\/([^?&/\s]+)/,
-    /youtube\.com\/live\/([^?&/\s]+)/
+    /youtube\.com\/live\/([^?&/\s]+)/,
+    /youtube\.com\/shorts\/([^?&/\s]+)/
   ];
 
   for (const pattern of patterns) {
@@ -28,6 +29,7 @@ function parseStreams(text) {
     public: { playlist: "", streams: [] },
     members: { playlist: "", streams: [] }
   };
+  const shorts = { playlist: "", streams: [] };
   const seen = new Set();
   let current = null;
   let isMembersTalk = false;
@@ -37,7 +39,7 @@ function parseStreams(text) {
     if (!line) return;
 
     const warn = message => console.warn(`streams.txt ${index + 1}行目: ${message} -> ${line}`);
-    const header = line.match(/^(game|talk|short|label|playlist)\s*[:：]\s*(.*)$/);
+    const header = line.match(/^(game|talk|shorts|short|label|playlist)\s*[:：]\s*(.*)$/);
 
     if (header) {
       const [, key, value] = header;
@@ -49,10 +51,13 @@ function parseStreams(text) {
       } else if (key === "talk") {
         isMembersTalk = value === MEMBERS_MARK;
         current = isMembersTalk ? talk.members : talk.public;
+      } else if (key === "shorts") {
+        isMembersTalk = false;
+        current = shorts;
       } else if (current) {
         current[key] = value;
       } else {
-        warn("game: か talk: より前に書かれています");
+        warn("game: や talk: より前に書かれています");
       }
       return;
     }
@@ -78,7 +83,7 @@ function parseStreams(text) {
     });
   });
 
-  return { games, talk };
+  return { games, talk, shorts };
 }
 
 // "PT2H4M4S" のような長さの表記を秒数にする
@@ -122,7 +127,7 @@ function loadPrevious() {
   const known = {};
   try {
     const data = JSON.parse(fs.readFileSync("portal.json", "utf-8"));
-    const groups = [...data.games, data.talk.public, data.talk.members];
+    const groups = [...data.games, data.talk.public, data.talk.members, ...(data.shorts ? [data.shorts] : [])];
     groups.forEach(group => group.streams.forEach(stream => {
       known[stream.videoId] = {
         title: stream.title,
@@ -139,8 +144,8 @@ function loadPrevious() {
 (async () => {
   if (!API_KEY) throw new Error("Missing YOUTUBE_API_KEY");
 
-  const { games, talk } = parseStreams(fs.readFileSync("streams.txt", "utf-8"));
-  const groups = [...games, talk.public, talk.members];
+  const { games, talk, shorts } = parseStreams(fs.readFileSync("streams.txt", "utf-8"));
+  const groups = [...games, talk.public, talk.members, shorts];
   const ids = groups.flatMap(group => group.streams.map(stream => stream.videoId));
 
   const previous = loadPrevious();
@@ -185,8 +190,8 @@ function loadPrevious() {
     .filter(game => game.streams.length > 0)
     .sort((a, b) => lastDate(b) - lastDate(a));
 
-  fs.writeFileSync("portal.json", JSON.stringify({ games: sortedGames, talk }, null, 2) + "\n");
-  console.log(`portal.json を更新しました: ゲーム${sortedGames.length}本 / 配信${ids.length}件（うち取得${Object.keys(fetched).length}件）`);
+  fs.writeFileSync("portal.json", JSON.stringify({ games: sortedGames, talk, shorts }, null, 2) + "\n");
+  console.log(`portal.json を更新しました: ゲーム${sortedGames.length}本 / 動画${ids.length}件（うち取得${Object.keys(fetched).length}件）`);
 })().catch(error => {
   // 失敗したときは、前回の portal.json を書き換えずに終わる
   console.error("portal.json を作れませんでした:", error.message);
